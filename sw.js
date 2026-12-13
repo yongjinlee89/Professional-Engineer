@@ -1,5 +1,5 @@
 // 오프라인용 서비스워커: 파일을 바꾸면 VERSION 을 올리세요.
-const VERSION = "cet-v6";
+const VERSION = "cet-v7";
 const FILES = [
   "./", "index.html", "css/style.css", "js/app.js",
   "js/lecture.js", "data/freq.js", "audio/manifest.js",

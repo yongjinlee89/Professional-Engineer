@@ -201,7 +201,7 @@
   if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; setTimeout(loadVoices, 800); }
   const currentVoice = () => voices.find(v => v.voiceURI === ($("#sVoice").value || settings.voiceURI));
 
-  const { termSegments, reviewSegments, fixedSeg, spoken, clipKey, PHRASE } = window.Lecture;
+  const { termSegments, spoken, clipKey } = window.Lecture;
   // 미리 녹음된 고품질 음성 (audio/manifest.js)
   const CLIPS = new Set(((window.AUDIO_CLIPS && window.AUDIO_CLIPS.keys) || "").split(" ").filter(Boolean));
   const clipFor = text => { const k = clipKey(text); return CLIPS.has(k) ? "audio/" + k + ".mp3" : null; };
@@ -243,13 +243,10 @@
     const wanted = [];
     if (opt.unknown) wanted.push("unknown");
     if (opt.vague) wanted.push("vague");
-    const rank = { unknown: 0, vague: 1 };
-    // 몰라요 먼저 → 기출 빈도 높은 순 → 덜 들은 순 → 오래전에 판정한 순
-    const pool = TERMS.filter(t => wanted.includes(st(t.id)) && (!opt.cat || t.cat === opt.cat))
-      .sort((a, b) => rank[st(a.id)] - rank[st(b.id)]
-        || byFreq(a, b)
-        || ((status[a.id].n || 0) - (status[b.id].n || 0))
-        || (status[a.id].t - status[b.id].t));
+    // 무작위로 섞되, 강의에 덜 나온 용어(들은 횟수 n 이 적은 것)부터
+    const heard = t => (status[t.id] && status[t.id].n) || 0;
+    const pool = shuffle(TERMS.filter(t => wanted.includes(st(t.id)) && (!opt.cat || t.cat === opt.cat)))
+      .sort((a, b) => heard(a) - heard(b));
     if (!pool.length) return null;
 
     let segs = [];
@@ -261,28 +258,17 @@
       segs = segs.concat(s); used.push(t);
       if (estSec(segs) >= target * 0.95) break;
     }
-    // 시간이 남으면 복습 라운드 반복
-    let round = 0;
-    while (estSec(segs) < target * 0.9 && round < window.Lecture.MAX_ROUNDS) {
-      round++;
-      segs.push(fixedSeg(PHRASE.review(round), `복습 ${round}회`, "intro", 800));
-      const order = round % 2 ? used.slice() : shuffle(used.slice());
-      for (const t of order) {
-        segs = segs.concat(reviewSegments(t, round));
-        if (estSec(segs) >= target * 0.98) break;
-      }
-    }
-    return { segs, used, rounds: round, total: estSec(segs) };
+    return { segs, used, total: estSec(segs) };
   }
 
   // ---------- 플레이어 ----------
-  const P = { segs: [], used: [], idx: 0, playing: false, token: 0, timer: null, wake: null, startedAt: 0 };
+  const P = { segs: [], used: [], idx: 0, playing: false, token: 0, timer: null, wake: null, startedAt: 0, marked: new Set() };
 
   function renderPlaylist() {
     const list = $("#plList");
     const items = [];
     P.segs.forEach((s, i) => {
-      if (s.kind === "head" || (s.kind === "intro" && /복습/.test(s.title))) items.push({ i, label: s.kind === "head" ? s.title : s.title, review: s.kind !== "head" });
+      if (s.kind === "head") items.push({ i, label: s.title });
     });
     list.innerHTML = items.map(it => `<li data-i="${it.i}" class="${it.review ? "review" : ""}">${esc(it.label)}</li>`).join("");
     list.querySelectorAll("li").forEach(li => li.addEventListener("click", () => jumpTo(+li.dataset.i)));
@@ -291,14 +277,14 @@
     const s = P.segs[P.idx] || P.segs[P.segs.length - 1];
     if (!s) return;
     $("#plTerm").textContent = s.title || "";
-    $("#plCat").textContent = s.cat || (s.kind === "review" ? "복습" : "강의");
+    $("#plCat").textContent = s.cat || "강의";
     $("#plText").textContent = s.text;
     const done = estSec(P.segs.slice(0, P.idx)), total = estSec(P.segs);
     $("#plElapsed").textContent = fmt(done);
     $("#plTotal").textContent = fmt(total);
     $("#plBar").style.width = (total ? done / total * 100 : 0) + "%";
     const termNo = P.used.findIndex(t => t.id === s.term);
-    $("#plIndex").textContent = s.kind === "review" ? `복습 ${s.round}회차` : termNo >= 0 ? `용어 ${termNo + 1} / ${P.used.length}` : "";
+    $("#plIndex").textContent = termNo >= 0 ? `용어 ${termNo + 1} / ${P.used.length}` : "";
     $("#plPlay").textContent = P.playing ? "⏸" : "▶";
     $("#plPlay").title = P.playing ? "일시정지" : "재생";
     // 목록 현재 위치
@@ -317,13 +303,11 @@
     const s = P.segs[P.idx];
     updatePlayerUI();
     const my = ++P.token;
+    if (s.kind === "head" && s.term && !P.marked.has(s.term)) { P.marked.add(s.term); markHeard(s.term); }
     if (segEngine(s) === "clip") return speakClip(s, my);
     speakBrowser(s, my);
   }
-  function afterSegment(s) {
-    if (s.kind === "def" && P.segs[P.idx + 1] && P.segs[P.idx + 1].term !== s.term) markHeard(s.term);
-    P.idx++;
-  }
+  function afterSegment(s) { P.idx++; }
   function speakClip(s, my) {
     const url = clipFor(s.text);
     if (my !== P.token || !P.playing) return;
@@ -475,7 +459,7 @@
     fillCatSelect($("#lecCat"), "전체 분야");
     const o = lecOpt();
     const n = TERMS.filter(t => ((o.unknown && st(t.id) === "unknown") || (o.vague && st(t.id) === "vague")) && (!o.cat || t.cat === o.cat)).length;
-    $("#lecInfo").textContent = n ? `강의에 넣을 수 있는 용어 ${n}개 (몰라요 먼저, 덜 들은 순서)` : "아직 모르는 용어가 없습니다. 진단 탭에서 먼저 용어를 판정하세요.";
+    $("#lecInfo").textContent = n ? `강의에 넣을 수 있는 용어 ${n}개 (무작위, 아직 안 들은 용어 먼저)` : "아직 모르는 용어가 없습니다. 진단 탭에서 먼저 용어를 판정하세요.";
     $("#lecBuild").disabled = !n;
     refreshHeader();
   }
@@ -483,11 +467,13 @@
     pause();
     const L = buildLecture(settings.minutes, lecOpt());
     if (!L) { toast("강의에 넣을 용어가 없습니다."); return; }
-    P.segs = L.segs; P.used = L.used; P.idx = 0;
+    P.segs = L.segs; P.used = L.used; P.idx = 0; P.marked = new Set();
     $("#player").hidden = false; $("#lecDone").hidden = true;
     renderPlNote();
     renderPlaylist(); updatePlayerUI();
-    toast(`용어 ${L.used.length}개, 약 ${Math.round(L.total / 60)}분 강의를 만들었습니다.`);
+    toast(L.total < settings.minutes * 60 * 0.8
+      ? `모르는 용어가 ${L.used.length}개뿐이라 약 ${Math.round(L.total / 60)}분 강의입니다. 진단에서 더 판정해 보세요.`
+      : `용어 ${L.used.length}개, 약 ${Math.round(L.total / 60)}분 강의를 만들었습니다.`);
     $("#player").scrollIntoView({ behavior: "smooth", block: "start" });
     play(); // 버튼 클릭(사용자 동작) 안에서 바로 시작해야 iOS에서 재생됨
   });
@@ -544,7 +530,7 @@
     if (a === "listen") {
       pause();
       P.segs = termSegments(t, null, { exam: true });
-      P.used = [t]; P.idx = 0;
+      P.used = [t]; P.idx = 0; P.marked = new Set();
       renderPlNote();
       showView("listen");
       $("#player").hidden = false; $("#lecDone").hidden = true;

@@ -82,7 +82,6 @@
   function allTexts(terms) {
     const set = new Set();
     terms.forEach(t => termSegments(t, null, {}).forEach(s => set.add(s.text)));
-    for (let r = 1; r <= MAX_ROUNDS; r++) set.add(spoken(P.review(r)));
     [P.points].forEach(s => set.add(spoken(s)));
     return Array.from(set);
   }
