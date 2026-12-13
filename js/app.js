@@ -10,16 +10,12 @@
   let status = load(KEY.status, {});      // id -> { s: unknown|vague|know, t: ms, n: 들은 횟수 }
   let custom = load(KEY.custom, []);      // 내 용어
   let settings = Object.assign({
-    voiceURI: "", rate: 1.15, minutes: 15, cps: 7.0,
-    el: false, elModel: "eleven_multilingual_v2", elVoice: "", cpsEL: 6.5
+    voiceURI: "", rate: 1.15, minutes: 15, cps: 7.0, cpsClip: 7.5
   }, load(KEY.settings, {}));
   if (!settings.v2) { if (settings.rate === 1) settings.rate = 1.15; settings.v2 = true; } // 기본 속도 조금 빠르게
+  ["el", "elModel", "elVoice", "cpsEL"].forEach(k => delete settings[k]);
+  localStorage.removeItem("cet.elkey");
   const saveSettings = () => save(KEY.settings, settings);
-  const EL_KEY = "cet.elkey"; // API 키는 내보내기 파일에도 들어가지 않도록 따로 저장
-  const elKey = () => (localStorage.getItem(EL_KEY) || "").trim();
-  let elFailed = false;
-  const useEL = () => settings.el && !!elKey() && !!settings.elVoice && !elFailed;
-
   const BUILTIN = (window.TERMS || []).slice();
   let TERMS = [];
   let byId = {};
@@ -107,13 +103,14 @@
     if (scope === "new") list = list.filter(t => st(t.id) === "none");
     if (scope === "weak") list = list.filter(t => ["unknown", "vague"].includes(st(t.id)));
     if (order === "random") shuffle(list);
+    if (order === "freq") { shuffle(list); list.sort((a, b) => freqOf(b) - freqOf(a)); }
     startDiag(list);
   });
 
   function showCard() {
     if (di >= dq.length) return finishDiag();
     const t = dq[di];
-    $("#fcCat").textContent = t.cat || "기타";
+    $("#fcCat").textContent = (t.cat || "기타") + "  " + stars(t);
     $("#fcTerm").textContent = t.term;
     $("#fcAlias").textContent = (t.aliases && t.aliases.length) ? t.aliases.join(" · ") : "";
     $("#fcDef").hidden = true;
@@ -204,130 +201,18 @@
   if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; setTimeout(loadVoices, 800); }
   const currentVoice = () => voices.find(v => v.voiceURI === ($("#sVoice").value || settings.voiceURI));
 
-  // 문장 단위로 쪼개기 (긴 발화는 브라우저가 중간에 끊는 문제가 있음)
-  function splitSentences(text) {
-    const out = [];
-    let buf = "";
-    for (let i = 0; i < text.length; i++) {
-      buf += text[i];
-      if (/[.?!]/.test(text[i]) && (i + 1 >= text.length || /\s/.test(text[i + 1]))) { out.push(buf.trim()); buf = ""; }
-    }
-    if (buf.trim()) out.push(buf.trim());
-    // 너무 긴 문장은 쉼표에서 다시 자르기
-    const res = [];
-    out.forEach(s => {
-      if (s.length <= 160) { res.push(s); return; }
-      let part = "";
-      s.split(/(?<=,)\s+/).forEach(p => {
-        if ((part + " " + p).length > 160 && part) { res.push(part.trim()); part = p; }
-        else part = part ? part + " " + p : p;
-      });
-      if (part.trim()) res.push(part.trim());
-    });
-    // 너무 짧은 조각은 앞에 붙이기
-    const merged = [];
-    res.forEach(s => { if (merged.length && s.length < 12 && merged[merged.length - 1].length < 140) merged[merged.length - 1] += " " + s; else merged.push(s); });
-    return merged;
-  }
-  const spoken = s => String(s).replace(/[()]/g, " , ").replace(/\s*,\s*,/g, ",").replace(/·/g, ", ").replace(/\s+/g, " ").trim();
-  const hasBatchim = w => {
-    const k = w.replace(/\(.*?\)/g, "").trim(); const ch = k.charCodeAt(k.length - 1);
-    if (ch >= 0xac00 && ch <= 0xd7a3) return (ch - 0xac00) % 28 !== 0;
-    return /[lmnLMN0136780]$/.test(k);
-  };
-  const josa = (w, a, b) => w.replace(/\(.*?\)/g, "").trim() + (hasBatchim(w) ? a : b); // a=받침 있을 때
-  const ORD = ["첫", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉", "열", "열한", "열두", "열세", "열네", "열다섯", "열여섯", "열일곱", "열여덟", "열아홉", "스무"];
-  const ordinal = i => (ORD[i] || (i + 1) + "") + " 번째";
-  const ORD_PT = ["첫째", "둘째", "셋째", "넷째", "다섯째", "여섯째"];
+  const { termSegments, reviewSegments, fixedSeg, spoken, clipKey, PHRASE } = window.Lecture;
+  // 미리 녹음된 고품질 음성 (audio/manifest.js)
+  const CLIPS = new Set(((window.AUDIO_CLIPS && window.AUDIO_CLIPS.keys) || "").split(" ").filter(Boolean));
+  const clipFor = text => { const k = clipKey(text); return CLIPS.has(k) ? "audio/" + k + ".mp3" : null; };
+  const freqOf = t => t.freq || 2;
+  const stars = t => "★".repeat(freqOf(t)) + "☆".repeat(3 - freqOf(t));
 
-  // 세그먼트: {text, pause(ms), term(id|null), title, kind}
-  function termSegments(t, idx, opt) {
-    const seg = [];
-    const push = (text, pause, kind) => text && seg.push({ text: spoken(text), pause: pause, term: t.id, title: t.term, cat: t.cat, kind: kind });
-    push(`${ordinal(idx)} 용어입니다. ${t.term}.`, 1200, "head");
-    push(`${josa(t.term, "이란", "란")}, ${t.def}`, 900, "def");
-    if (t.body) splitSentences(t.body).forEach(s => push(s, 350, "body"));
-    if (t.points && t.points.length) {
-      push("핵심 포인트를 정리하겠습니다.", 600, "pt");
-      t.points.forEach((p, i) => push(`${ORD_PT[i] || ""}, ${p}`, 700, "pt"));
-    }
-    if (opt.exam && t.exam) push(`시험 대비 팁입니다. ${t.exam}`, 700, "exam");
-    push(`다시 한 번, ${josa(t.term, "은", "는")} ${t.def}`, 1800, "def");
-    return seg;
-  }
-  function reviewSegments(t, round) {
-    const seg = [];
-    const push = (text, pause) => seg.push({ text: spoken(text), pause: pause, term: t.id, title: t.term, cat: t.cat, kind: "review", round: round });
-    push(`${t.term}.`, 1500); // 잠깐 떠올려 볼 시간
-    push(t.def, 600);
-    (t.points || []).slice(0, 3).forEach(p => push(p, 500));
-    seg[seg.length - 1].pause = 1400;
-    return seg;
-  }
-  const engineCps = () => useEL() ? settings.cpsEL : settings.cps;
-  const estSec = seg => seg.reduce((a, s) => a + s.text.replace(/\s/g, "").length / (engineCps() * currentRate()) + s.pause / 1000, 0);
+  // 문장마다 어떤 음성으로 읽을지: 미리 녹음된 음성 > 기기 내장 음성
+  const segEngine = s => clipFor(s.text) ? "clip" : "tts";
+  const cpsOf = e => e === "clip" ? settings.cpsClip : settings.cps;
+  const estSec = seg => seg.reduce((a, s) => a + s.text.replace(/\s/g, "").length / (cpsOf(segEngine(s)) * currentRate()) + s.pause / 1000, 0);
 
-  // =====================================================
-  // ElevenLabs 음성 (브라우저에서 직접 호출, IndexedDB 캐시)
-  // =====================================================
-  let dbp = null;
-  function db() {
-    if (!dbp) dbp = new Promise((res, rej) => {
-      const r = indexedDB.open("cet-audio", 1);
-      r.onupgradeneeded = () => r.result.createObjectStore("a");
-      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
-    });
-    return dbp;
-  }
-  const idb = (mode, fn) => db().then(d => new Promise((res, rej) => {
-    const tx = d.transaction("a", mode); const req = fn(tx.objectStore("a"));
-    tx.oncomplete = () => res(req && req.result); tx.onerror = () => rej(tx.error);
-  }));
-  const idbGet = k => idb("readonly", s => s.get(k));
-  const idbPut = (k, v) => idb("readwrite", s => s.put(v, k));
-  const idbHas = k => idb("readonly", s => s.getKey(k)).then(x => x !== undefined);
-  const idbCount = () => idb("readonly", s => s.count());
-  const idbClear = () => idb("readwrite", s => s.clear());
-
-  const audioMem = new Map(); // 캐시키 -> Promise<objectURL>
-  let inflight = 0; const waitq = [];
-  async function slot() { while (inflight >= 2) await new Promise(r => waitq.push(r)); inflight++; }
-  function release() { inflight--; const n = waitq.shift(); if (n) n(); }
-  const cacheKey = text => settings.elModel + "|" + settings.elVoice + "|" + text;
-
-  async function elFetch(text, voice, model) {
-    const body = { text, model_id: model, voice_settings: { stability: 0.5, similarity_boost: 0.75 } };
-    if (/v2_5/.test(model)) body.language_code = "ko";
-    const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voice)}?output_format=mp3_44100_128`, {
-      method: "POST",
-      headers: { "xi-api-key": elKey(), "Content-Type": "application/json", Accept: "audio/mpeg" },
-      body: JSON.stringify(body)
-    });
-    if (!r.ok) {
-      let msg = "";
-      try { const j = await r.json(); msg = (j.detail && (j.detail.message || j.detail.status)) || JSON.stringify(j).slice(0, 120); } catch (e) { }
-      const hint = r.status === 401 ? "API 키를 확인하세요" : r.status === 429 ? "요청이 많거나 크레딧이 부족합니다" : r.status === 404 ? "Voice ID를 확인하세요" : "";
-      throw new Error(`${r.status} ${hint} ${msg}`.trim());
-    }
-    return r.blob();
-  }
-  function getAudioURL(text) {
-    const k = cacheKey(text);
-    if (audioMem.has(k)) return audioMem.get(k);
-    const voice = settings.elVoice, model = settings.elModel;
-    const p = (async () => {
-      let blob = await idbGet(k).catch(() => null);
-      if (!blob) {
-        await slot();
-        try { blob = await elFetch(text, voice, model); } finally { release(); }
-        idbPut(k, blob).catch(() => { });
-      }
-      return URL.createObjectURL(blob);
-    })();
-    p.catch(() => audioMem.delete(k));
-    audioMem.set(k, p);
-    return p;
-  }
   // 문장 사이 쉬는 시간은 무음 오디오로 채움 (화면이 꺼져도 재생이 이어지도록)
   const silenceMem = {};
   function silenceURL(ms) {
@@ -341,17 +226,12 @@
   }
   const audio = new Audio();
   audio.preload = "auto";
+  const warmed = new Set();
   function prefetch() {
-    for (let j = P.idx + 1; j <= P.idx + 4 && j < P.segs.length; j++) if (P.segs[j].text) getAudioURL(P.segs[j].text).catch(() => { });
-  }
-  async function elUsageText() {
-    if (!elKey()) return "";
-    try {
-      const r = await fetch("https://api.elevenlabs.io/v1/user/subscription", { headers: { "xi-api-key": elKey() } });
-      if (!r.ok) return "";
-      const j = await r.json();
-      return `이번 달 사용 ${j.character_count.toLocaleString()} / ${j.character_limit.toLocaleString()} 크레딧`;
-    } catch (e) { return ""; }
+    for (let j = P.idx + 1; j <= P.idx + 4 && j < P.segs.length; j++) {
+      const s = P.segs[j], e = segEngine(s);
+      if (e === "clip") { const u = clipFor(s.text); if (!warmed.has(u)) { warmed.add(u); fetch(u).catch(() => warmed.delete(u)); } }
+    }
   }
   const currentRate = () => parseFloat($("#plRate").value) || settings.rate || 1;
 
@@ -361,17 +241,19 @@
     if (opt.unknown) wanted.push("unknown");
     if (opt.vague) wanted.push("vague");
     const rank = { unknown: 0, vague: 1 };
+    // 몰라요 먼저 → 기출 빈도 높은 순 → 덜 들은 순 → 오래전에 판정한 순
     const pool = TERMS.filter(t => wanted.includes(st(t.id)) && (!opt.cat || t.cat === opt.cat))
       .sort((a, b) => rank[st(a.id)] - rank[st(b.id)]
+        || (freqOf(b) - freqOf(a))
         || ((status[a.id].n || 0) - (status[b.id].n || 0))
         || (status[a.id].t - status[b.id].t));
     if (!pool.length) return null;
 
     let segs = [];
     const used = [];
-    const intro = { text: "", pause: 800, term: null, title: "강의 시작", kind: "intro" };
-    segs.push(intro);
+    const intro = [fixedSeg(PHRASE.start, "강의 시작", "intro", 400)];
     for (const t of pool) {
+      if (used.length >= window.Lecture.MAX_TERMS) break;
       const s = termSegments(t, used.length, opt);
       if (used.length && estSec(segs) + estSec(s) > target * 1.05) break;
       segs = segs.concat(s); used.push(t);
@@ -379,21 +261,21 @@
     }
     // 시간이 남으면 복습 라운드 반복
     let round = 0;
-    if (estSec(segs) < target * 0.9) {
-      while (estSec(segs) < target * 0.92 && round < 6) {
-        round++;
-        const head = { text: `복습 ${round} 라운드입니다. 용어 이름을 듣고, 정의가 나오기 전에 먼저 머릿속으로 떠올려 보세요.`, pause: 1200, term: null, title: `복습 ${round} 라운드`, kind: "intro" };
-        segs.push(head);
-        const order = round % 2 ? used.slice() : shuffle(used.slice());
-        for (const t of order) {
-          segs = segs.concat(reviewSegments(t, round));
-          if (estSec(segs) >= target * 0.98) break;
-        }
+    while (estSec(segs) < target * 0.9 && round < window.Lecture.MAX_ROUNDS) {
+      round++;
+      segs.push(fixedSeg(PHRASE.review(round), `복습 ${round} 라운드`, "intro", 1200));
+      const order = round % 2 ? used.slice() : shuffle(used.slice());
+      for (const t of order) {
+        segs = segs.concat(reviewSegments(t, round));
+        if (estSec(segs) >= target * 0.98) break;
       }
     }
-    const names = used.map(t => t.term.replace(/\(.*?\)/g, "")).join(", ");
-    segs.push({ text: spoken(`오늘 강의를 마칩니다. 오늘 들은 용어는 ${names} 입니다. 다시 진단해서 이제 아는 용어는 알아요로 표시하세요.`), pause: 0, term: null, title: "마무리", kind: "outro" });
-    intro.text = spoken(`건설기계기술사 용어 강의를 시작합니다. 오늘은 모르는 용어 ${used.length}개를 약 ${Math.round(estSec(segs) / 60)}분 동안 공부합니다.` + (round ? ` 설명이 끝나면 복습을 ${round}번 반복합니다.` : ""));
+    intro.push(fixedSeg(PHRASE.count(used.length), "강의 시작", "intro", round ? 400 : 900));
+    if (round) intro.push(fixedSeg(PHRASE.rounds(round), "강의 시작", "intro", 900));
+    segs = intro.concat(segs);
+    segs.push(fixedSeg(PHRASE.end1, "마무리", "outro", 700));
+    used.forEach(t => segs.push(Object.assign(fixedSeg(PHRASE.name(t), "마무리", "outro", 500))));
+    segs.push(fixedSeg(PHRASE.end2, "마무리", "outro", 0));
     return { segs, used, rounds: round, total: estSec(segs) };
   }
 
@@ -439,28 +321,20 @@
     const s = P.segs[P.idx];
     updatePlayerUI();
     const my = ++P.token;
-    if (useEL()) return speakEL(s, my);
+    if (segEngine(s) === "clip") return speakClip(s, my);
     speakBrowser(s, my);
   }
   function afterSegment(s) {
     if (s.kind === "def" && P.segs[P.idx + 1] && P.segs[P.idx + 1].term !== s.term) markHeard(s.term);
     P.idx++;
   }
-  async function speakEL(s, my) {
-    let url;
-    try { url = await getAudioURL(s.text); }
-    catch (e) {
-      if (my !== P.token) return;
-      elFailed = true;
-      toast("ElevenLabs 오류: " + e.message + " — 기본 음성으로 이어서 읽습니다.");
-      updatePlayerUI(); renderPlNote();
-      return speakBrowser(s, my);
-    }
+  function speakClip(s, my) {
+    const url = clipFor(s.text);
     if (my !== P.token || !P.playing) return;
     prefetch();
     audio.onended = () => {
       if (my !== P.token) return;
-      if (isFinite(audio.duration) && audio.duration > 0) calibrateEL(s.text, audio.duration);
+      if (isFinite(audio.duration) && audio.duration > 0) calibrateClip(s.text, audio.duration);
       afterSegment(s);
       if (s.pause > 0) {
         audio.onended = () => { if (my === P.token) speakCurrent(); };
@@ -468,18 +342,18 @@
         audio.play().catch(() => speakCurrent());
       } else speakCurrent();
     };
-    audio.onerror = () => { if (my !== P.token) return; afterSegment(s); speakCurrent(); };
+    audio.onerror = () => { if (my !== P.token) return; speakBrowser(s, my); }; // 파일이 없으면 기기 음성으로
     audio.src = url;
     audio.playbackRate = currentRate();
     audio.preservesPitch = true;
     audio.play().catch(() => { if (my === P.token) { pause(); toast("재생 버튼을 한 번 더 눌러 주세요."); } });
   }
-  function calibrateEL(text, durAtRate1) {
+  function calibrateClip(text, durAtRate1) {
     const chars = text.replace(/\s/g, "").length;
     if (chars < 25 || durAtRate1 < 2) return;
     const cps = chars / durAtRate1;
     if (cps < 2 || cps > 16) return;
-    settings.cpsEL = settings.cpsEL * 0.85 + cps * 0.15; saveSettings();
+    settings.cpsClip = settings.cpsClip * 0.85 + cps * 0.15; saveSettings();
   }
   function speakBrowser(s, my) {
     const u = new SpeechSynthesisUtterance(s.text);
@@ -521,18 +395,17 @@
     try { if ("wakeLock" in navigator && !P.wake) { P.wake = await navigator.wakeLock.request("screen"); P.wake.addEventListener("release", () => { P.wake = null; }); } } catch (e) { }
   }
   function wakeOff() { try { if (P.wake) P.wake.release(); } catch (e) { } P.wake = null; }
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && P.playing && !useEL()) wakeOn(); });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && P.playing && P.segs.some(s => segEngine(s) === "tts")) wakeOn(); });
 
   function play() {
-    if (!useEL() && !synth) { toast("이 브라우저는 음성 읽기를 지원하지 않습니다."); return; }
     if (!P.segs.length) return;
     if (P.idx >= P.segs.length) P.idx = 0;
     P.playing = true;
-    if (useEL()) {
-      // iOS: 사용자 터치 순간에 오디오를 한 번 재생해 둬야 이후 자동 재생이 허용됨
-      audio.onended = null; audio.onerror = null;
-      audio.src = silenceURL(60); audio.play().catch(() => { });
-    } else wakeOn(); // 기본 음성은 화면이 꺼지면 멈추므로 화면 유지
+    // iOS: 사용자 터치 순간에 오디오를 한 번 재생해 둬야 이후 자동 재생이 허용됨
+    audio.onended = null; audio.onerror = null;
+    audio.src = silenceURL(60); audio.play().catch(() => { });
+    // 기기 내장 음성은 화면이 꺼지면 멈추므로 화면 유지
+    if (P.segs.some(s => segEngine(s) === "tts")) wakeOn();
     speakCurrent();
   }
   function pause() {
@@ -542,9 +415,10 @@
     wakeOff(); updatePlayerUI();
   }
   function renderPlNote() {
-    $("#plNote").textContent = useEL()
-      ? "ElevenLabs 음성으로 재생합니다. 대부분의 휴대폰에서 화면을 꺼도 계속 재생됩니다."
-      : "기본 음성은 휴대폰 화면이 꺼지면 멈출 수 있어 재생 중엔 화면 꺼짐을 막습니다. 설정에서 ElevenLabs를 켜면 더 자연스러운 목소리로 들을 수 있습니다.";
+    const tts = P.segs.filter(s => segEngine(s) === "tts").length;
+    $("#plNote").textContent = !tts ? "고품질 녹음 음성으로 재생합니다. 대부분의 휴대폰에서 화면을 꺼도 계속 재생됩니다."
+        : CLIPS.size ? "녹음이 없는 문장(내 용어 등)은 기기 내장 음성으로 읽습니다. 이때는 화면 꺼짐을 막습니다."
+          : "기기 내장 음성으로 읽습니다. 화면이 꺼지면 멈출 수 있어 화면 꺼짐을 막습니다.";
   }
   function jumpTo(i) {
     const was = P.playing;
@@ -573,11 +447,11 @@
   $("#plRate").addEventListener("input", e => {
     $("#plRateVal").textContent = (+e.target.value).toFixed(2);
     $("#plTotal").textContent = fmt(estSec(P.segs));
-    if (useEL() && P.playing && audio.src && !Object.values(silenceMem).includes(audio.src)) audio.playbackRate = +e.target.value;
+    if (P.playing && audio.src && !Object.values(silenceMem).includes(audio.src)) audio.playbackRate = +e.target.value;
   });
   $("#plRate").addEventListener("change", e => {
     settings.rate = +e.target.value; saveSettings(); setRateUI(settings.rate);
-    if (P.playing && !useEL()) { P.token++; speakCurrent(); }
+    if (P.playing && segEngine(P.segs[P.idx] || { text: "" }) === "tts") { P.token++; speakCurrent(); }
   });
   if ("mediaSession" in navigator) {
     try {
@@ -615,16 +489,9 @@
     if (!L) { toast("강의에 넣을 용어가 없습니다."); return; }
     P.segs = L.segs; P.used = L.used; P.idx = 0;
     $("#player").hidden = false; $("#lecDone").hidden = true;
-    elFailed = false; renderPlNote();
+    renderPlNote();
     renderPlaylist(); updatePlayerUI();
     toast(`용어 ${L.used.length}개, 약 ${Math.round(L.total / 60)}분 강의를 만들었습니다.`);
-    if (useEL()) {
-      const texts = Array.from(new Set(L.segs.map(s => s.text).filter(Boolean)));
-      Promise.all(texts.map(t => idbHas(cacheKey(t)).catch(() => false).then(h => h ? 0 : t.length))).then(a => {
-        const n = a.reduce((x, y) => x + y, 0);
-        $("#lecInfo").textContent = n ? `이번 강의 ElevenLabs 사용 예상 약 ${n.toLocaleString()}자 (이미 저장된 문장 제외)` : "이번 강의는 모두 저장된 음성이라 크레딧이 들지 않습니다.";
-      });
-    }
     $("#player").scrollIntoView({ behavior: "smooth", block: "start" });
     play(); // 버튼 클릭(사용자 동작) 안에서 바로 시작해야 iOS에서 재생됨
   });
@@ -645,12 +512,13 @@
     const cat = $("#gCat").value, sf = $("#gStatus").value;
     const list = TERMS.filter(t => (!cat || t.cat === cat) && (!sf || st(t.id) === sf) &&
       (!q || [t.term, t.def].concat(t.aliases || []).join(" ").toLowerCase().replace(/\s+/g, "").includes(q)));
-    $("#gCount").textContent = `${list.length}개 용어`;
+    if ($("#gSort").value === "freq") list.sort((a, b) => freqOf(b) - freqOf(a));
+    $("#gCount").textContent = `${list.length}개 용어 · ★ 기출 빈도(★★★ 자주 출제)`;
     $("#gList").innerHTML = list.map(t => {
       const s = st(t.id);
       const open = openId === t.id;
       return `<div class="gitem" data-id="${esc(t.id)}">
-        <button class="ghead"><span class="gname">${esc(t.term)}${t.custom ? " ✎" : ""}</span><span class="gcat">${esc(t.cat || "")}</span><span class="pill ${s}">${LABEL[s]}</span></button>
+        <button class="ghead"><span class="gname">${esc(t.term)}${t.custom ? " ✎" : ""}</span><span class="gcat">${esc(t.cat || "")} <span class="stars">${stars(t)}</span></span><span class="pill ${s}">${LABEL[s]}</span></button>
         ${open ? `<div class="gbody">
           ${t.aliases && t.aliases.length ? `<p class="muted small">${esc(t.aliases.join(" · "))}</p>` : ""}
           <h4>정의</h4><p>${esc(t.def)}</p>
@@ -677,10 +545,9 @@
     if (["unknown", "vague", "know"].includes(a)) { setStatus(id, a); renderGlossary(); toast(`${t.term}: ${LABEL[a]}`); }
     if (a === "listen") {
       pause();
-      P.segs = [].concat(termSegments(t, 0, { exam: true }));
-      P.segs[0] = Object.assign({}, P.segs[0], { text: spoken(t.term + ".") });
+      P.segs = termSegments(t, null, { exam: true });
       P.used = [t]; P.idx = 0;
-      elFailed = false; renderPlNote();
+      renderPlNote();
       showView("listen");
       $("#player").hidden = false; $("#lecDone").hidden = true;
       renderPlaylist(); updatePlayerUI(); play();
@@ -692,7 +559,7 @@
       rebuildTerms(); renderGlossary(); toast("삭제했습니다.");
     }
   });
-  ["#gSearch", "#gCat", "#gStatus"].forEach(s => $(s).addEventListener("input", renderGlossary));
+  ["#gSearch", "#gCat", "#gStatus", "#gSort"].forEach(s => $(s).addEventListener("input", renderGlossary));
 
   function openForm(t) {
     $("#gAddForm").hidden = false;
@@ -766,68 +633,6 @@
     if (!confirm("모든 진단 결과(몰라요·애매·알아요)를 지울까요? 내 용어는 남습니다.")) return;
     status = {}; save(KEY.status, status); refreshHeader(); renderDiagSetup(); toast("초기화했습니다.");
   });
-
-  // ---------- ElevenLabs 설정 ----------
-  $("#elOn").checked = settings.el;
-  $("#elKey").value = elKey();
-  $("#elModel").value = settings.elModel;
-  $("#elVoice").value = settings.elVoice;
-  async function renderElInfo(extra) {
-    const c = await idbCount().catch(() => 0);
-    const parts = [];
-    if (settings.el && !elKey()) parts.push("API 키를 입력하세요.");
-    else if (settings.el && !settings.elVoice) parts.push("목소리를 고르세요.");
-    else if (useEL()) parts.push("ElevenLabs 음성 사용 중.");
-    parts.push(`저장된 음성 ${c}개 문장.`);
-    if (extra) parts.push(extra);
-    $("#elInfo").textContent = parts.join(" ");
-    renderPlNote();
-  }
-  $("#elOn").addEventListener("change", e => { settings.el = e.target.checked; elFailed = false; saveSettings(); renderElInfo(); renderLecInfo(); });
-  $("#elKey").addEventListener("change", e => { localStorage.setItem(EL_KEY, e.target.value.trim()); elFailed = false; renderElInfo(); });
-  $("#elModel").addEventListener("change", e => { settings.elModel = e.target.value; saveSettings(); renderElInfo(); });
-  $("#elVoice").addEventListener("change", e => { settings.elVoice = e.target.value.trim(); elFailed = false; saveSettings(); renderElInfo(); });
-  $("#elVoiceSel").addEventListener("change", e => {
-    if (!e.target.value) return;
-    settings.elVoice = e.target.value; $("#elVoice").value = e.target.value; elFailed = false; saveSettings(); renderElInfo();
-  });
-  $("#elLoad").addEventListener("click", async () => {
-    localStorage.setItem(EL_KEY, $("#elKey").value.trim());
-    if (!elKey()) return toast("API 키를 먼저 입력하세요.");
-    try {
-      const r = await fetch("https://api.elevenlabs.io/v1/voices", { headers: { "xi-api-key": elKey() } });
-      if (!r.ok) throw new Error(r.status === 401 ? "API 키를 확인하세요" : "오류 " + r.status);
-      const j = await r.json();
-      const vs = (j.voices || []).sort((a, b) => (b.category === "cloned" || b.category === "professional") - (a.category === "cloned" || a.category === "professional"));
-      $("#elVoiceSel").innerHTML = `<option value="">— 목소리 선택 (${vs.length}개) —</option>` + vs.map(v => {
-        const l = v.labels || {};
-        const desc = [l.gender, l.accent || l.language, l.description || l.descriptive, l.use_case].filter(Boolean).join(", ");
-        return `<option value="${esc(v.voice_id)}">${esc(v.name)}${desc ? " — " + esc(desc) : ""}</option>`;
-      }).join("");
-      if (settings.elVoice && vs.some(v => v.voice_id === settings.elVoice)) $("#elVoiceSel").value = settings.elVoice;
-      else if (vs.length && !settings.elVoice) { settings.elVoice = vs[0].voice_id; $("#elVoice").value = settings.elVoice; $("#elVoiceSel").value = settings.elVoice; saveSettings(); }
-      renderElInfo(await elUsageText());
-      toast(`목소리 ${vs.length}개를 불러왔습니다.`);
-    } catch (err) { toast("목소리 불러오기 실패: " + err.message); }
-  });
-  $("#elTest").addEventListener("click", async () => {
-    localStorage.setItem(EL_KEY, $("#elKey").value.trim());
-    settings.elVoice = $("#elVoice").value.trim(); saveSettings();
-    if (!elKey() || !settings.elVoice) return toast("API 키와 목소리를 먼저 정하세요.");
-    pause();
-    const text = "캐비테이션이란, 유압 회로 안의 압력이 낮아져 기포가 생기고, 그 기포가 터지면서 소음과 침식을 일으키는 현상입니다.";
-    audio.src = silenceURL(60); audio.play().catch(() => { });
-    try {
-      const url = await getAudioURL(text);
-      audio.onended = null; audio.src = url; audio.playbackRate = settings.rate; audio.play();
-      elFailed = false; renderElInfo(await elUsageText());
-    } catch (err) { toast("ElevenLabs 오류: " + err.message); }
-  });
-  $("#elClear").addEventListener("click", async () => {
-    if (!confirm("저장된 ElevenLabs 음성을 모두 지울까요? 다시 들으면 크레딧이 다시 차감됩니다.")) return;
-    await idbClear().catch(() => { }); audioMem.clear(); renderElInfo(); toast("지웠습니다.");
-  });
-  renderElInfo();
 
   // ---------- 시작 ----------
   renderDiagSetup();

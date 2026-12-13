@@ -54,6 +54,7 @@
         <div class="field">
           <label for="diagOrder">순서</label>
           <select id="diagOrder">
+            <option value="freq">기출 빈출 용어부터</option>
             <option value="random">무작위</option>
             <option value="seq">분야 순서대로</option>
           </select>
@@ -173,6 +174,10 @@
           <option value="know">알아요</option>
           <option value="none">미진단</option>
         </select>
+        <select id="gSort">
+          <option value="freq">기출 빈출순</option>
+          <option value="cat">분야순</option>
+        </select>
       </div>
       <button class="btn wide" id="gAddToggle">+ 내 용어 추가</button>
       <form id="gAddForm" hidden>
@@ -197,7 +202,8 @@
   <!-- ===================== 설정 ===================== -->
   <section id="view-settings" class="view">
     <div class="card">
-      <h2>기본 음성 (무료, 기기 내장)</h2>
+      <h2>음성</h2>
+      <p class="muted small">기본 수록 용어는 미리 녹음된 고품질 음성으로 재생됩니다. 아래 목소리는 녹음이 없는 문장(내 용어 등)을 읽을 때 쓰입니다.</p>
       <div class="field">
         <label for="sVoice">목소리</label>
         <select id="sVoice"></select>
@@ -208,33 +214,6 @@
       </div>
       <button class="btn wide" id="sTest">목소리 들어보기</button>
       <p class="muted small" id="sVoiceNote"></p>
-    </div>
-    <div class="card">
-      <h2>고품질 음성 (ElevenLabs)</h2>
-      <p class="muted small">ElevenLabs AI 목소리로 읽어줍니다. 본인 API 키가 필요하며 글자 수만큼 크레딧이 차감됩니다(15분 강의 약 7천 자). 한 번 만든 음성은 이 기기에 저장되어 같은 문장은 다시 차감되지 않습니다. 키는 이 기기 브라우저에만 저장되고 깃허브에는 올라가지 않습니다.</p>
-      <div class="field checks"><label><input type="checkbox" id="elOn"> ElevenLabs 음성 사용</label></div>
-      <div class="field">
-        <label for="elKey">API 키 (elevenlabs.io → Developers → API Keys)</label>
-        <input type="password" id="elKey" placeholder="sk_..." autocomplete="off" spellcheck="false">
-      </div>
-      <div class="field">
-        <label for="elModel">모델</label>
-        <select id="elModel">
-          <option value="eleven_multilingual_v2">Multilingual v2 — 가장 자연스러움 (1자=1크레딧)</option>
-          <option value="eleven_flash_v2_5">Flash v2.5 — 절반 비용, 빠름 (1자=0.5크레딧)</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="elVoiceSel">목소리</label>
-        <div class="row" style="margin:0">
-          <select id="elVoiceSel"><option value="">— 목소리 불러오기를 누르세요 —</option></select>
-          <button class="btn" id="elLoad" style="flex:0 0 auto">불러오기</button>
-        </div>
-        <input id="elVoice" placeholder="또는 Voice ID 직접 입력 (보이스 라이브러리의 한국어 목소리)" spellcheck="false" style="margin-top:8px">
-      </div>
-      <button class="btn wide" id="elTest">ElevenLabs 목소리 들어보기</button>
-      <p class="muted small" id="elInfo"></p>
-      <button class="btn wide" id="elClear">저장된 음성 캐시 지우기</button>
     </div>
     <div class="card">
       <h2>학습 기록</h2>
@@ -263,6 +242,17 @@
 <script src="data/terms-b.js"></script>
 <script src="data/terms-c.js"></script>
 <script src="data/terms-d.js"></script>
+<script src="data/terms-e.js"></script>
+<script src="data/terms-f.js"></script>
+<script src="data/terms-g.js"></script>
+<script src="data/terms-h.js"></script>
+<script src="data/terms-i.js"></script>
+<script src="data/terms-j.js"></script>
+<script src="data/terms-k.js"></script>
+<script src="data/terms-l.js"></script>
+<script src="data/freq.js"></script>
+<script src="js/lecture.js"></script>
+<script src="audio/manifest.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

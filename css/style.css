@@ -195,7 +195,7 @@ textarea { resize: vertical; }
 details summary { cursor: pointer; color: var(--primary); margin-top: 8px; }
 
 /* 용어집 */
-.filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.filters { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; }
 #gAddForm { display: grid; gap: 8px; margin-top: 10px; }
 .gitem { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; overflow: hidden; }
 .gitem > button.ghead {
@@ -221,3 +221,5 @@ details summary { cursor: pointer; color: var(--primary); margin-top: 8px; }
   font-size: 14px; opacity: 0; pointer-events: none; transition: .25s; z-index: 50; max-width: 90vw; text-align: center;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.stars { color: #e0a020; letter-spacing: -1px; }
