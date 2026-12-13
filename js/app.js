@@ -103,14 +103,14 @@
     if (scope === "new") list = list.filter(t => st(t.id) === "none");
     if (scope === "weak") list = list.filter(t => ["unknown", "vague"].includes(st(t.id)));
     if (order === "random") shuffle(list);
-    if (order === "freq") { shuffle(list); list.sort((a, b) => freqOf(b) - freqOf(a)); }
+    if (order === "freq") { shuffle(list); list.sort(byFreq); }
     startDiag(list);
   });
 
   function showCard() {
     if (di >= dq.length) return finishDiag();
     const t = dq[di];
-    $("#fcCat").textContent = (t.cat || "기타") + "  " + stars(t);
+    $("#fcCat").textContent = `${t.cat || "기타"}  ${stars(t)}  ${kichulLabel(t)}`;
     $("#fcTerm").textContent = t.term;
     $("#fcAlias").textContent = (t.aliases && t.aliases.length) ? t.aliases.join(" · ") : "";
     $("#fcDef").hidden = true;
@@ -206,6 +206,9 @@
   const CLIPS = new Set(((window.AUDIO_CLIPS && window.AUDIO_CLIPS.keys) || "").split(" ").filter(Boolean));
   const clipFor = text => { const k = clipKey(text); return CLIPS.has(k) ? "audio/" + k + ".mp3" : null; };
   const freqOf = t => t.freq || 2;
+  const hits = t => (t.rounds || []).length; // 기출 출제 회차 수
+  const byFreq = (a, b) => freqOf(b) - freqOf(a) || hits(b) - hits(a);
+  const kichulLabel = t => hits(t) ? `기출 ${hits(t)}회` : "기출 없음";
   const stars = t => "★".repeat(freqOf(t)) + "☆".repeat(3 - freqOf(t));
 
   // 문장마다 어떤 음성으로 읽을지: 미리 녹음된 음성 > 기기 내장 음성
@@ -244,14 +247,13 @@
     // 몰라요 먼저 → 기출 빈도 높은 순 → 덜 들은 순 → 오래전에 판정한 순
     const pool = TERMS.filter(t => wanted.includes(st(t.id)) && (!opt.cat || t.cat === opt.cat))
       .sort((a, b) => rank[st(a.id)] - rank[st(b.id)]
-        || (freqOf(b) - freqOf(a))
+        || byFreq(a, b)
         || ((status[a.id].n || 0) - (status[b.id].n || 0))
         || (status[a.id].t - status[b.id].t));
     if (!pool.length) return null;
 
     let segs = [];
     const used = [];
-    const intro = [fixedSeg(PHRASE.start, "강의 시작", "intro", 400)];
     for (const t of pool) {
       if (used.length >= window.Lecture.MAX_TERMS) break;
       const s = termSegments(t, used.length, opt);
@@ -263,19 +265,13 @@
     let round = 0;
     while (estSec(segs) < target * 0.9 && round < window.Lecture.MAX_ROUNDS) {
       round++;
-      segs.push(fixedSeg(PHRASE.review(round), `복습 ${round} 라운드`, "intro", 1200));
+      segs.push(fixedSeg(PHRASE.review(round), `복습 ${round}회`, "intro", 800));
       const order = round % 2 ? used.slice() : shuffle(used.slice());
       for (const t of order) {
         segs = segs.concat(reviewSegments(t, round));
         if (estSec(segs) >= target * 0.98) break;
       }
     }
-    intro.push(fixedSeg(PHRASE.count(used.length), "강의 시작", "intro", round ? 400 : 900));
-    if (round) intro.push(fixedSeg(PHRASE.rounds(round), "강의 시작", "intro", 900));
-    segs = intro.concat(segs);
-    segs.push(fixedSeg(PHRASE.end1, "마무리", "outro", 700));
-    used.forEach(t => segs.push(Object.assign(fixedSeg(PHRASE.name(t), "마무리", "outro", 500))));
-    segs.push(fixedSeg(PHRASE.end2, "마무리", "outro", 0));
     return { segs, used, rounds: round, total: estSec(segs) };
   }
 
@@ -512,19 +508,21 @@
     const cat = $("#gCat").value, sf = $("#gStatus").value;
     const list = TERMS.filter(t => (!cat || t.cat === cat) && (!sf || st(t.id) === sf) &&
       (!q || [t.term, t.def].concat(t.aliases || []).join(" ").toLowerCase().replace(/\s+/g, "").includes(q)));
-    if ($("#gSort").value === "freq") list.sort((a, b) => freqOf(b) - freqOf(a));
-    $("#gCount").textContent = `${list.length}개 용어 · ★ 기출 빈도(★★★ 자주 출제)`;
+    if ($("#gSort").value === "freq") list.sort(byFreq);
+    const K = window.KICHUL;
+    $("#gCount").textContent = `${list.length}개 용어 · ★★★ 3회차 이상 출제, ★★ 1~2회차, ★ 미출제` + (K ? ` (기출 ${K.rounds.length}개 회차 ${K.total}문항 기준)` : "");
     $("#gList").innerHTML = list.map(t => {
       const s = st(t.id);
       const open = openId === t.id;
       return `<div class="gitem" data-id="${esc(t.id)}">
-        <button class="ghead"><span class="gname">${esc(t.term)}${t.custom ? " ✎" : ""}</span><span class="gcat">${esc(t.cat || "")} <span class="stars">${stars(t)}</span></span><span class="pill ${s}">${LABEL[s]}</span></button>
+        <button class="ghead"><span class="gname">${esc(t.term)}${t.custom ? " ✎" : ""}</span><span class="gcat">${esc(t.cat || "")} <span class="stars">${stars(t)}</span> ${hits(t) ? hits(t) + "회" : ""}</span><span class="pill ${s}">${LABEL[s]}</span></button>
         ${open ? `<div class="gbody">
           ${t.aliases && t.aliases.length ? `<p class="muted small">${esc(t.aliases.join(" · "))}</p>` : ""}
           <h4>정의</h4><p>${esc(t.def)}</p>
           ${t.body ? `<h4>설명</h4><p>${esc(t.body)}</p>` : ""}
           ${t.points && t.points.length ? `<h4>핵심 포인트</h4><ul>${t.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
           ${t.exam ? `<h4>출제 포인트</h4><p>${esc(t.exam)}</p>` : ""}
+          ${(t.kichul || []).length ? `<h4>실제 기출 (${t.kichul.length}문항)</h4><ul class="kq">${t.kichul.map(q => `<li><b>${q[0]}회 ${q[1]}교시</b> ${esc(q[2])}</li>`).join("")}</ul>` : ""}
           <div class="gactions">
             <button class="btn sm bad ${s === "unknown" ? "sel" : ""}" data-act="unknown">몰라요</button>
             <button class="btn sm mid ${s === "vague" ? "sel" : ""}" data-act="vague">애매해요</button>

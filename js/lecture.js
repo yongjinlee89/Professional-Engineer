@@ -47,7 +47,7 @@
     start: "건설기계기술사 용어 강의를 시작합니다.",
     count: n => `오늘은 모르는 용어 ${n}개를 공부합니다.`,
     rounds: r => `설명이 끝나면 복습을 ${r}번 반복합니다.`,
-    review: r => `복습 ${r} 라운드입니다. 용어 이름을 듣고, 정의가 나오기 전에 먼저 머릿속으로 떠올려 보세요.`,
+    review: r => `복습 ${r}회.`,
     end1: "오늘 강의를 마칩니다. 오늘 들은 용어를 다시 불러 드리겠습니다.",
     end2: "다시 진단해서 이제 아는 용어는 알아요로 표시하세요."
   };
@@ -57,8 +57,7 @@
     opt = opt || {};
     const seg = [];
     const push = (text, pause, kind) => text && seg.push({ text: spoken(text), pause, term: t.id, title: t.term, cat: t.cat, kind });
-    if (idx != null) push(P.ordinal(idx), 400, "head");
-    push(P.name(t), 1100, idx != null ? "name" : "head");
+    push(P.name(t), 1100, "head"); // 안내 멘트 없이 바로 용어 이름부터
     push(`${josa(t.term, "이란", "란")}, ${t.def}`, 900, "def");
     if (t.body) splitSentences(t.body).forEach(s => push(s, 350, "body"));
     if (t.points && t.points.length) {
@@ -83,10 +82,8 @@
   function allTexts(terms) {
     const set = new Set();
     terms.forEach(t => termSegments(t, null, {}).forEach(s => set.add(s.text)));
-    for (let i = 0; i < MAX_TERMS; i++) set.add(spoken(P.ordinal(i)));
-    for (let n = 1; n <= MAX_TERMS; n++) set.add(spoken(P.count(n)));
-    for (let r = 1; r <= MAX_ROUNDS; r++) { set.add(spoken(P.rounds(r))); set.add(spoken(P.review(r))); }
-    [P.points, P.start, P.end1, P.end2].forEach(s => set.add(spoken(s)));
+    for (let r = 1; r <= MAX_ROUNDS; r++) set.add(spoken(P.review(r)));
+    [P.points].forEach(s => set.add(spoken(s)));
     return Array.from(set);
   }
   // 문장 -> 파일 이름 (64비트 FNV-1a 두 개)

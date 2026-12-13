@@ -1,0 +1,837 @@
+{"round": 98, "period": 1, "q": "금속조직 중에서 레데브라이트(ledeburite)에 대하여 설명하시오?", "cover": ["h-ledeburite"], "new": null, "cat": null}
+{"round": 98, "period": 1, "q": "타이어식 건설기계를 현행 건설기계관리법 및 그 하위 법을 준수하여야 한다. 이경우 축의 종류별로 타이어 부하율의 상한치를 설명하시오?", "cover": ["k-tire-types-load"], "new": null, "cat": null}
+{"round": 98, "period": 1, "q": "웜기어의 설계시 고려하여야 하는 주요 강도 3가지를 그중에서도 통상적으로 설계 실무에서 고려하지 않는 강도는 어떤 것이 있는지 설명하시오?", "cover": ["g-worm-gear", "d-gear-strength"], "new": "웜기어의 강도 설계", "cat": "기계요소설계"}
+{"round": 98, "period": 1, "q": "마르텐싸이트 조직이 경도가 큰 이유를 3가지 설명하시오?", "cover": ["h-martensite"], "new": null, "cat": null}
+{"round": 98, "period": 1, "q": "연 축전지가 원활하게 사용되기 위한 필요 조건을 설명하시오?", "cover": ["i-lead-acid-battery"], "new": null, "cat": null}
+{"round": 98, "period": 1, "q": "불도우저의 트랙이 벗겨지는 이유에 대하여 설명하시오?", "cover": ["k-track-derailment"], "new": null, "cat": null}
+{"round": 98, "period": 1, "q": "DOHC(double over head camshaft) 엔진의 구조와 특징에 대하여 설명하시오?", "cover": ["i-dohc-vvt"], "new": null, "cat": null}
+{"round": 98, "period": 1, "q": "축간거리가 4m 벨트를 지지하는 두 풀리의 지름이 200mm 500mm 길이로 할 때 벨트의 길이를 계산하시오?", "cover": ["g-belt-drive"], "new": null, "cat": null}
+{"round": 98, "period": 1, "q": "건설기계의 작동유 첨가제의 종류를 나열하시오?", "cover": ["l-fluid-additives"], "new": null, "cat": null}
+{"round": 98, "period": 1, "q": "터보형 펌프의 종류와 특징에 대하여 설명하시오?", "cover": ["e-pump-classification", "e-centrifugal-pump", "e-axial-mixed-pump"], "new": null, "cat": null}
+{"round": 98, "period": 1, "q": "와이어로프의 폐기시기에 대하여 설명하시오?", "cover": ["b-wire-rope-discard"], "new": null, "cat": null}
+{"round": 98, "period": 1, "q": "신재생 에너지의 의무 할당제(RPS:Renewable Portfolio Standard )에대하여 설명하시오?", "cover": ["j-rps"], "new": null, "cat": null}
+{"round": 98, "period": 1, "q": "석탄가스화 복합발전에 대하여 설명하시오?", "cover": ["j-igcc"], "new": null, "cat": null}
+{"round": 98, "period": 2, "q": "플랜트 설비 연소 배기가스의 이산화탄소(CO2)의 저감(분리,처분,고정화)기술에 대하여 설명하오?", "cover": ["j-ccus"], "new": null, "cat": null}
+{"round": 98, "period": 2, "q": "플랜트 건설 공사의 배관 시공법에 대하여 설명하시오?", "cover": ["j-piping-construction"], "new": null, "cat": null}
+{"round": 98, "period": 2, "q": "로더를 적화 방식에 따라 분류하고 설명하시오?", "cover": ["k-loader-dumping-type"], "new": null, "cat": null}
+{"round": 98, "period": 2, "q": "카르노 싸이클에 대해 설명하고 한 싸이클 동안 기관이 흡수한 열량을 그려서 설명하시오?", "cover": ["f-carnot-cycle"], "new": null, "cat": null}
+{"round": 98, "period": 2, "q": "플라이 휠(Fly wheel)을 설계할 때 동일한 관성 모맨트를 갖게 하면서 중량을 감소 시키는 방법으로 플라이 휠의 폭을 증가시키는 것보다 플라이 휠의 지름을 증가 시키는 것이 효과적이라는 것을 수식으로 증명하시오?", "cover": ["g-flywheel"], "new": null, "cat": null}
+{"round": 98, "period": 2, "q": "맞물려 돌아가면서 동력을 전달 중인 한 쌍의 기어의 각속도의 비가 일정하기 위한 조건을 제시하고 이를 피치점을 이용하여 설명하시오?", "cover": ["g-law-of-gearing"], "new": null, "cat": null}
+{"round": 98, "period": 3, "q": "배열회수 보일러(HRSG)의 종류를 분류하고 특성에 대하여 설명하시오?", "cover": ["j-thermal-combined-power", "f-steam-plant-efficiency"], "new": "배열회수보일러(HRSG)의 종류", "cat": "플랜트·기계설비"}
+{"round": 98, "period": 3, "q": "대기오염 감시 설비인 굴뚝 자동 측정장치(TMS:Tele-Monitoring system)에 대하여 설명하시오?", "cover": [], "new": "굴뚝 원격감시체계(TMS)", "cat": "플랜트·기계설비"}
+{"round": 98, "period": 3, "q": "유체 클러치의 구조와 작동에 대하여 설명하시오?", "cover": ["c-torque-converter"], "new": "유체 커플링(유체 클러치)", "cat": "동력전달·주행장치"}
+{"round": 98, "period": 3, "q": "크레인의 종류를 나열하고 설명하시오?", "cover": ["b-mobile-crane", "b-tower-crane"], "new": "크레인의 종류(양중기 분류)", "cat": "양중기계"}
+{"round": 98, "period": 3, "q": "웜과 웜 휠을 사용하면 별도의 역회전 방지 장치 없어도 역회전 방지 장치를 제작할 수 있다. 웜과 웜휠을 이용한 역회전 방지 방법을 수식으로 설명하시오?", "cover": ["g-worm-gear", "g-screw-efficiency"], "new": null, "cat": null}
+{"round": 98, "period": 3, "q": "강철조직중 서냉 조지과 급냉 조직의 종류를 나열하고 설명하시오?", "cover": ["h-steel-microstructures", "h-martensite", "h-ttt-cct"], "new": null, "cat": null}
+{"round": 98, "period": 4, "q": "도시 인근 또는 내륙지방의 발전소에 설치하는 복수기 냉각탑의 종류를 분류하고 장 단점을 설명하시오?", "cover": ["j-cooling-tower"], "new": null, "cat": null}
+{"round": 98, "period": 4, "q": "플랜트 공사에서 공사계획 수립시 고려하여야 할 사항을 설명하시오?", "cover": ["j-plant-epc", "j-equipment-input-plan"], "new": null, "cat": null}
+{"round": 98, "period": 4, "q": "유압 모터 중 피스턴 모터를 분류하고 설명하시오?", "cover": ["c-hydraulic-motor"], "new": null, "cat": null}
+{"round": 98, "period": 4, "q": "굴삭기 버킷의 종류를 나열하고 설명하시오?", "cover": ["k-excavator-attachments"], "new": "버킷의 종류와 용량 표시(산적·평적)", "cat": "토공기계"}
+{"round": 98, "period": 4, "q": "현재 국내에서 생산 또는 사용되는 덤프트럭 중에서 정부나 지방자치 단체의 운행허가를 별도로 받지 않고 도시내의 일반 도로를 주행할 수 있는 덤프트럭의 최대 규격을 기재하고 [원문 뒷부분 미확보: 그 이상 규격이 생산되지 않는 이유 설명, 덤프트레일러 제외 조건]", "cover": ["k-dump-overload"], "new": null, "cat": null}
+{"round": 98, "period": 4, "q": "일반 탄소강에 가해지는 탄성 에너지는 ‘스칼라’ 임을 수식으로 증명하시오?", "cover": ["g-impact-load"], "new": "탄성 변형에너지", "cat": "재료역학"}
+{"round": 104, "period": 1, "q": "견인력과 견인계수에 대하여 설명하시오?", "cover": ["a-tractive-force", "a-adhesion-coefficient"], "new": null, "cat": null}
+{"round": 104, "period": 1, "q": "건설기계용 타이어의 특징에 대하여 설명하시오?", "cover": ["k-tire-types-load", "k-tire-tread"], "new": null, "cat": null}
+{"round": 104, "period": 1, "q": "플랜트 기계장치에서 발생하는 캐비테이션부식에 대하여 설명하시오?", "cover": ["e-pump-cavitation", "c-cavitation"], "new": null, "cat": null}
+{"round": 104, "period": 1, "q": "재료의 전탄성에너지(Us)와 비틀림탄성에너지(U1)의 상관관계에 대하여 설명하시오?", "cover": ["g-failure-theory"], "new": "탄성 변형에너지", "cat": "재료역학"}
+{"round": 104, "period": 1, "q": "키와 키홈의 끼워맞춤 종류에 따른 결함 형식을 설명하고 각 형식에 사용되는 키의 종류를 나열하시오?", "cover": ["g-key-spline", "g-tolerance-fit"], "new": null, "cat": null}
+{"round": 104, "period": 1, "q": "볼베어링에서, 하중 F1을 받아 회전속도 n 로 t시간 작동하고 하중 F2를 받아 회전속도 N2 T2시간 작동 할 때, 이 볼베링에 작용하는 평균하중을 구하시오?", "cover": ["d-rolling-bearing-life"], "new": null, "cat": null}
+{"round": 104, "period": 1, "q": "디젤 엔진의 연소과정과 디젤 노크 방지 대책에 대하여 설명하시오?", "cover": ["i-diesel-combustion-stages", "d-diesel-knock-cetane"], "new": null, "cat": null}
+{"round": 104, "period": 1, "q": "유압회로에서 공기가 유입되었을 때 일어나는 현상에 대하여 설명하시오?", "cover": [], "new": "유압회로의 공기 혼입(에어레이션)", "cat": "유압"}
+{"round": 104, "period": 1, "q": "가스 용접시 발생하는 역류 역화 인화를 정의하고 발생 원인에 대하여 설명하시오?", "cover": [], "new": "가스용접과 역화·역류·인화", "cat": "용접공학"}
+{"round": 104, "period": 1, "q": "건설기계에 사용되는 유압 필터의 압력 손실에 영향을 미치는 요소에 대하여 설명하시오?", "cover": ["l-filter-location"], "new": "유압 필터 여과성능과 압력손실", "cat": "유압"}
+{"round": 104, "period": 1, "q": "건설기계 유압시스템에 고려해야할 사항에 대하여 설명하시오?", "cover": ["l-hydraulic-system-design"], "new": null, "cat": null}
+{"round": 104, "period": 1, "q": "금속 재료의 강도 연성 및 인성에 대하여 설명하시오?", "cover": ["h-tensile-test"], "new": "재료의 기계적 성질(강도·강성·연성·인성)", "cat": "금속재료"}
+{"round": 104, "period": 1, "q": "금속 아크용접 설계 시 고려해야할 사항에 대하여 설명하시오?", "cover": ["h-weld-joint-design"], "new": null, "cat": null}
+{"round": 104, "period": 2, "q": "저소음 저진동에 사용되는 기초공사용 기계에 대하여 설명 하시오?", "cover": ["b-earth-auger", "b-hydraulic-hammer", "d-noise-vibration"], "new": null, "cat": null}
+{"round": 104, "period": 2, "q": "덤프트럭의 적재함과 경사 방향에 따라 분류하시오", "cover": ["a-dump-truck", "k-dump-overload"], "new": null, "cat": null}
+{"round": 104, "period": 2, "q": "자동하중 브레이크에 대하여 설명하시오", "cover": ["g-brake"], "new": "자동하중 브레이크", "cat": "기계요소설계"}
+{"round": 104, "period": 2, "q": "맞물려 있는 헬리컬 기어에서 치직각모듈 m 비틀림각 B 잇수가 각각 Z1 Z2 일 때 중심거리를 유도하시오", "cover": ["g-helical-bevel-gear"], "new": null, "cat": null}
+{"round": 104, "period": 2, "q": "다음에 게시하는 유압기기들을 모두 활용하여 안전하게 작동되는 기호 회로도를 작도하시오. 유량계, 릴리프밸브, 엔진, 통기공, 오일냉각기, 커플링, 정용량형 유압펌프, 주관로, 파이롯 관로, 전자 유압 작동형 4포트 3위치 방향제어벨브 가변형체크밸브, 복동형 유압실린더, 오일탱크, 회전방향, 스트레이터, 축압기", "cover": ["l-hydraulic-system-design"], "new": "유압 기호와 회로도 작성", "cat": "유압"}
+{"round": 104, "period": 2, "q": "건설공사용 타워크레인의 카운터 지브를 설치하고자 한다. 안전하게 설치하기 위한 작업절차를 구체적으로기술하시오?", "cover": ["b-tc-erection-safety"], "new": null, "cat": null}
+{"round": 104, "period": 3, "q": "굴삭기의 선회장치에 대하여 설명하시오?", "cover": ["k-excavator-swing", "l-swing-system"], "new": null, "cat": null}
+{"round": 104, "period": 3, "q": "이동식 크레인의 인양능력에 대하여 설명하시오? (1) 인양 능력 결정요소 (2) 붐 각도 작업반경과 인양 능력의관계 (3) 정격총하중과 정격하중 정격총하중과 임계하중과의 관계 (4) 하중 시험", "cover": ["b-rated-load", "b-crane-stability", "b-mobile-crane"], "new": null, "cat": null}
+{"round": 104, "period": 3, "q": "평벨트 진동에서 두풀리의 지름을 Da Db 라고 하고, 중심거리를 C 라고 한다. 평행걸기를 할 때 벨트의 길이를 구하는 식을 유도하시오?", "cover": ["g-belt-drive"], "new": null, "cat": null}
+{"round": 104, "period": 3, "q": "디젤기관의 배기가스 발생 기구와 재순환장치의원리와 특징에 대하여 설명하시오?", "cover": ["d-egr", "i-nox-pm-tradeoff"], "new": null, "cat": null}
+{"round": 104, "period": 3, "q": "아크용접봉의 역할과 피복제의 역할 성분에 대하여설명하시오?", "cover": ["h-smaw"], "new": null, "cat": null}
+{"round": 104, "period": 3, "q": "쇄석기의 종류, 주요 구조 및 기능에 대하여 설명하시오?", "cover": ["k-crusher-types"], "new": null, "cat": null}
+{"round": 104, "period": 4, "q": "크레인의 기본동작에 대하여 설명하시오?", "cover": ["b-mobile-crane"], "new": "크레인의 기본동작(권상·기복·선회·주행)", "cat": "양중기계"}
+{"round": 104, "period": 4, "q": "유압식 굴삭기의 동력전달 장치에 대하여설명하시오?", "cover": ["a-excavator", "c-hydraulic-motor", "c-final-drive"], "new": null, "cat": null}
+{"round": 104, "period": 4, "q": "플랜트 배관 시스템의 응력을 완화시켜주는 지지장치와 신축이음에 대하여 설명하시오?", "cover": ["j-piping-construction", "j-pipe-stress-analysis"], "new": null, "cat": null}
+{"round": 104, "period": 4, "q": "페트로프의베어링식을 유도하고 미끄럼베어링의 마찰과 윤활 특성에 대하여 설명하시오?", "cover": ["g-sommerfeld-petroff", "g-sliding-bearing"], "new": null, "cat": null}
+{"round": 104, "period": 4, "q": "두 개의 회전축을 연결하여동력을 전달하고자 한다. 축 이음의 사용 목적에 따라 분류과 기능에 대하여 설명하시오.", "cover": ["g-coupling", "g-universal-joint", "g-clutch"], "new": null, "cat": null}
+{"round": 104, "period": 4, "q": "유압회로에서 발견되는 오염물에 대하여 설명하시오?", "cover": ["c-contamination-nas"], "new": null, "cat": null}
+{"round": 119, "period": 1, "q": "유압 작동유의 기능과 구비조건을 5가지씩 쓰시오.", "cover": ["l-hydraulic-fluid-types"], "new": "유압 작동유의 기능과 구비조건", "cat": "유압"}
+{"round": 119, "period": 1, "q": "굴삭기의 5대 작동기능에 대하여 설명하시오.", "cover": ["a-excavator"], "new": null, "cat": null}
+{"round": 119, "period": 1, "q": "송풍기의 종류를 나열하고 팬, 블로워, 압축기의 분류기준을 설명하시오.", "cover": ["e-fan-classification"], "new": null, "cat": null}
+{"round": 119, "period": 1, "q": "재료의 강도(Strength)와 강성(Stiffness)에 대하여 설명하시오.", "cover": [], "new": "재료의 기계적 성질(강도·강성·연성·인성)", "cat": "금속재료"}
+{"round": 119, "period": 1, "q": "유압장치(Hydraulic System)에서 유체가 작동하는 원리를 설명하시오.", "cover": ["c-pascal"], "new": null, "cat": null}
+{"round": 119, "period": 1, "q": "타워크레인의 종류 3가지를 쓰고 도심지 공사에 적합한 타워크레인 하나를 선정하여 그 이유를 설명하시오.", "cover": ["b-tower-crane"], "new": null, "cat": null}
+{"round": 119, "period": 1, "q": "압력이 큰 대형펌프에 사용하는 축봉장치(Stuffing Box)에 대하여 설명하시오.", "cover": ["e-shaft-seal"], "new": null, "cat": null}
+{"round": 119, "period": 1, "q": "모터그레이더의 선회반경을 작게 하는 장치에 대하여 설명하시오.", "cover": ["a-motor-grader", "k-grader-blade", "k-steering"], "new": null, "cat": null}
+{"round": 119, "period": 1, "q": "유도전동기 회전수 제어 방식 중 인버터(Inverter) 제어의 원리를 설명하시오.", "cover": ["e-flow-control"], "new": "유도전동기 인버터(VVVF) 제어", "cat": "플랜트·기계설비"}
+{"round": 119, "period": 1, "q": "지게차의 동력전달장치 중 토크컨버터식과 전동식의 동력전달 순서를 설명하시오.", "cover": ["k-forklift", "c-torque-converter"], "new": "지게차의 종류와 동력전달·안전장치", "cat": "건설기계 일반"}
+{"round": 119, "period": 1, "q": "볼류트펌프(Volute Pump)와 터빈펌프(Turbine Pump)를 비교하여 설명하시오.", "cover": ["e-centrifugal-pump"], "new": null, "cat": null}
+{"round": 119, "period": 1, "q": "산소가 용접부에 미치는 영향에 대하여 설명하시오.", "cover": [], "new": "용접부에 대한 가스(산소·질소·수소)의 영향", "cat": "용접공학"}
+{"round": 119, "period": 1, "q": "덤프트럭 브레이크 장치에서 자기작동작용에 대하여 설명하시오.", "cover": ["g-brake", "k-brake-system"], "new": null, "cat": null}
+{"round": 119, "period": 2, "q": "건설공사 기계화 시공시 발생되는 공해의 종류, 원인 및 대책을 설명하시오.", "cover": ["d-noise-vibration"], "new": "건설공사 환경공해와 대책", "cat": "안전·법규"}
+{"round": 119, "period": 2, "q": "내연기관의 오토사이클과 디젤사이클을 비교하여 설명하시오.", "cover": ["f-otto-diesel-sabathe"], "new": null, "cat": null}
+{"round": 119, "period": 2, "q": "화력발전소에서 사용하는 응축수펌프(Condensate Pump)의 NPSH에 대하여 설명하시오.", "cover": ["e-npsh"], "new": null, "cat": null}
+{"round": 119, "period": 2, "q": "건설기계에 사용하는 토크컨버터의 토크 변환 원리를 설명하시오.", "cover": ["c-torque-converter"], "new": null, "cat": null}
+{"round": 119, "period": 2, "q": "수력발전소에서 흡출관(Draft tube)의 기능과 흡출관 효율에 대하여 설명하시오.", "cover": ["e-water-turbine"], "new": "수차 흡출관(드래프트 튜브)", "cat": "유체기계"}
+{"round": 119, "period": 2, "q": "그림과 같은 원형단면의 기둥에 하중이 편심으로 작용할 때 A점에서의 응력 σA가 0(MPa)이 되는 편심량(e)과 최대압축응력 σB(MPa)를 구하시오. [그림: 직경 30cm, P=150kN]", "cover": ["g-beam-bending"], "new": "편심하중을 받는 기둥(조합응력)", "cat": "재료역학"}
+{"round": 119, "period": 3, "q": "기계설비에 사용되는 금속재료 선정시 고려해야 할 성질에 대하여 설명하시오.", "cover": [], "new": "재료의 기계적 성질(강도·강성·연성·인성)", "cat": "금속재료"}
+{"round": 119, "period": 3, "q": "유압회로도(Oil pressure Circuit Diagram)의 종류와 유압실린더의 속도제어 회로 방식 3가지를 설명하시오.", "cover": ["l-speed-control-circuit"], "new": "유압 기호와 회로도 작성", "cat": "유압"}
+{"round": 119, "period": 3, "q": "내연기관의 과급장치 중 기계식 과급과 배기가스 터보 과급을 비교하여 설명하시오.", "cover": ["i-supercharger", "d-turbo-intercooler"], "new": null, "cat": null}
+{"round": 119, "period": 3, "q": "통풍계통에 설치하는 PAF(Primary Air Fan), FDF(Forced Draft Fan), IDF(Induced Draft Fan)의 기능과 형식에 대하여 설명하시오.", "cover": ["e-fan-classification", "j-boiler"], "new": "발전소 통풍계통 송풍기(FDF·IDF·PAF)", "cat": "플랜트·기계설비"}
+{"round": 119, "period": 3, "q": "디젤기관의 연소 과정 4단계를 설명하시오.", "cover": ["i-diesel-combustion-stages"], "new": null, "cat": null}
+{"round": 119, "period": 3, "q": "저널베어링(Journal Bearing)의 마찰특성에 대하여 설명하시오.", "cover": ["g-sliding-bearing", "g-sommerfeld-petroff"], "new": null, "cat": null}
+{"round": 119, "period": 4, "q": "철골공사에서 비틀림 전단볼트(Torque shear bolt)와 고장력 볼트를 비교하여 설명하시오.", "cover": ["g-bolt-loosening"], "new": "고장력 볼트 접합과 토크전단볼트", "cat": "기계요소설계"}
+{"round": 119, "period": 4, "q": "펌프장에서 발생하는 수격작용(Water Hammering)과 관련하여 충격파의 전파 속도에 대하여 설명하시오.", "cover": ["e-water-hammer"], "new": null, "cat": null}
+{"round": 119, "period": 4, "q": "플랜트 설비의 EPC 개념을 설명하고 각 단계별 업무를 설명하시오.", "cover": ["j-plant-epc"], "new": null, "cat": null}
+{"round": 119, "period": 4, "q": "전자제어 디젤엔진의 장점과 시스템 구조에 대하여 설명하시오.", "cover": ["d-common-rail"], "new": null, "cat": null}
+{"round": 119, "period": 4, "q": "다단터빈펌프에서의 추력(Thrust) 발생원인과 대책에 대하여 설명하시오.", "cover": ["e-axial-thrust"], "new": null, "cat": null}
+{"round": 119, "period": 4, "q": "그림과 같은 용접부 균열(Crack)의 발생원인과 대책에 대하여 설명하시오.", "cover": ["h-cold-hot-cracking", "d-weld-defects"], "new": null, "cat": null}
+{"round": 117, "period": 1, "q": "펌프로 알코올 이송 시 이송 가능한 최대 설치높이는 알코올 표면으로부터 몇 m이어야 하는지 쓰시오. (단, 표준대기압 기준, 알코올 비중은 0.79)", "cover": ["e-npsh"], "new": null, "cat": null}
+{"round": 117, "period": 1, "q": "점도지수(VI : Viscosity Index)에 대하여 설명하시오.", "cover": ["c-viscosity-index"], "new": null, "cat": null}
+{"round": 117, "period": 1, "q": "KS기준에서 구조용 강재 SS400의 개정된 명칭과 강도의 변경내용에 대해 설명하시오.", "cover": [], "new": "구조용 강재 KS 명칭 개정(SS275 등)", "cat": "금속재료"}
+{"round": 117, "period": 1, "q": "나사펌프(Screw pump)의 용도 및 장·단점에 대하여 설명하시오.", "cover": ["c-hydraulic-pump-types"], "new": "나사펌프(스크루펌프)", "cat": "유체기계"}
+{"round": 117, "period": 1, "q": "IP 등급(Ingress Protection Code)에 대하여 설명하시오.", "cover": [], "new": "IP 보호등급", "cat": "플랜트·기계설비"}
+{"round": 117, "period": 1, "q": "밀러지수(Miller Index) 대하여 설명하시오.", "cover": [], "new": "결정구조와 밀러지수", "cat": "금속재료"}
+{"round": 117, "period": 1, "q": "「건설기계 안전기준에 관한 규칙」에서 정하는 대형건설기계의 범위에 대하여 설명하시오.", "cover": ["d-safety-standard-rule"], "new": "대형건설기계의 범위와 특별표지", "cat": "안전·법규"}
+{"round": 117, "period": 1, "q": "배출가스 저감장치 중 선택적 촉매환원장치(SCR : Selective Catalytic Reduction)에 대하여 설명하시오.", "cover": ["d-scr"], "new": null, "cat": null}
+{"round": 117, "period": 1, "q": "재료의 항복강도와 오프셋(Off-Set)방법에 의한 항복강도 결정에 대하여 설명하시오.", "cover": ["h-tensile-test"], "new": null, "cat": null}
+{"round": 117, "period": 1, "q": "큰 축 하중을 받는 부재의 운동에 이용되는 나사 종류 4가지에 대하여 설명하시오.", "cover": ["g-screw-thread-type"], "new": null, "cat": null}
+{"round": 117, "period": 1, "q": "구름베어링 설계 시 틈새(Clearance)의 필요성과 선정방법에 대하여 설명하시오.", "cover": ["g-rolling-bearing-type"], "new": "구름베어링 내부틈새", "cat": "기계요소설계"}
+{"round": 117, "period": 1, "q": "디젤기관 내 피스톤링(Piston ring)의 플러터(flutter) 현상에 대하여 설명하고, 이에 대한 방지법에 대하여 쓰시오.", "cover": ["i-piston-ring"], "new": null, "cat": null}
+{"round": 117, "period": 1, "q": "SI 단위계에서 사용되는 기본단위 7가지를 쓰시오.", "cover": [], "new": "SI 기본단위", "cat": "건설기계 일반"}
+{"round": 117, "period": 2, "q": "건설기계의 무한궤도가 이탈되는 원인과 트랙 장력을 조정하는 방법에 대하여 설명하시오.", "cover": ["k-track-derailment", "c-track-tension"], "new": null, "cat": null}
+{"round": 117, "period": 2, "q": "유체 전동장치 축이음 방법 중 유체클러치의 종류 2가지에 대하여 설명하시오.", "cover": ["c-torque-converter"], "new": "유체 커플링(유체 클러치)", "cat": "동력전달·주행장치"}
+{"round": 117, "period": 2, "q": "표면경화법 중 침탄법(carburizing)에 대하여 설명하시오.", "cover": ["d-surface-hardening"], "new": null, "cat": null}
+{"round": 117, "period": 2, "q": "건설기계에 사용되는 공기브레이크(air brake)의 장·단점과 작동방법에 대하여 설명하시오.", "cover": ["k-brake-system"], "new": null, "cat": null}
+{"round": 117, "period": 2, "q": "축 설계 시 고려할 사항 및 바하(Bach)의 축공식에 대하여 설명하시오.", "cover": ["g-shaft-design"], "new": null, "cat": null}
+{"round": 117, "period": 2, "q": "용접결함 중 라멜라테어(lamellar tear)의 발생원인과 방지 대책에 대하여 설명하시오.", "cover": ["h-lamellar-tearing"], "new": null, "cat": null}
+{"round": 117, "period": 3, "q": "건설작업용 리프트「방호장치의 제작 및 안전기준」에 대하여 쓰고, 리프트의 설치·해체 작업 시 조치사항에 대하여 설명하시오.", "cover": [], "new": "건설작업용 리프트와 이삿짐운반용 리프트", "cat": "양중기계"}
+{"round": 117, "period": 3, "q": "기어(gear)설계 시 다음 사항에 대하여 설명하시오. ① 언더컷(under-cut) ② 한계 잇수 ③ 백래시(back-lash)", "cover": ["g-undercut-profile-shift"], "new": "기어의 백래시와 이의 간섭", "cat": "기계요소설계"}
+{"round": 117, "period": 3, "q": "원형관 층류 유동에서의 하겐-포아젤(Hagen-Poiseuille)식이 아래와 같음을 증명하시오. Q = ΔPπd⁴/(128μl) (단, Q: 유량, ΔP: 입출구간압력차, d: 직경, μ: 점도계수, l: 관의길이)", "cover": ["f-darcy-weisbach"], "new": null, "cat": null}
+{"round": 117, "period": 3, "q": "금속재료의 피로(fatigue)시험과 크리프(creep)시험에 대해 각각 설명하시오.", "cover": ["d-fatigue-sn", "d-creep"], "new": null, "cat": null}
+{"round": 117, "period": 3, "q": "디젤기관에서 연소 후 주로 배출되는 질소산화물(NOx)과 입자상 물질(PM)의 상호관계 및 생성원인에 대하여 설명하시오.", "cover": ["i-nox-pm-tradeoff"], "new": null, "cat": null}
+{"round": 117, "period": 3, "q": "화력 발전소에서 석탄 등의 운송에 사용되는 벨트 컨베이어의 특징과 설비계획 상 유의사항에 대해 설명하시오.", "cover": ["j-belt-conveyor"], "new": null, "cat": null}
+{"round": 117, "period": 4, "q": "미끄럼 베어링 윤활 고려 시 미끄럼 면에서 발생하는 마찰형태 3가지를 설명하시오.", "cover": ["d-wear-lubrication", "g-sliding-bearing"], "new": null, "cat": null}
+{"round": 117, "period": 4, "q": "이동식크레인의 양중계획 및 장비 선정 시 고려할 사항에 대하여 설명하시오.", "cover": ["j-heavy-lift-plan", "k-crane-selection"], "new": null, "cat": null}
+{"round": 117, "period": 4, "q": "PAUT(Phased Array Ultra Sonic Test)의 국내 도입현황과 RT(Radiographic Test) 대비 장·단점에 대하여 설명하시오.", "cover": ["d-ndt"], "new": "위상배열 초음파탐상(PAUT)", "cat": "용접공학"}
+{"round": 117, "period": 4, "q": "가스터빈의 기본 사이클인 브레이튼 싸이클(Brayton-Cycle)의 작동원리 및 특징에 대하여 설명하시오.", "cover": ["f-brayton-cycle"], "new": null, "cat": null}
+{"round": 117, "period": 4, "q": "덤프트럭 적재함의 제작 요건과 적재함 기울기 변위량을 각각 설명하시오.", "cover": ["k-dump-overload", "d-safety-standard-rule"], "new": null, "cat": null}
+{"round": 117, "period": 4, "q": "NPSHa(유효흡입수두)와 NPSHr(필요흡입수두)의 산출방법을 각각 설명하고, 이를 cavitation과 연관시켜 설명하시오.", "cover": ["e-npsh", "e-pump-cavitation"], "new": null, "cat": null}
+{"round": 114, "period": 1, "q": "건설기계의 사용 목적에 적합한 유압 모터를 선정하고 그 회로를 결정하는 순서에 대하여 설명하시오.", "cover": ["c-hydraulic-motor", "l-hydraulic-system-design"], "new": null, "cat": null}
+{"round": 114, "period": 1, "q": "디젤엔진에 사용되는 인터쿨러(intercooler) 또는 애프터쿨러(aftercooler)에 대하여 설명하시오.", "cover": ["d-turbo-intercooler"], "new": null, "cat": null}
+{"round": 114, "period": 1, "q": "건설기계관리법에 의한 롤러(roller)의 구조 및 규격 표시 방법에 대하여 설명하시오.", "cover": ["b-vibratory-roller", "b-tire-roller"], "new": "롤러의 분류와 규격 표시", "cat": "콘크리트·포장·다짐기계"}
+{"round": 114, "period": 1, "q": "유체기계 등에 사용되는 O-링의 구비조건에 대하여 5가지만 설명하시오.", "cover": ["l-seals"], "new": null, "cat": null}
+{"round": 114, "period": 1, "q": "엔진 베어링의 크러시(crush)에 대하여 설명하시오.", "cover": [], "new": "엔진 베어링(크러시·스프레드)", "cat": "내연기관"}
+{"round": 114, "period": 1, "q": "기어펌프의 폐입현상에 대하여 설명하시오.", "cover": ["c-hydraulic-pump-types"], "new": "기어펌프 폐입현상", "cat": "유압"}
+{"round": 114, "period": 1, "q": "플랜트 구조물 설계에 사용되는 재료의 허용응력을 정하기 위한 안전계수 결정 시 고려 사항에 대하여 설명하시오.", "cover": ["g-safety-factor"], "new": null, "cat": null}
+{"round": 114, "period": 1, "q": "건설기계 검사의 종류에 대하여 설명하시오.", "cover": ["a-machine-inspection"], "new": null, "cat": null}
+{"round": 114, "period": 1, "q": "타워크레인의 텔레스코핑 케이지(telescoping cage)에 대하여 설명하시오.", "cover": ["b-telescoping"], "new": null, "cat": null}
+{"round": 114, "period": 1, "q": "증기보일러에서 사용되는 증기축압기(steam accumulator) 중 변압식과 정압식에 대하여 설명하시오.", "cover": ["j-boiler"], "new": "증기 어큐뮬레이터", "cat": "플랜트·기계설비"}
+{"round": 114, "period": 1, "q": "용접 결함 중 용입부족에 대하여 설명하시오.", "cover": ["d-weld-defects"], "new": null, "cat": null}
+{"round": 114, "period": 1, "q": "금속재료의 피로파괴에 대하여 설명하시오.", "cover": ["d-fatigue-sn"], "new": null, "cat": null}
+{"round": 114, "period": 1, "q": "미끄럼 베어링의 구비조건에 대하여 5가지만 설명하시오.", "cover": ["g-sliding-bearing"], "new": "미끄럼베어링 재료와 구비조건", "cat": "기계요소설계"}
+{"round": 114, "period": 2, "q": "휠형 로더의 전도하중(static tipping load) 및 버킷 용량에 대하여 설명하시오.", "cover": ["a-loader"], "new": "버킷의 종류와 용량 표시(산적·평적)", "cat": "토공기계"}
+{"round": 114, "period": 2, "q": "용접균열방지법을 예열, 용접재료 및 용접시공 측면에서 설명하시오.", "cover": ["h-cold-hot-cracking", "h-preheat-pwht", "h-carbon-equivalent"], "new": null, "cat": null}
+{"round": 114, "period": 2, "q": "건설기계에 사용되는 각종 와이어 로프(wire rope)의 꼬임방법, 공식에 의한 선정방법 및 사용상 주의사항에 대하여 설명하시오.", "cover": ["b-wire-rope-lay", "b-wire-rope-discard"], "new": null, "cat": null}
+{"round": 114, "period": 2, "q": "플랜트 배관의 기밀시험에 대하여 설명하시오.", "cover": ["j-pipe-weld-hydrotest"], "new": null, "cat": null}
+{"round": 114, "period": 2, "q": "신재생에너지 중 수소의 제조방식에 대하여 설명하시오.", "cover": ["j-hydrogen-plant"], "new": null, "cat": null}
+{"round": 114, "period": 2, "q": "유압 작동유의 구비조건과 첨가제에 대하여 설명하시오.", "cover": ["l-fluid-additives"], "new": "유압 작동유의 기능과 구비조건", "cat": "유압"}
+{"round": 114, "period": 3, "q": "타워크레인의 안전검사 중 권상장치의 점검사항에 대하여 설명하시오.", "cover": ["b-tc-erection-safety", "b-wire-rope-discard"], "new": "타워크레인 안전검사(권상장치 점검)", "cat": "양중기계"}
+{"round": 114, "period": 3, "q": "건설기계 등의 구성품(부품)파손에서 원인해석을 위한 일반적인 파손분석 순서에 대하여 설명하시오.", "cover": [], "new": "기계부품 파손 양식과 파손분석", "cat": "재료역학"}
+{"round": 114, "period": 3, "q": "유체기계에서 축봉장치의 필요성 및 종류에 대하여 설명하시오.", "cover": ["e-shaft-seal"], "new": null, "cat": null}
+{"round": 114, "period": 3, "q": "유압펌프의 소음발생 조건 및 방지법에 대하여 설명하시오.", "cover": ["l-hydraulic-noise"], "new": null, "cat": null}
+{"round": 114, "period": 3, "q": "배관공사 완료 시 플러싱(flushing)작업의 이유와 방식에 대하여 설명하시오.", "cover": ["l-hydraulic-flushing"], "new": null, "cat": null}
+{"round": 114, "period": 3, "q": "아래 그림의 생활폐기물 소각로에서 각 지점(①, ②, ③, ④)의 온도제어 범위와 이유를 설명하고, TMS(Tele-Monitoring System)에서 측정되는 대기오염가스를 제어하는 설비(ⓐ, ⓑ, ⓒ, ⓓ, ⓔ)에 대하여 설명하시오.", "cover": ["j-dust-collector", "j-fgd-denox"], "new": "소각로(폐기물 소각 플랜트)", "cat": "플랜트·기계설비"}
+{"round": 114, "period": 4, "q": "디젤엔진 배기가스 저감장치 중 전처리 장치의 적용방식에 대하여 설명하시오.", "cover": ["d-egr", "d-common-rail", "d-turbo-intercooler"], "new": null, "cat": null}
+{"round": 114, "period": 4, "q": "콘크리트 펌프의 개요를 설명하고, 구동방법에 따라 3가지로 분류한 후 각각에 대하여 설명하시오.", "cover": ["b-concrete-pump"], "new": null, "cat": null}
+{"round": 114, "period": 4, "q": "금속의 방식(anticorrosion)에 대하여 설명하시오.", "cover": ["h-corrosion-protection"], "new": null, "cat": null}
+{"round": 114, "period": 4, "q": "유압장치에서 발생하는 이상현상에 대하여 설명하시오.", "cover": ["c-cavitation", "c-surge-pressure", "c-chattering"], "new": null, "cat": null}
+{"round": 114, "period": 4, "q": "원심펌프 진동의 기계적 원인과 방지대책에 대하여 설명하시오.", "cover": ["e-pump-vibration"], "new": null, "cat": null}
+{"round": 114, "period": 4, "q": "하수처리장 혐기소화가스의 특성과 가스 중 황화수소를 제거하는 기술에 대하여 설명하시오.", "cover": [], "new": "소화가스(바이오가스) 정제와 탈황", "cat": "플랜트·기계설비"}
+{"round": 113, "period": 1, "q": "지게차에 사용되는 타이어 및 동력원의 종류에 대하여 설명하시오.", "cover": ["k-forklift"], "new": "지게차의 종류와 동력전달·안전장치", "cat": "건설기계 일반"}
+{"round": 113, "period": 1, "q": "고정식 타워크레인의 지지 방법에 대하여 설명하시오.", "cover": ["b-tower-crane"], "new": "타워크레인 지지방식", "cat": "양중기계"}
+{"round": 113, "period": 1, "q": "역류방지 밸브 종류중 하나인 논슬램 체크밸브(Non Slam Check Valve)에 대하여 설명하시오.", "cover": ["j-valve-selection", "e-water-hammer"], "new": "논슬램 체크밸브", "cat": "플랜트·기계설비"}
+{"round": 113, "period": 1, "q": "건설기계가 갖추어야할 기본 요구조건에 대하여 설명하시오.", "cover": [], "new": "건설기계의 구비조건", "cat": "건설기계 일반"}
+{"round": 113, "period": 1, "q": "굴삭기의 주행장치에 따른 주행속도에 대하여 설명하시오.", "cover": ["a-excavator", "c-undercarriage"], "new": null, "cat": null}
+{"round": 113, "period": 1, "q": "나사표기법에 의거하여 표기된 '2N M20x1.5'에 대하여 설명하시오.", "cover": ["g-screw-thread-type"], "new": "나사의 표기법", "cat": "기계요소설계"}
+{"round": 113, "period": 1, "q": "축의 위험속도 및 위험속도식에 대하여 설명하시오. (단, 축이 중앙에 한 개의 회전질량을 가진 축이며 자중은 무시)", "cover": ["g-critical-speed"], "new": null, "cat": null}
+{"round": 113, "period": 1, "q": "공정표 표시방법중 ADM(Arrow Diagram Method), PDM(Precedence Diagram Method)에 대하여 설명하시오.", "cover": [], "new": "공정관리 기법(공정표·관리수준)", "cat": "시공관리·경제성"}
+{"round": 113, "period": 1, "q": "건설기계 안전기준에 관한 규칙에서 정하는 타워크레인의 정격하중, 권상하중, 자립고에 대하여 설명하시오.", "cover": ["b-rated-load", "b-tower-crane"], "new": null, "cat": null}
+{"round": 113, "period": 1, "q": "강의 성질에 영향을 미치는 Si(규소), Mn(망간), Ni(니켈), P(인), S(황)의 효과에 대하여 설명하시오.", "cover": ["h-alloying-elements"], "new": null, "cat": null}
+{"round": 113, "period": 1, "q": "열역학 기본법칙(열역학 0∼3법칙)에 대하여 설명하시오.", "cover": ["f-first-law", "f-second-law-entropy"], "new": "열역학 제0법칙과 제3법칙", "cat": "열역학"}
+{"round": 113, "period": 1, "q": "축전지에서 충전하고 방전할 때의 화학식을 쓰고, 축전지의 필요조건을 설명하시오.", "cover": ["i-lead-acid-battery"], "new": null, "cat": null}
+{"round": 113, "period": 1, "q": "안전보건 기술지침(KOSHA GUIDE)에 명시되어 있는 특별표지 부착대상 건설기계에 대하여 설명하시오.", "cover": ["d-safety-standard-rule"], "new": "대형건설기계의 범위와 특별표지", "cat": "안전·법규"}
+{"round": 113, "period": 2, "q": "보일러 사용시 보일러수 관리를 위한 블로우다운(Blow-Down)에 대하여 설명하시오.", "cover": [], "new": "보일러수 관리와 부식 방지(블로우다운·프라이밍)", "cat": "플랜트·기계설비"}
+{"round": 113, "period": 2, "q": "PTO(Power Take Off)를 설명하고, 건설기계에 사용되는 용도를 설명하시오.", "cover": [], "new": "동력인출장치(PTO)", "cat": "동력전달·주행장치"}
+{"round": 113, "period": 2, "q": "크레인의 임계하중(Tipping Load)과 아웃트리거(Outrigger)에 대하여 설명하시오.", "cover": ["b-crane-stability", "b-outrigger"], "new": null, "cat": null}
+{"round": 113, "period": 2, "q": "용접시 발생하는 균열 중 고온균열과 저온균열에 대하여 설명하시오.", "cover": ["h-cold-hot-cracking"], "new": null, "cat": null}
+{"round": 113, "period": 2, "q": "윤활유의 기능과 마찰 종류에 대하여 설명하시오.", "cover": ["d-wear-lubrication", "g-lubrication-method"], "new": "윤활유의 기능·구비조건·첨가제", "cat": "내연기관"}
+{"round": 113, "period": 2, "q": "소각설비에서 사용되는 배출가스 방지설비 중 집진장치의 종류 6가지 및 각각의 특성에 대하여 설명하시오.", "cover": ["j-dust-collector"], "new": null, "cat": null}
+{"round": 113, "period": 3, "q": "벨트 컨베이어(Belt Conveyor) 설비 계획시 고려사항에 대하여 설명하시오.", "cover": ["j-belt-conveyor"], "new": null, "cat": null}
+{"round": 113, "period": 3, "q": "유압 브레이크에 사용되는 탠덤 마스터 실린더(Tandem Master Cylinder)의 구조와 작동에 대해 설명하시오.", "cover": ["k-brake-system"], "new": "유압 브레이크 마스터 실린더", "cat": "동력전달·주행장치"}
+{"round": 113, "period": 3, "q": "콘크리트 믹서 트럭의 드럼 회전 방식에 대해 설명하시오.", "cover": ["b-truck-mixer"], "new": null, "cat": null}
+{"round": 113, "period": 3, "q": "중장비(Heavy Equipment) 설치시 장비 사용계획(Rigging Plan)에 대하여 설명하시오.", "cover": ["j-heavy-lift-plan", "j-ringer-crane-rigging"], "new": null, "cat": null}
+{"round": 113, "period": 3, "q": "하이포이드 기어(Hypoid Gear)에 대하여 설명하고, 장·단점에 대하여 기술하시오.", "cover": ["g-helical-bevel-gear"], "new": null, "cat": null}
+{"round": 113, "period": 3, "q": "수해지역 복구시 투입되는 건설기계 종류 및 복구 작업시 고려사항에 대하여 설명하시오.", "cover": ["a-machine-selection"], "new": "재해복구용 건설기계 운용", "cat": "시공관리·경제성"}
+{"round": 113, "period": 4, "q": "배관의 자중 및 온도변화, 진동 등으로 발생되는 응력(Stress)을 줄여주는 배관지지 장치의 종류와 기능에 대하여 설명하시오.", "cover": ["j-piping-construction", "j-pipe-stress-analysis"], "new": null, "cat": null}
+{"round": 113, "period": 4, "q": "배관 플랜지(Flange)의 용도 및 종류를 설명하시오.", "cover": ["j-piping-construction"], "new": "배관 플랜지의 종류", "cat": "플랜트·기계설비"}
+{"round": 113, "period": 4, "q": "과급기의 종류에 대하여 설명하고, 과급기 제어방식인 Compressor Blow Off System과 Exhaust Waste Gate에 대하여 설명하시오.", "cover": ["d-turbo-intercooler", "i-supercharger"], "new": "과급압 제어(웨이스트게이트·블로오프)", "cat": "내연기관"}
+{"round": 113, "period": 4, "q": "유압펌프의 종류와 소음 발생원인 및 대책을 설명하시오.", "cover": ["c-hydraulic-pump-types", "l-hydraulic-noise"], "new": null, "cat": null}
+{"round": 113, "period": 4, "q": "고압의 유체를 사용하는 원통형 압력용기 내에서 발생하는 응력(원주방향, 축방향)에 대하여 설명하시오.", "cover": ["g-pressure-vessel"], "new": null, "cat": null}
+{"round": 113, "period": 4, "q": "4차 산업혁명에 대하여 설명하고, 건설기계 분야에서 적용될 수 있는 사례 및 응용 분야에 대하여 설명하시오.", "cover": ["d-smart-construction", "d-telematics"], "new": null, "cat": null}
+{"round": 111, "period": 1, "q": "건설기계의 구비조건에 대하여 설명하시오.", "cover": [], "new": "건설기계의 구비조건", "cat": "건설기계 일반"}
+{"round": 111, "period": 1, "q": "축간거리(Wheel base)와 윤간거리(Tread)에 대하여 설명하시오.", "cover": [], "new": "축간거리(휠베이스)와 윤간거리(트레드)", "cat": "건설기계 일반"}
+{"round": 111, "period": 1, "q": "구름베어링의 정격수명(Rating Life)에 대하여 설명하시오.", "cover": ["d-rolling-bearing-life"], "new": null, "cat": null}
+{"round": 111, "period": 1, "q": "철골작업 중지조건에 대하여 설명하시오.", "cover": ["b-wind-speed-limit"], "new": "철골작업 중지조건", "cat": "안전·법규"}
+{"round": 111, "period": 1, "q": "배관부식 방지대책에 대하여 설명하시오.", "cover": ["h-corrosion-protection"], "new": null, "cat": null}
+{"round": 111, "period": 1, "q": "전자제어 커먼레일(Common Rail) 시스템의 입력장치에 대하여 설명하시오.", "cover": ["d-common-rail"], "new": null, "cat": null}
+{"round": 111, "period": 1, "q": "가변용량 토크컨버터(Variable Capacity Torque Converter)에 대하여 설명하시오.", "cover": ["c-torque-converter"], "new": "가변용량 토크컨버터", "cat": "동력전달·주행장치"}
+{"round": 111, "period": 1, "q": "타이어식 롤러에 사용되는 밸러스트(Ballast)에 대하여 설명하시오.", "cover": ["b-tire-roller"], "new": null, "cat": null}
+{"round": 111, "period": 1, "q": "다음 유압기호의 용어 및 작동에 대하여 설명하시오. [유압기호 그림]", "cover": [], "new": "유압 기호와 회로도 작성", "cat": "유압"}
+{"round": 111, "period": 1, "q": "지게차의 전·후 안정도에 대하여 설명하시오.", "cover": ["k-forklift"], "new": null, "cat": null}
+{"round": 111, "period": 1, "q": "기중기의 와이어로프 안전율에 대하여 설명하시오.", "cover": ["b-wire-rope-discard"], "new": null, "cat": null}
+{"round": 111, "period": 1, "q": "건설기계의 하이드로스테틱 구동(Hydrostatic Drive)방식에 대하여 설명하시오.", "cover": ["c-hst"], "new": null, "cat": null}
+{"round": 111, "period": 1, "q": "베르누이 방정식에서 전수두, 압력수두, 속도수두, 위치수두에 대하여 설명하시오.", "cover": ["f-bernoulli"], "new": null, "cat": null}
+{"round": 111, "period": 2, "q": "유해 배출가스 저감을 위한 EGR(Exhaust Gas Recirculation) 장치와 EGR율에 대하여 설명하시오.", "cover": ["d-egr"], "new": null, "cat": null}
+{"round": 111, "period": 2, "q": "공동현상(cavitation)의 발생원인, 발생현상 및 방지대책에 대하여 설명하시오.", "cover": ["e-pump-cavitation"], "new": null, "cat": null}
+{"round": 111, "period": 2, "q": "타워크레인 기종선택 시 유의사항과 설치순서에 대하여 설명하시오.", "cover": ["b-tower-crane", "b-tc-erection-safety"], "new": null, "cat": null}
+{"round": 111, "period": 2, "q": "철강구조물의 파괴원인과 대책에 대하여 설명하시오.", "cover": ["d-fatigue-sn", "h-impact-dbtt"], "new": "기계부품 파손 양식과 파손분석", "cat": "재료역학"}
+{"round": 111, "period": 2, "q": "건설기계의 구배저항과 회전저항에 대하여 설명하시오.", "cover": ["a-travel-resistance"], "new": null, "cat": null}
+{"round": 111, "period": 2, "q": "이동식 크레인의 선정 시 고려할 사항에 대하여 설명하시오.", "cover": ["k-crane-selection"], "new": null, "cat": null}
+{"round": 111, "period": 3, "q": "용접작업 시 발생하는 용접응력의 방지법에 대하여 설명하시오.", "cover": ["h-residual-stress", "h-welding-distortion"], "new": null, "cat": null}
+{"round": 111, "period": 3, "q": "건설기계에 사용되는 유압펌프의 선택기준에 대하여 설명하시오.", "cover": ["c-hydraulic-pump-types", "l-hydraulic-system-design"], "new": null, "cat": null}
+{"round": 111, "period": 3, "q": "건설기계 안전기준에 관한 규칙에서 정하는 건설기계의 무선원격제어기 요건과 타워크레인의 무선원격제어기 요건을 각각 설명하시오.", "cover": ["k-remote-unmanned", "d-safety-standard-rule"], "new": "무선원격제어기 안전기준", "cat": "안전·법규"}
+{"round": 111, "period": 3, "q": "강의 표면경화법에 대하여 설명하시오.", "cover": ["d-surface-hardening"], "new": null, "cat": null}
+{"round": 111, "period": 3, "q": "건설기계 안전사고의 직접과 간접 원인, 방지책에 대하여 설명하시오.", "cover": [], "new": "건설기계 안전사고 원인과 방지대책", "cat": "안전·법규"}
+{"round": 111, "period": 3, "q": "강구조물 도장작업에서 표면처리방법과 도장절차에 대하여 설명하시오.", "cover": ["h-corrosion-protection"], "new": "강구조물 도장(표면처리·블라스팅)", "cat": "플랜트·기계설비"}
+{"round": 111, "period": 4, "q": "건설기계의 근원적 안전과 관련된 Fool Proof와 Fail Safe 개념 및 적용사례에 대하여 설명하시오.", "cover": [], "new": "풀프루프와 페일세이프", "cat": "안전·법규"}
+{"round": 111, "period": 4, "q": "기둥의 좌굴, 세장비, 오일러의 좌굴하중에 대하여 설명하시오.", "cover": ["g-buckling"], "new": null, "cat": null}
+{"round": 111, "period": 4, "q": "유체기계에서 발생하는 서징(Surging)과 수격작용(Water Hammering)에 대하여 설명하시오.", "cover": ["e-surging", "e-water-hammer"], "new": null, "cat": null}
+{"round": 111, "period": 4, "q": "비파괴 검사법 중 초음파탐상시험법과 침투탐상시험법에 대하여 설명하시오.", "cover": ["d-ndt"], "new": null, "cat": null}
+{"round": 111, "period": 4, "q": "건설기계의 유압회로에서 오픈센터(Open Center) 회로와 클로우즈드 센터(Closed Center) 회로에 대하여 설명하시오.", "cover": ["c-negative-positive-control", "c-load-sensing"], "new": "오픈센터·클로즈드센터 회로", "cat": "유압"}
+{"round": 111, "period": 4, "q": "굴삭기의 사이클 타임과 사이클 타임에 영향을 주는 요소에 대하여 설명하시오.", "cover": ["a-cycle-time", "k-excavator-productivity-factors"], "new": null, "cat": null}
+{"round": 110, "period": 1, "q": "이삿짐 운반용 리프트를 사용하여 작업할 경우, 이삿짐 운반용 리프트의 전도를 방지하기 위하여 사업주가 준수하여야 할 사항에 대하여 설명하시오.", "cover": [], "new": "건설작업용 리프트와 이삿짐운반용 리프트", "cat": "양중기계"}
+{"round": 110, "period": 1, "q": "정압, 동압, 전압, 정압회복에 대하여 설명하시오.", "cover": ["f-bernoulli"], "new": null, "cat": null}
+{"round": 110, "period": 1, "q": "건설기계의 유압화의 장점을 설명하시오.", "cover": ["c-pascal"], "new": null, "cat": null}
+{"round": 110, "period": 1, "q": "크레인의 사용하중(작업하중), 임계하중, 정격하중, 시험하중에 대하여 설명하시오.", "cover": ["b-rated-load", "b-crane-stability"], "new": null, "cat": null}
+{"round": 110, "period": 1, "q": "보일러의 부속장치 중 과열기, 절탄기, 공기예열기, 어큐뮬레이터의 역할에 대하여 설명하시오.", "cover": ["j-boiler"], "new": null, "cat": null}
+{"round": 110, "period": 1, "q": "천장형 크레인에 적용되는 제동용 브레이크중 교류전자 브레이크(AC magnetic brake)에 대한 사용기준, 작동원리, 점검방법에 대하여 설명하시오.", "cover": ["g-brake"], "new": "천장크레인", "cat": "양중기계"}
+{"round": 110, "period": 1, "q": "건설기계 안전기준에 관한 규칙 제20조에 따른 지게차 마스트의 전경각, 후경각 정의를 설명하고, 카운터 밸런스형과 사이드 포크형으로 구분하여 전경각, 후경각 기준을 설명하시오.", "cover": ["k-forklift", "d-safety-standard-rule"], "new": "지게차의 종류와 동력전달·안전장치", "cat": "건설기계 일반"}
+{"round": 110, "period": 1, "q": "용접시 발생되는 용접 잔류응력(welding residual stress) 원인 및 경감, 완화대책에 대하여 설명하시오.", "cover": ["h-residual-stress"], "new": null, "cat": null}
+{"round": 110, "period": 1, "q": "절삭작업 시 사용되는 절삭공구의 마멸 현상 3가지에 대하여 설명하시오.", "cover": [], "new": "절삭가공(절삭저항·공구마멸)", "cat": "기계요소설계"}
+{"round": 110, "period": 1, "q": "용접부의 성질결함 중 용접 열 영향부(HAZ ; Heat Affected Zone)에 대하여 설명하시오.", "cover": ["h-carbon-equivalent"], "new": "용접 열영향부(HAZ)", "cat": "용접공학"}
+{"round": 110, "period": 1, "q": "릴리프 밸브(relief valve)와 채터링(chattering)에 대하여 설명하시오.", "cover": ["c-relief-valve", "c-chattering"], "new": null, "cat": null}
+{"round": 110, "period": 1, "q": "크리프 한도(creep limit)에 대하여 설명하시오.", "cover": ["d-creep"], "new": null, "cat": null}
+{"round": 110, "period": 1, "q": "와이어로프(wire rope)의 폐기판단 및 검사기준에 대하여 설명하시오.", "cover": ["b-wire-rope-discard"], "new": null, "cat": null}
+{"round": 110, "period": 2, "q": "해상크레인(floating crane) 개요 및 구조, 선정 시 고려사항, 중량물 인양원리에 대하여 설명하시오.", "cover": [], "new": "해상크레인(플로팅 크레인)", "cat": "양중기계"}
+{"round": 110, "period": 2, "q": "기계부품이 파손될 때 나타나는 파괴양식인 연성파괴, 취성파괴, 피로파괴에 대하여 설명하시오.", "cover": ["d-fatigue-sn", "h-impact-dbtt"], "new": "기계부품 파손 양식과 파손분석", "cat": "재료역학"}
+{"round": 110, "period": 2, "q": "공압시스템에서 수분을 제거하는 건조기 및 건조방식에 대하여 설명하시오.", "cover": ["l-compressed-air-drain"], "new": null, "cat": null}
+{"round": 110, "period": 2, "q": "용접부 결함 중 구조상 결함의 원인과 방지대책에 대하여 설명하시오.", "cover": ["d-weld-defects"], "new": null, "cat": null}
+{"round": 110, "period": 2, "q": "벨트 컨베이어의 특성과 벨트 컨베이어의 안전장치에 대하여 설명하시오.", "cover": ["j-belt-conveyor"], "new": null, "cat": null}
+{"round": 110, "period": 2, "q": "산업안전기준에 따른 양중기(揚重機)를 분류하고 역할에 대하여 설명하시오.", "cover": [], "new": "크레인의 종류(양중기 분류)", "cat": "양중기계"}
+{"round": 110, "period": 3, "q": "준설선 선정시 고려사항 및 펌프 준설선의 기능, 구조 및 장단점에 대하여 설명하시오.", "cover": ["k-dredger-types"], "new": null, "cat": null}
+{"round": 110, "period": 3, "q": "체결용 나사의 경우 리드각을 마찰각보다 작게 하여 자립상태가 유지되도록 설계되어 있으나 실제에 있어서 진동, 충격, 하중의 변화 등에 의하여 나사가 풀려 기계의 파손을 일으킬 우려가 있다. 이를 방지하기 위하여 적용하는 나사의 \"풀림방지대책\"에 대하여 설명하시오.", "cover": ["g-bolt-loosening"], "new": null, "cat": null}
+{"round": 110, "period": 3, "q": "최근 건설현장의 자원 모니터링 시스템인 RFID(Radio Frequency Identification), 스테레오 비전(Stereo Vision), 레이저 기술에 대하여 설명하시오.", "cover": ["d-smart-construction"], "new": "건설현장 센서기술(RFID·LiDAR·비전)", "cat": "친환경·스마트건설"}
+{"round": 110, "period": 3, "q": "원심펌프의 비속도를 정의하고, 비속도의 크기가 커짐에 따라 반경류형에서 축류형으로 변하는 이유를 설명하시오.", "cover": ["e-specific-speed"], "new": null, "cat": null}
+{"round": 110, "period": 3, "q": "소각로 플랜트 등의 연소장치에서 발생하는 질소산화물(NOx)을 제어할 수 있는 방법을 연소에 의한 방법, 탈질장치에 의한 방법으로 구분하여 설명하시오.", "cover": ["j-fgd-denox"], "new": null, "cat": null}
+{"round": 110, "period": 3, "q": "건설기계에 사용되는 디젤엔진의 연소과정과 노크방지법에 대하여 설명하시오.", "cover": ["i-diesel-combustion-stages", "d-diesel-knock-cetane"], "new": null, "cat": null}
+{"round": 110, "period": 4, "q": "두 축을 연결하여 토크를 전달하는 기계요소를 축이음이라 한다. 축이음에는 운전중에 단속할 수 없는 영구 축이음(coupling)과 운전중에 자유 자재로 단속할 수 있는 클러치(clutch)가 있는데, 여기서 영구 축이음(coupling)을 분류하고 영구 축이음(coupling)의 설계시 고려사항에 대하여 설명하시오.", "cover": ["g-coupling"], "new": null, "cat": null}
+{"round": 110, "period": 4, "q": "회전운동용 베어링에는 접촉상태에 따라 구름베어링(roller bearing)과 미끄럼베어링(slide bearing)으로 구분할 수 있는데, 이에 대하여 비교 설명하시오.", "cover": ["g-rolling-bearing-type", "g-sliding-bearing"], "new": null, "cat": null}
+{"round": 110, "period": 4, "q": "압력용기의 정의 및 적용범위, 설계안전상의 안전대책에 대하여 설명하시오.", "cover": ["j-pressure-vessel"], "new": null, "cat": null}
+{"round": 110, "period": 4, "q": "CM(Construction Management)의 특징, 분류, 사업단계별 주요 업무와 국내 현황에 대하여 설명하시오.", "cover": [], "new": "건설사업관리(CM)", "cat": "시공관리·경제성"}
+{"round": 110, "period": 4, "q": "Plant 건설 후 시운전 개요 및 종류에 대하여 설명하시오.", "cover": ["j-commissioning"], "new": null, "cat": null}
+{"round": 110, "period": 4, "q": "차량계 건설기계중 백호우(backhoe) 사용시 예상되는 위험요인 및 예방대책에 대하여 설명하시오.", "cover": ["d-work-plan", "d-tipover-prevention"], "new": null, "cat": null}
+{"round": 108, "period": 1, "q": "디젤기관의 배기량 및 압축비에 대하여 설명하시오.", "cover": ["i-compression-ratio"], "new": null, "cat": null}
+{"round": 108, "period": 1, "q": "와이어로프(wire rope)의 안전율 설정에 대하여 설명하시오.", "cover": ["b-wire-rope-discard"], "new": null, "cat": null}
+{"round": 108, "period": 1, "q": "유압회로에서 유격현상(油擊現象: oil hammering)의 발생 원인에 대하여 설명하시오.", "cover": ["c-surge-pressure"], "new": null, "cat": null}
+{"round": 108, "period": 1, "q": "전위치차의 사용목적과 장단점을 각각 3가지씩 설명하시오.", "cover": ["g-undercut-profile-shift"], "new": null, "cat": null}
+{"round": 108, "period": 1, "q": "슬라이딩 베어링(sliding bearing)의 오일 위프(oil whip)의 특징 및 방지법에 대하여 설명하시오.", "cover": ["g-sliding-bearing"], "new": "오일 휩(오일 위프)", "cat": "기계요소설계"}
+{"round": 108, "period": 1, "q": "다음에 제시하는 금속의 기계적, 물리적 성질에 대하여 설명하시오. {다음: 비열(specific heat), 경도(hardness), 가단성(malleability), 연성(ductility), 항복점(yield point)}", "cover": [], "new": "재료의 기계적 성질(강도·강성·연성·인성)", "cat": "금속재료"}
+{"round": 108, "period": 1, "q": "플랜트(plant) 철 구조물의 부식방지 방법에 대해 설명하시오.", "cover": ["h-corrosion-protection"], "new": null, "cat": null}
+{"round": 108, "period": 1, "q": "유압장치에서 작동유의 유온상승 방지 대책 5가지를 설명하시오.", "cover": ["c-oil-temp-rise", "l-oil-cooler"], "new": null, "cat": null}
+{"round": 108, "period": 1, "q": "항타 및 항발기 조립 시 점검사항 5가지에 대하여 설명하시오.", "cover": ["b-pile-driver"], "new": null, "cat": null}
+{"round": 108, "period": 1, "q": "재료의 관성 모멘트와 단면계수에 대하여 설명하시오.", "cover": ["g-beam-bending"], "new": "단면 성질(단면2차모멘트·단면계수·회전반경)", "cat": "재료역학"}
+{"round": 108, "period": 1, "q": "2000N의 중량물을 1.5m/s 속도로 들어 올리는 윈치(winch)의 소요 동력을 계산하시오(단 윈치의 효율은 75%이다).", "cover": [], "new": "윈치·권상장치 소요동력", "cat": "양중기계"}
+{"round": 108, "period": 1, "q": "삼각나사(triangular thread)의 종류 3가지를 열거하고, 각각 나사의 크기 표시법에 대하여 설명하시오.", "cover": ["g-screw-thread-type"], "new": "나사의 표기법", "cat": "기계요소설계"}
+{"round": 108, "period": 1, "q": "플랜트(plant) 배관의 열팽창 문제 및 대책에 대하여 설명하시오.", "cover": ["j-piping-construction", "j-pipe-stress-analysis"], "new": null, "cat": null}
+{"round": 108, "period": 2, "q": "공기압축기를 용도별로 분류하고, 각각의 특성과 소음 및 진동대책에 대하여 설명하시오.", "cover": ["e-compressor-classification", "e-construction-air-compressor"], "new": null, "cat": null}
+{"round": 108, "period": 2, "q": "해외에 플랜트(plant)를 수출할 때 공급자의 준비절차와 공정별 중점 점검항목에 대하여 설명하시오.", "cover": ["j-plant-epc"], "new": "해외 플랜트 수출 절차", "cat": "플랜트·기계설비"}
+{"round": 108, "period": 2, "q": "교량용 이동식 가설구조물 작업 시 구조계산서와 설계도면의 준비내용에 대하여 설명하시오.", "cover": [], "new": "교량 이동식 가설구조물(MSS·FCM)", "cat": "안전·법규"}
+{"round": 108, "period": 2, "q": "유압회로 설계 시 고려되어야 할 기본적 사항에 대하여 설명하시오.", "cover": ["l-hydraulic-system-design"], "new": null, "cat": null}
+{"round": 108, "period": 2, "q": "소각로의 종류 3가지를 나열하고 각각의 장점과 단점에 대하여 설명하시오.", "cover": [], "new": "소각로(폐기물 소각 플랜트)", "cat": "플랜트·기계설비"}
+{"round": 108, "period": 2, "q": "구조용 강의 용접 시공 시 열에 의한 재료에 미치는 영향에 대하여 설명하시오.", "cover": ["h-preheat-pwht"], "new": "용접 열영향부(HAZ)", "cat": "용접공학"}
+{"round": 108, "period": 3, "q": "천정크레인(over head crane)설계, 제작 및 유지 보수 관리에 대하여 설명하시오.", "cover": [], "new": "천장크레인", "cat": "양중기계"}
+{"round": 108, "period": 3, "q": "고장력 볼트의 접합종류와 검사방법에 대하여 설명하시오.", "cover": [], "new": "고장력 볼트 접합과 토크전단볼트", "cat": "기계요소설계"}
+{"round": 108, "period": 3, "q": "토크 컨버터(torque converter)의 기능과 성능에 대하여 설명하시오.", "cover": ["c-torque-converter"], "new": null, "cat": null}
+{"round": 108, "period": 3, "q": "스테인리스 강(stainless steel)의 종류 2가지와 각각의 특성 및 용도에 대하여 설명하시오.", "cover": ["h-stainless-sensitization"], "new": null, "cat": null}
+{"round": 108, "period": 3, "q": "불도저(bull dozer)의 배토판(blade)의 형상에 의한 분류와 작업능력 산정에 대하여 설명하시오.", "cover": ["a-bulldozer", "a-hourly-output"], "new": null, "cat": null}
+{"round": 108, "period": 3, "q": "곤돌라(gondola)의 설치방법에 따른 분류와 안전장치에 대하여 설명하시오.", "cover": [], "new": "곤돌라", "cat": "양중기계"}
+{"round": 108, "period": 4, "q": "탄소 함량에 따른 탄소강의 종류를 3가지로 나열하고, 각각의 용도와 열처리 방법에 대하여 설명하시오.", "cover": ["h-carbon-alloy-steel", "d-heat-treatment"], "new": null, "cat": null}
+{"round": 108, "period": 4, "q": "건설기계의 설계 시 고려되어야 할 구비조건에 대해서 설명하시오.", "cover": ["g-design-considerations"], "new": "건설기계의 구비조건", "cat": "건설기계 일반"}
+{"round": 108, "period": 4, "q": "디젤기관과 가솔린기관 각각의 장단점 3가지와 각 기관의 향후기술 발전 방향에 대하여 설명하시오.", "cover": ["i-gasoline-vs-diesel"], "new": null, "cat": null}
+{"round": 108, "period": 4, "q": "이동식 크레인(crane)의 설치 및 작업 시 유의사항에 대하여 설명하시오.", "cover": ["b-mobile-crane", "b-outrigger", "b-crane-stability"], "new": null, "cat": null}
+{"round": 108, "period": 4, "q": "회전형 펌프(rotary pump)를 3가지로 분류하고, 각각의 기능과 특징에 대하여 설명하시오.", "cover": ["c-hydraulic-pump-types", "e-pump-classification"], "new": null, "cat": null}
+{"round": 108, "period": 4, "q": "설비의 비정상적 진동요인을 분류하고, 요인별 진동원인에 대하여 설명하시오.", "cover": ["j-vibration-condition-monitoring", "e-pump-vibration"], "new": null, "cat": null}
+{"round": 107, "period": 1, "q": "토크컨버터(torque convertor)를 구성하는 3요소에 대하여 설명하시오.", "cover": ["c-torque-converter"], "new": null, "cat": null}
+{"round": 107, "period": 1, "q": "유체기계에서의 공동현상(cavitation)에 대하여 설명하시오.", "cover": ["e-pump-cavitation", "c-cavitation"], "new": null, "cat": null}
+{"round": 107, "period": 1, "q": "S-N 곡선에 대하여 설명하시오.", "cover": ["d-fatigue-sn"], "new": null, "cat": null}
+{"round": 107, "period": 1, "q": "윤활은 상대운동을 하는 미끄럼 표면들을 분리시키는 정도에 따라 3가지로 분류된다. 이에 대해 설명하시오.", "cover": ["d-wear-lubrication", "g-sliding-bearing"], "new": null, "cat": null}
+{"round": 107, "period": 1, "q": "연강의 응력 변형율 선도를 그리고, 탄성에너지에 대하여 설명하시오.", "cover": ["h-tensile-test", "g-stress-strain"], "new": "탄성 변형에너지", "cat": "재료역학"}
+{"round": 107, "period": 1, "q": "관성반경(회전반경) K에 대하여 설명하시오.", "cover": ["g-buckling"], "new": "단면 성질(단면2차모멘트·단면계수·회전반경)", "cat": "재료역학"}
+{"round": 107, "period": 1, "q": "해양소수력 발전에 대하여 설명하시오.", "cover": [], "new": "소수력·해양에너지 발전", "cat": "플랜트·기계설비"}
+{"round": 107, "period": 1, "q": "온실가스 배출 거래제(Emission Trading Scheme)에 대하여 설명하시오.", "cover": [], "new": "온실가스 배출권 거래제", "cat": "친환경·스마트건설"}
+{"round": 107, "period": 1, "q": "베어링(Bearing)의 접촉 상태 및 하중 방향에 따라 분류하고 설명하시오.", "cover": ["g-rolling-bearing-type", "g-sliding-bearing"], "new": null, "cat": null}
+{"round": 107, "period": 1, "q": "피스톤링(Piston ring)의 3가지 작용에 대하여 설명하시오.", "cover": ["i-piston-ring"], "new": null, "cat": null}
+{"round": 107, "period": 1, "q": "공작기계의 절삭저항의 3분력에 대하여 설명하시오.", "cover": [], "new": "절삭가공(절삭저항·공구마멸)", "cat": "기계요소설계"}
+{"round": 107, "period": 1, "q": "내연기관의 과급장치 역할과 효과에 대하여 설명하시오.", "cover": ["d-turbo-intercooler", "i-supercharger"], "new": null, "cat": null}
+{"round": 107, "period": 1, "q": "와이어로프(Wire rope)를 꼬는 방법에 있어서 보통꼬임과 랭꼬임에 대해 설명하시오.", "cover": ["b-wire-rope-lay"], "new": null, "cat": null}
+{"round": 107, "period": 2, "q": "건설공사 표준품셈에서 규정한 건설기계의 기계경비를 구성하는 4가지 항목에 대하여 설명하시오.", "cover": ["a-machine-cost"], "new": null, "cat": null}
+{"round": 107, "period": 2, "q": "건설기계의 시공능력을 표현하는 식과 구성 항목을 설명하시오.", "cover": ["a-hourly-output"], "new": null, "cat": null}
+{"round": 107, "period": 2, "q": "해양플랜트 중 FLNG(Floating Liquid Natural Gas) 플랜트에 대하여 설명하시오.", "cover": ["j-offshore-plant"], "new": "부유식 플랜트(FLNG·BMPP)", "cat": "플랜트·기계설비"}
+{"round": 107, "period": 2, "q": "연소배기가스의 탈황제거 설비인 석회석 석고법에 대하여 설명하시오.", "cover": ["j-fgd-denox"], "new": null, "cat": null}
+{"round": 107, "period": 2, "q": "운반기계 중에서 체인을 이용한 컨베이어의 3가지 종류와 그 특징을 설명하시오.", "cover": [], "new": "컨베이어의 종류(체인·스크류·공기·유체)", "cat": "플랜트·기계설비"}
+{"round": 107, "period": 2, "q": "축 설계 시 고려사항 5가지에 대하여 설명하시오.", "cover": ["g-shaft-design"], "new": null, "cat": null}
+{"round": 107, "period": 3, "q": "디젤엔진에서 배출되는 유해배출가스의 종류 4가지와 유해배출가스 저감 장치에 대하여 설명하시오.", "cover": ["d-dpf", "d-scr", "d-doc"], "new": null, "cat": null}
+{"round": 107, "period": 3, "q": "토공용 건설기계의 작업장치인 버킷(Bucket)에 대한 용량 표시방법인 산적(Heaped Capacity)과 평적(Struck Capacity)에 대하여 설명하시오.", "cover": [], "new": "버킷의 종류와 용량 표시(산적·평적)", "cat": "토공기계"}
+{"round": 107, "period": 3, "q": "제철용 플랜트 중 제강법을 분류하고 파이넥스(Finex) 공법의 특징에 대하여 설명하시오.", "cover": [], "new": "제철 플랜트(제강법·파이넥스)", "cat": "플랜트·기계설비"}
+{"round": 107, "period": 3, "q": "발전용(發電用) 터빈발전기의 터닝기어(Turning Gear)에 대하여 설명하시오.", "cover": [], "new": "터빈 터닝기어", "cat": "플랜트·기계설비"}
+{"round": 107, "period": 3, "q": "용접구조물의 잔류응력 경감, 완화 및 변형 방지대책에 대하여 설명하시오.", "cover": ["h-residual-stress", "h-welding-distortion"], "new": null, "cat": null}
+{"round": 107, "period": 3, "q": "플랜트건설에 적용되는 민간투자제도 사업방식에서 BTO(Build Transfer Operate)와 BTL(Build Transfer Lease)에 대해 설명하시오.", "cover": [], "new": "민간투자사업 방식(BTO·BTL)", "cat": "시공관리·경제성"}
+{"round": 107, "period": 4, "q": "기중기(Crane)의 전도하중(Tipping Load)과 정격하중(Rated Load)과의 관계에 대하여 설명하시오.", "cover": ["b-rated-load", "b-crane-stability"], "new": null, "cat": null}
+{"round": 107, "period": 4, "q": "건설기계의 안정성을 위해 카운터웨이트(Counter Weight)가 설치되는 건설기계 3종에 대하여 기능과 특징을 설명하시오.", "cover": ["b-crane-stability", "k-forklift", "a-excavator"], "new": null, "cat": null}
+{"round": 107, "period": 4, "q": "원자력 플랜트 중 발전용 원자로와 비교하여 한국형 스마트(Smart) 원자로의 특징에 대하여 설명하시오.", "cover": ["j-smr"], "new": null, "cat": null}
+{"round": 107, "period": 4, "q": "발전용 플랜트 중 가스터빈에 적용하는 브레이튼 싸이클(Brayton Cycle)의 특징에 대하여 설명하시오.", "cover": ["f-brayton-cycle"], "new": null, "cat": null}
+{"round": 107, "period": 4, "q": "미끄럼 베어링의 요구특성 4가지와 마찰열 방산방법 2가지를 설명하시오.", "cover": ["g-sliding-bearing"], "new": "미끄럼베어링 재료와 구비조건", "cat": "기계요소설계"}
+{"round": 107, "period": 4, "q": "디젤기관의 착화지연 원인과 방지책에 대하여 설명하시오.", "cover": ["d-diesel-knock-cetane", "i-diesel-combustion-stages"], "new": null, "cat": null}
+{"round": 105, "period": 1, "q": "고속 회전체에 대하여 설명하고, 회전시험하는 경우 비파괴검사를 실시해야 하는 대상을 설명하시오.", "cover": ["d-ndt"], "new": "고속회전체 회전시험", "cat": "안전·법규"}
+{"round": 105, "period": 1, "q": "화력발전소 보일러의 보일러 수(水)의 이상현상인 프라이밍(priming)과 캐리오버(carry over) 현상에 대하여 설명하시오.", "cover": ["j-boiler"], "new": "보일러수 관리와 부식 방지(블로우다운·프라이밍)", "cat": "플랜트·기계설비"}
+{"round": 105, "period": 1, "q": "갈바닉 부식(galvanic corrosion)에 대하여 설명하시오.", "cover": ["h-corrosion-protection"], "new": null, "cat": null}
+{"round": 105, "period": 1, "q": "α-황동 또는 귀금속합금에 많이 나타나는 바우싱거 효과(Bauschinger effect)에 대하여 설명하시오.", "cover": [], "new": "바우싱거 효과", "cat": "금속재료"}
+{"round": 105, "period": 1, "q": "밸브의 유량특성을 나타내는 유량계수 K 값에 대하여 설명하시오.", "cover": ["j-valve-selection", "f-minor-loss"], "new": "밸브 유량계수(Cv·Kv)", "cat": "유체역학"}
+{"round": 105, "period": 1, "q": "다음 금속 조직 중 강도가 큰 것부터 차례로 나열하고, 각 특성에 대하여 설명하시오. [마르텐사이트(martensite), 페라이트(ferrite), 베이나이트(bainite), 오스테나이트(austenite)]", "cover": ["h-steel-microstructures", "h-martensite", "h-bainite"], "new": null, "cat": null}
+{"round": 105, "period": 1, "q": "기어(gear)에서 치형곡선의 접촉점이 그리는 궤적의 차이를 중심으로 하여 사이클로이드(cycloid) 치형과 인볼류트(involute) 치형의 차이에 대하여 설명하시오.", "cover": ["g-involute"], "new": null, "cat": null}
+{"round": 105, "period": 1, "q": "기어(gear)에서 물림률(contact ratio)의 정의 및 값의 범위에 대하여 설명하시오.", "cover": ["g-contact-ratio"], "new": null, "cat": null}
+{"round": 105, "period": 1, "q": "엔진 베어링에서 스프레드(spread)에 대하여 설명하시오.", "cover": [], "new": "엔진 베어링(크러시·스프레드)", "cat": "내연기관"}
+{"round": 105, "period": 1, "q": "타이어식 크레인의 설치 시 고려해야 할 사항 8가지에 대하여 설명하시오.", "cover": ["b-mobile-crane", "b-outrigger"], "new": null, "cat": null}
+{"round": 105, "period": 1, "q": "굴삭기에 이용되는 암(arm) 또는 스틱(stick)을 정의하고 종류와 특징에 대하여 설명하시오.", "cover": ["a-excavator"], "new": "굴착기 붐·암의 종류", "cat": "토공기계"}
+{"round": 105, "period": 1, "q": "불도저 리핑작업에서 리퍼 생크(ripper shank)의 길이 선정에 영향을 주는 요소 2가지에 대하여 설명하시오.", "cover": ["a-ripper", "a-rippability"], "new": null, "cat": null}
+{"round": 105, "period": 1, "q": "탄소강을 단조 가공할 때 주의하여야 하는 온도 영역 및 그 온도 영역에서의 탄소강의 특성 변화를 설명하시오.", "cover": [], "new": "탄소강의 취성(청열·적열취성)", "cat": "금속재료"}
+{"round": 105, "period": 2, "q": "유압기기에 사용되는 축압기(accumulator)와 유압실린더의 쿠션(cushion)장치에 대하여 설명하시오.", "cover": ["c-accumulator", "c-cylinder-cushion"], "new": null, "cat": null}
+{"round": 105, "period": 2, "q": "건설기계의 피로파손에 대하여 설명하시오.", "cover": ["d-fatigue-sn"], "new": null, "cat": null}
+{"round": 105, "period": 2, "q": "모터 그레이더의 작업종류에 대하여 설명하시오.", "cover": ["a-motor-grader"], "new": null, "cat": null}
+{"round": 105, "period": 2, "q": "플랜트 건설 현장의 건설기계 사용 계획을 수립할 때 고려해야 할 사항에 대하여 설명하시오.", "cover": ["j-equipment-input-plan"], "new": null, "cat": null}
+{"round": 105, "period": 2, "q": "미끄럼 베어링(sliding bearing)에서 오일 휩(oil whip)의 정의와 방지법에 대하여 설명하시오.", "cover": ["g-sliding-bearing"], "new": "오일 휩(오일 위프)", "cat": "기계요소설계"}
+{"round": 105, "period": 2, "q": "건설현장에서 크레인에 사용되는 용어 가운데에서 \"안정한계 총하중\"과 \"정격 총하중\"을 비교 설명하고, 타이어식 기중기에서 정격 총하중이 100톤일 때 안정한계 총하중 값을 구하시오. [단, 필요한 경우 후크(Hook)의 자중은 2톤으로 한다.]", "cover": ["b-rated-load", "b-crane-stability"], "new": null, "cat": null}
+{"round": 105, "period": 3, "q": "건설기계에서 발생하는 다음의 마모 종류에 대하여 설명하시오. (연마성 마모, 점착성 마모, 침식성 마모, 공동현상침식 마모)", "cover": ["d-wear-lubrication"], "new": null, "cat": null}
+{"round": 105, "period": 3, "q": "건설기계에서 회전저항(rolling resistance)을 정의하고 그 발생 원인에 대하여 설명하시오.", "cover": ["a-travel-resistance"], "new": null, "cat": null}
+{"round": 105, "period": 3, "q": "롤러(roller)의 규격 표시 방법 및 타이어 밸러스트(ballast)에 대하여 설명하시오.", "cover": ["b-tire-roller"], "new": "롤러의 분류와 규격 표시", "cat": "콘크리트·포장·다짐기계"}
+{"round": 105, "period": 3, "q": "용접 결과에 영향을 미치는 사항(용접전류, 아크전압, 용접속도, 홈각도, 용제)에 대하여 설명하시오.", "cover": [], "new": "용접 조건(전류·전압·속도)의 영향", "cat": "용접공학"}
+{"round": 105, "period": 3, "q": "수중펌프의 구조 및 특징에 대하여 설명하시오.", "cover": [], "new": "특수펌프(재생·제트·수중펌프)", "cat": "유체기계"}
+{"round": 105, "period": 3, "q": "강(鋼)의 열처리 방법 중 심냉(sub-zero) 열처리를 하지 않는 경우 재료의 체적 또는 길이의 변화가 발생하는 원인에 대하여 설명하시오.", "cover": ["d-heat-treatment", "h-martensite"], "new": "서브제로 처리(심냉처리)", "cat": "금속재료"}
+{"round": 105, "period": 4, "q": "가압유동층 연소(PFBC: Pressurized Fluidized Bed Combustion) 발전 플랜트의 구성 및 운영상의 특징에 대하여 설명하시오.", "cover": [], "new": "유동층 연소 발전(PFBC·CFBC)", "cat": "플랜트·기계설비"}
+{"round": 105, "period": 4, "q": "구름베어링(rolling bearing)의 수명계산식을 설명하시오.", "cover": ["d-rolling-bearing-life"], "new": null, "cat": null}
+{"round": 105, "period": 4, "q": "클린 디젤엔진의 구성요소에 대하여 설명하시오.", "cover": ["d-common-rail", "d-dpf", "d-turbo-intercooler"], "new": null, "cat": null}
+{"round": 105, "period": 4, "q": "오일분석의 정의, 장점 및 방법에 대하여 설명하시오.", "cover": ["k-preventive-maintenance"], "new": null, "cat": null}
+{"round": 105, "period": 4, "q": "건설기계의 구비요건과 선정 시 고려사항을 설명하시오.", "cover": ["a-machine-selection"], "new": "건설기계의 구비조건", "cat": "건설기계 일반"}
+{"round": 105, "period": 4, "q": "건설기계의 작업안전 대책에 대하여 설명하시오.", "cover": [], "new": "건설기계 안전사고 원인과 방지대책", "cat": "안전·법규"}
+{"round": 137, "period": 1, "q": "용접결합과 리벳이음의 장·단점 및 주요 용도에 대하여 비교 설명하시오.", "cover": ["g-rivet-joint", "h-weld-joint-design"], "new": null, "cat": null}
+{"round": 137, "period": 1, "q": "건설기계 가치관리에 대하여 설명하시오.", "cover": ["a-lcc"], "new": "가치공학(VE)과 가치관리", "cat": "시공관리·경제성"}
+{"round": 137, "period": 1, "q": "듀얼 퓨엘(Dual Fuel) 엔진에 대하여 설명하시오.", "cover": ["i-alternative-fuel"], "new": null, "cat": null}
+{"round": 137, "period": 1, "q": "내연기관의 연료와 관련된 아래 용어에 대하여 설명하시오. ① 인화점 ② 연소점 ③ 착화점 ④ 유동점", "cover": [], "new": "연료의 성질(인화점·착화점·유동점)", "cat": "내연기관"}
+{"round": 137, "period": 1, "q": "라이다(LiDAR) 센서의 개념과 건설기계에 적용되는 예시를 설명하시오.", "cover": ["d-machine-guidance-control"], "new": "건설현장 센서기술(RFID·LiDAR·비전)", "cat": "친환경·스마트건설"}
+{"round": 137, "period": 1, "q": "유체압력에 관련된 아래의 용어에 대하여 설명하시오. ① 정압 ② 동압 ③ 전압", "cover": ["f-bernoulli", "f-flow-measurement"], "new": null, "cat": null}
+{"round": 137, "period": 1, "q": "응력집중, 응력집중계수, 응력집중 완화대책에 대하여 설명하시오.", "cover": ["d-stress-concentration"], "new": null, "cat": null}
+{"round": 137, "period": 1, "q": "유압펌프에서 용적식 펌프를 작동 형태에 따라 분류하여 설명하시오.", "cover": ["c-hydraulic-pump-types"], "new": null, "cat": null}
+{"round": 137, "period": 1, "q": "응력변형률 선도에서 공칭응력과 진응력의 정의 및 사용용도에 대하여 설명하시오.", "cover": ["h-tensile-test"], "new": null, "cat": null}
+{"round": 137, "period": 1, "q": "보일-사틀의 법칙과 아보가드로의 법칙으로 이상기체 상태방정식을 유도하여 설명하시오.", "cover": ["f-ideal-gas-polytropic"], "new": null, "cat": null}
+{"round": 137, "period": 1, "q": "플랜트 공사계약방식 중 총액계약방식, 단가계약방식, 턴키방식에 대한 각 계약방식의 특징 및 장·단점에 대하여 설명하시오.", "cover": ["j-plant-epc"], "new": "공사 계약방식(총액·단가·턴키)", "cat": "시공관리·경제성"}
+{"round": 137, "period": 1, "q": "펌프의 흡입비속도를 설명하고, 캐비테이션과의 관계에 대하여 설명하시오.", "cover": ["e-specific-speed", "e-pump-cavitation"], "new": "흡입비속도", "cat": "유체기계"}
+{"round": 137, "period": 1, "q": "디젤기관의 배출가스 규제인 Euro6의 배출가스 장치인 SDPF와 MHEV에 대하여 설명하시오.", "cover": ["d-dpf", "d-scr"], "new": "SDPF와 마일드 하이브리드(MHEV)", "cat": "기관·배출가스"}
+{"round": 137, "period": 2, "q": "플랜트 분야에서 사용되는 건조기의 건조방식과 종류에 대하여 설명하시오.", "cover": [], "new": "산업용 건조기", "cat": "플랜트·기계설비"}
+{"round": 137, "period": 2, "q": "아래 표면경화법의 원리와 특징을 설명하고, 적용 예시를 비교 설명하시오. ① 침탄법 ② 질화법 ③ 화염경화법 ④ 고주파경화법", "cover": ["d-surface-hardening"], "new": null, "cat": null}
+{"round": 137, "period": 2, "q": "배관공사 시 활관공사(Hot tapping)에 대하여 설명하시오.", "cover": [], "new": "핫태핑과 부단수 공법", "cat": "플랜트·기계설비"}
+{"round": 137, "period": 2, "q": "인벌류트 치형(Involute tooth)과 사이클로이드 치형(Cycloid tooth)에 대한 개념 및 특성을 비교 설명하시오.", "cover": ["g-involute"], "new": null, "cat": null}
+{"round": 137, "period": 2, "q": "유체의 상사법칙 3가지 종류와 역학적 상사의 무차원수에 대하여 설명하시오.", "cover": ["f-similitude", "f-dimensionless-numbers"], "new": null, "cat": null}
+{"round": 137, "period": 2, "q": "유압용 유량제어밸브의 종류와 사용회로에 대하여 설명하시오.", "cover": ["c-flow-control-valve", "l-speed-control-circuit"], "new": null, "cat": null}
+{"round": 137, "period": 3, "q": "수소연소 내연기관(Hydrogen internal combustion engine)의 핵심기술과 장·단점에 대하여 설명하시오.", "cover": ["i-alternative-fuel"], "new": null, "cat": null}
+{"round": 137, "period": 3, "q": "인장시험에 대하여 설명한 후 연강의 응력-변형률 선도를 작성하여 각 지점에 해당하는 특성에 대하여 설명하시오.", "cover": ["h-tensile-test"], "new": null, "cat": null}
+{"round": 137, "period": 3, "q": "건설공사에 사용되는 크레인의 종류 및 특성에 대하여 설명하시오.", "cover": ["b-mobile-crane", "b-tower-crane"], "new": "크레인의 종류(양중기 분류)", "cat": "양중기계"}
+{"round": 137, "period": 3, "q": "유압 오일탱크의 구비요건 및 부속장치에 대하여 설명하시오.", "cover": ["l-hydraulic-tank"], "new": null, "cat": null}
+{"round": 137, "period": 3, "q": "용접 비드(Bead) 끝단에 발생한 균열(Crack)의 원인과 대책에 대하여 설명하시오.", "cover": ["h-cold-hot-cracking"], "new": null, "cat": null}
+{"round": 137, "period": 3, "q": "압쇄공법과 대형 브레이커공법으로 구조물 해체공사를 수행하는 경우 아래의 항목에 대하여 각각 설명하시오. ① 기계기구 특성 ② 해체공사 전 확인사항 ③ 해체공사 시 안전시공방법 ④ 해체작업에 따른 공해발생 방지대책", "cover": ["k-excavator-attachments"], "new": "구조물 해체공법과 해체장비", "cat": "토공기계"}
+{"round": 137, "period": 4, "q": "용접으로 인한 구조물의 변형발생 원인과 방지대책에 대하여 설명하시오.", "cover": ["h-welding-distortion"], "new": null, "cat": null}
+{"round": 137, "period": 4, "q": "공압 모터의 종류와 특징, 장·단점에 대하여 설명하시오.", "cover": ["l-pneumatic-actuator"], "new": null, "cat": null}
+{"round": 137, "period": 4, "q": "동력 전달용 원추형 클러치(Cone clutch)에서 아래 항목의 산출식을 유도하고 설명하시오. (단, 사용변수는 원추각도(α), 마찰계수(μ), 마찰면 평균지름(Dn), 접촉면의 폭(b) 등을 포함한다.) ① 전달 토크(Torque) ② 전달 마력(HP)", "cover": ["g-clutch"], "new": null, "cat": null}
+{"round": 137, "period": 4, "q": "송풍기와 관련된 아래 항목에 대하여 설명하시오. ① 서징(Surging) ② 선회실속(Rotating stall) ③ 풍량조절 방법", "cover": ["e-surging", "e-fan-control"], "new": "선회실속(Rotating Stall)", "cat": "유체기계"}
+{"round": 137, "period": 4, "q": "플랜트분야 전(全) 생애주기의 단계별 BIM(Building Information Modeling) 활용방안에 대하여 설명하시오.", "cover": ["d-smart-construction"], "new": "플랜트 BIM 활용", "cat": "친환경·스마트건설"}
+{"round": 137, "period": 4, "q": "지게차 종류를 아래의 항목에 따라 분류하고, 「산업안전보건기준에 관한 규칙」에 따른 사업주가 갖추어야 할 지게차의 안전장치 종류 4가지를 설명하시오. (단, 팔레트 등은 제외한다.) ① 동력원 ② 타이어 ③ 작업용도 ④ 구조", "cover": ["k-forklift"], "new": "지게차의 종류와 동력전달·안전장치", "cat": "건설기계 일반"}
+{"round": 138, "period": 1, "q": "디젤연료의 세탄가에 대하여 공식을 포함하여 설명하시오.", "cover": ["d-diesel-knock-cetane"], "new": null, "cat": null}
+{"round": 138, "period": 1, "q": "내연기관의 공기과잉률에 대하여 설명하시오.", "cover": [], "new": "공기과잉률과 공연비", "cat": "내연기관"}
+{"round": 138, "period": 1, "q": "토크 컨버터(Torque Converter)와 유체커플링에 대하여 설명하시오.", "cover": ["c-torque-converter"], "new": "유체 커플링(유체 클러치)", "cat": "동력전달·주행장치"}
+{"round": 138, "period": 1, "q": "지게차 작업 중에 발생할 수 있는 주요 사고 유형에 대하여 설명하시오.", "cover": ["k-forklift", "d-tipover-prevention"], "new": "지게차의 종류와 동력전달·안전장치", "cat": "건설기계 일반"}
+{"round": 138, "period": 1, "q": "플랜트 공사의 구조물 터파기, 구조물 축조, 설비 설치 시 사용되는 건설기계에 대하여 설명하시오.", "cover": ["j-equipment-input-plan"], "new": null, "cat": null}
+{"round": 138, "period": 1, "q": "기계재료의 기준강도 결정 및 안전율 결정 시 고려 사항에 대하여 설명하시오.", "cover": ["g-safety-factor"], "new": null, "cat": null}
+{"round": 138, "period": 1, "q": "테르밋 용접의 특징에 대하여 설명하시오.", "cover": ["h-welding-classification"], "new": "특수용접(폭발·마찰·테르밋)", "cat": "용접공학"}
+{"round": 138, "period": 1, "q": "아공석강과 과공석강에 대하여 설명하시오.", "cover": ["h-fe-c-diagram", "h-steel-microstructures"], "new": null, "cat": null}
+{"round": 138, "period": 1, "q": "기계가공 시 기하공차에 대하여 설명하시오.", "cover": ["g-tolerance-fit"], "new": "기하공차", "cat": "기계요소설계"}
+{"round": 138, "period": 1, "q": "레이놀즈 수에 대하여 설명하시오.", "cover": ["f-reynolds-number"], "new": null, "cat": null}
+{"round": 138, "period": 1, "q": "항타기 및 항발기 선정 시 검토 사항에 대하여 설명하시오.", "cover": ["b-pile-driver"], "new": null, "cat": null}
+{"round": 138, "period": 1, "q": "건설기계에서 ROPS(Roll Over Protective Structure)와 FOPS(Falling Object Protective Structure)에 대하여 설명하시오.", "cover": ["d-tipover-prevention"], "new": "ROPS·FOPS 보호구조", "cat": "안전·법규"}
+{"round": 138, "period": 1, "q": "유압 실린더의 쿠션 장치(Snubber)에 대하여 설명하시오.", "cover": ["c-cylinder-cushion"], "new": null, "cat": null}
+{"round": 138, "period": 2, "q": "브레이튼 사이클에 대하여, 이상적인 경우와 실제인 경우의 차이를 열역학적 관점에서 비교하여 설명하시오.", "cover": ["f-brayton-cycle"], "new": null, "cat": null}
+{"round": 138, "period": 2, "q": "공기압축기에 대하여 설명하시오.", "cover": ["e-construction-air-compressor", "e-compressor-classification"], "new": null, "cat": null}
+{"round": 138, "period": 2, "q": "굴착기에서 하부 구동체, 상부 회전체, 전부 장치의 구성 및 작동 방법에 대하여 설명 하시오.", "cover": ["a-excavator", "c-undercarriage", "k-excavator-swing"], "new": null, "cat": null}
+{"round": 138, "period": 2, "q": "베어링의 윤활에 대한 아래 물음을 설명하시오. 1) 윤활의 목적 2) 윤활제의 구비 조건, 종류 3) 윤활 방법", "cover": ["g-lubrication-method", "d-wear-lubrication"], "new": null, "cat": null}
+{"round": 138, "period": 2, "q": "로더(Loader)의 분류 기준, 안전 장치와 작업 장치에 대하여 설명하시오.", "cover": ["a-loader", "k-loader-dumping-type"], "new": null, "cat": null}
+{"round": 138, "period": 2, "q": "가스터빈의 냉각방식이 효율에 미치는 영향과 냉각방식 설계 시 고려 사항에 대하여 설명하시오.", "cover": ["i-gas-turbine"], "new": "가스터빈 냉각방식", "cat": "플랜트·기계설비"}
+{"round": 138, "period": 3, "q": "배관의 입구 손실수두와 출구 손실수두에 대하여 설명하시오.", "cover": ["f-minor-loss"], "new": null, "cat": null}
+{"round": 138, "period": 3, "q": "건설 현장에서 사용되는 볼트 체결 방법에 대하여 설명하시오.", "cover": ["g-bolt-loosening"], "new": "고장력 볼트 접합과 토크전단볼트", "cat": "기계요소설계"}
+{"round": 138, "period": 3, "q": "기어의 종류에 대하여 설명하시오.", "cover": ["d-gear-strength", "g-helical-bevel-gear", "g-worm-gear"], "new": null, "cat": null}
+{"round": 138, "period": 3, "q": "펌프의 진동 원인과 대책에 대하여 설명하시오.", "cover": ["e-pump-vibration"], "new": null, "cat": null}
+{"round": 138, "period": 3, "q": "유압 제어밸브(릴리프, 시퀀스, 리듀싱, 카운터벨런스)의 작동 원리에 대하여 설명하시오.", "cover": ["c-relief-valve", "c-sequence-valve", "c-reducing-valve"], "new": null, "cat": null}
+{"round": 138, "period": 3, "q": "내연기관의 내구성과 신뢰성에 대하여 설명하시오.", "cover": ["k-operation-management"], "new": "기계 신뢰성(고장률·욕조곡선)", "cat": "건설기계 일반"}
+{"round": 138, "period": 4, "q": "랭킨사이클을 이용한 발전 시스템의 효율을 높이기 위한 방법에 대하여 설명하시오.", "cover": ["f-rankine-cycle"], "new": null, "cat": null}
+{"round": 138, "period": 4, "q": "송풍기에서 발생하는 서징(surging)과 선회실속(rotating stall)에 대하여 설명하시오.", "cover": ["e-surging"], "new": "선회실속(Rotating Stall)", "cat": "유체기계"}
+{"round": 138, "period": 4, "q": "자동 하중 브레이크 중 웜 브레이크, 나사 브레이크, 원심력 브레이크의 특징에 대하여 설명하시오.", "cover": ["g-brake"], "new": "자동하중 브레이크", "cat": "기계요소설계"}
+{"round": 138, "period": 4, "q": "유압펌프의 캐비테이션을 설명하고 감소 방안에 대하여 설명하시오.", "cover": ["c-cavitation"], "new": null, "cat": null}
+{"round": 138, "period": 4, "q": "디젤엔진 배기가스 저감 장치 중 전처리 장치의 적용 방식에 대하여 설명하시오.", "cover": ["d-egr", "d-common-rail", "d-turbo-intercooler"], "new": null, "cat": null}
+{"round": 138, "period": 4, "q": "용접 시 발생하는 잔류응력을 감소시키기 위한 방안에 대하여 설명하시오.", "cover": ["h-residual-stress"], "new": null, "cat": null}
+{"round": 120, "period": 1, "q": "공임률에 대하여 설명하시오.", "cover": [], "new": "정비 공임률과 표준작업시간", "cat": "시공관리·경제성"}
+{"round": 120, "period": 1, "q": "표준작업 시간에 대하여 설명하시오.", "cover": [], "new": "정비 공임률과 표준작업시간", "cat": "시공관리·경제성"}
+{"round": 120, "period": 1, "q": "비가역 단열변화에 대하여 설명하시오.", "cover": ["f-second-law-entropy", "f-ideal-gas-polytropic"], "new": null, "cat": null}
+{"round": 120, "period": 1, "q": "외연기관에 대하여 설명하시오.", "cover": ["f-stirling-cycle", "i-ice-classification"], "new": null, "cat": null}
+{"round": 120, "period": 1, "q": "플랜트설비에서 사용목적에 따른 배관의 종류를 5가지만 설명하시오.", "cover": ["j-piping-construction"], "new": "플랜트 배관의 종류와 재질", "cat": "플랜트·기계설비"}
+{"round": 120, "period": 1, "q": "나사의 풀림방지 방법을 5가지만 설명하시오.", "cover": ["g-bolt-loosening"], "new": null, "cat": null}
+{"round": 120, "period": 1, "q": "마찰부의 윤활유 급유방법을 5가지만 설명하시오.", "cover": ["g-lubrication-method"], "new": null, "cat": null}
+{"round": 120, "period": 1, "q": "STS-304와 STS-316을 각각 설명하시오.", "cover": ["h-stainless-sensitization"], "new": null, "cat": null}
+{"round": 120, "period": 1, "q": "피복 아크 용접에서 피복제의 역할을 5가지만 설명하시오.", "cover": ["h-smaw"], "new": null, "cat": null}
+{"round": 120, "period": 1, "q": "피토관에 대하여 설명하시오.", "cover": ["f-flow-measurement"], "new": null, "cat": null}
+{"round": 120, "period": 1, "q": "펌프의 공동현상(cavitation)에 대하여 설명하시오.", "cover": ["e-pump-cavitation"], "new": null, "cat": null}
+{"round": 120, "period": 1, "q": "언로드 밸브에 대하여 설명하시오.", "cover": ["c-unload-valve"], "new": null, "cat": null}
+{"round": 120, "period": 1, "q": "차압식 유량계에 대하여 설명하시오.", "cover": ["f-flow-measurement"], "new": null, "cat": null}
+{"round": 120, "period": 2, "q": "타이어 마모 요인에 대하여 설명하시오.", "cover": ["k-tire-types-load", "k-tire-tread"], "new": "타이어 마모와 공기압 관리", "cat": "동력전달·주행장치"}
+{"round": 120, "period": 2, "q": "카르노 사이클을 그려서 설명하고, 한 사이클 동안 기관이 흡수한 열량에 대하여 설명하시오.", "cover": ["f-carnot-cycle"], "new": null, "cat": null}
+{"round": 120, "period": 2, "q": "산업현장에서 사용되는 컨베이어(conveyor)에 대하여 설명하시오.", "cover": ["j-belt-conveyor"], "new": "컨베이어의 종류(체인·스크류·공기·유체)", "cat": "플랜트·기계설비"}
+{"round": 120, "period": 2, "q": "다음 배관도에서 틀린 부분을 쓰고, 그 이유 및 개선책에 대하여 설명하시오. [배관도 그림: 수조-흡입측헤더-펌프(1대 예비)-전자유량계, 100A, 유속 5m/s]", "cover": ["e-npsh", "e-pump-selection"], "new": "펌프 흡입·토출 배관 설계", "cat": "유체기계"}
+{"round": 120, "period": 2, "q": "토크 컨버터에 대하여 설명하시오.", "cover": ["c-torque-converter"], "new": null, "cat": null}
+{"round": 120, "period": 2, "q": "유압펌프의 서징(surging)에 대하여 설명하시오.", "cover": ["e-surging", "c-surge-pressure"], "new": null, "cat": null}
+{"round": 120, "period": 3, "q": "건설기계 작업효율의 저하요인과 그 대책에 대하여 설명하시오.", "cover": ["a-work-efficiency"], "new": null, "cat": null}
+{"round": 120, "period": 3, "q": "기관의 열효율 향상 방안에 대하여 설명하시오.", "cover": ["i-heat-balance", "i-downsizing"], "new": null, "cat": null}
+{"round": 120, "period": 3, "q": "축밀봉(shaft seal)방법 중 메커니컬실(mechanical seal), 오일실(oil seal), 글랜드패킹(gland packing)에 대하여 설명하시오.", "cover": ["e-shaft-seal", "l-seals"], "new": null, "cat": null}
+{"round": 120, "period": 3, "q": "동력전달용 축이음(shaft coupling)에 대하여 설명하시오.", "cover": ["g-coupling"], "new": null, "cat": null}
+{"round": 120, "period": 3, "q": "굴삭기 선회 장치에 사용되는 센터 조인트(center joint)에 대하여 설명하시오.", "cover": ["k-excavator-swing", "l-swing-system"], "new": "굴착기 센터조인트(스위블 조인트)", "cat": "토공기계"}
+{"round": 120, "period": 3, "q": "유압유의 오염에 대하여 설명하시오.", "cover": ["c-contamination-nas"], "new": null, "cat": null}
+{"round": 120, "period": 4, "q": "냉매의 구비 조건에 대하여 설명하시오.", "cover": ["f-refrigerant"], "new": null, "cat": null}
+{"round": 120, "period": 4, "q": "기관의 엔진소음에 대하여 설명하시오.", "cover": ["d-noise-vibration", "i-engine-balancing"], "new": "엔진 소음 원인과 대책", "cat": "내연기관"}
+{"round": 120, "period": 4, "q": "강재의 도장공사 시 표면처리방법에 대하여 설명하시오.", "cover": ["h-corrosion-protection"], "new": "강구조물 도장(표면처리·블라스팅)", "cat": "플랜트·기계설비"}
+{"round": 120, "period": 4, "q": "피복아크용접, 가스텅스텐아크용접, 가스금속아크용접, 서브머지드아크용접에 대하여 설명하시오.", "cover": ["h-smaw", "h-gtaw", "h-gmaw"], "new": null, "cat": null}
+{"round": 120, "period": 4, "q": "타워크레인의 설치 및 해체 작업 시 그 순서와 주의사항에 대하여 설명하시오.", "cover": ["b-tc-erection-safety"], "new": null, "cat": null}
+{"round": 120, "period": 4, "q": "건설기계관리법령에서 건설기계 주요구조의 변경 및 개조의 범위와 구조변경 불가사항에 대하여 설명하시오.", "cover": ["a-machine-inspection"], "new": "건설기계 구조변경 범위", "cat": "안전·법규"}
+{"round": 122, "period": 1, "q": "석유화학 플랜트에서 최첨단 환경관리시스템을 구축하기 위한 설비 및 시설을 ① 수질, ② 대기, ③ 폐기물로 구분하여 설명하시오.", "cover": ["j-dust-collector", "j-fgd-denox"], "new": "플랜트 환경설비(수질·대기·폐기물)", "cat": "플랜트·기계설비"}
+{"round": 122, "period": 1, "q": "탄소강의 5대 원소에 대하여 설명하시오.", "cover": ["h-alloying-elements"], "new": null, "cat": null}
+{"round": 122, "period": 1, "q": "동력을 전달하는 축이음 요소인 커플링(Coupling)과 클러치(Clutch)에 대하여 설명하고, 각각의 종류 4가지를 설명하시오.", "cover": ["g-coupling", "g-clutch"], "new": null, "cat": null}
+{"round": 122, "period": 1, "q": "리벳 조인트(Riveted Joint) 효율 중 ① 강판효율, ② 리벳효율에 대하여 설명하시오.", "cover": ["g-rivet-joint"], "new": null, "cat": null}
+{"round": 122, "period": 1, "q": "탄소강의 담금질 시 오스테나이트 조직에서 ① 수냉, ② 유냉, ③ 공냉, ④ 노냉을 통해 얻어지는 조직을 설명하시오.", "cover": ["h-ttt-cct", "h-steel-microstructures", "h-martensite"], "new": null, "cat": null}
+{"round": 122, "period": 1, "q": "재료를 물리적, 화학적, 기계적 가공의 성질에 대하여 설명하고, 재료 선택 시 고려사항을 설명하시오.", "cover": [], "new": "재료의 기계적 성질(강도·강성·연성·인성)", "cat": "금속재료"}
+{"round": 122, "period": 1, "q": "폭발용접(Explosion Welding)의 방법을 설명하고, 특징 3가지를 설명하시오.", "cover": [], "new": "특수용접(폭발·마찰·테르밋)", "cat": "용접공학"}
+{"round": 122, "period": 1, "q": "절대압력, 게이지압력, 진공압력에 대하여 설명하시오.", "cover": [], "new": "절대압력·게이지압력·진공압", "cat": "유체역학"}
+{"round": 122, "period": 1, "q": "진공펌프를 압축기와 비교했을 때 차이점 5가지를 설명하시오.", "cover": ["e-vacuum-pump", "e-compressor-classification"], "new": null, "cat": null}
+{"round": 122, "period": 1, "q": "내연기관 연소실 내의 유체운동 5가지에 대하여 설명하시오.", "cover": ["i-diesel-combustion-chamber"], "new": "연소실 내 유동(스월·스퀴시·텀블)", "cat": "내연기관"}
+{"round": 122, "period": 1, "q": "열역학 제2법칙과 관련된 Clausius와 Kelvin-Plank의 표현에 대하여 설명하시오.", "cover": ["f-second-law-entropy"], "new": null, "cat": null}
+{"round": 122, "period": 1, "q": "무한궤도식 기중기 및 타이어식 기중기의 전도지선에 대하여 설명하시오.", "cover": ["b-crane-stability"], "new": null, "cat": null}
+{"round": 122, "period": 1, "q": "수소연료전지 지게차 구동축전지의 BMS(Battery Management System) 장치를 설명하고, 시험항목 4가지를 쓰시오.", "cover": ["d-electric-equipment"], "new": "배터리 관리시스템(BMS)", "cat": "친환경·스마트건설"}
+{"round": 122, "period": 2, "q": "뉴턴(Newton)의 점성법칙과 점성계수를 설명하시오.", "cover": ["f-viscosity-newtonian"], "new": null, "cat": null}
+{"round": 122, "period": 2, "q": "유압유 성능에 영향을 주는 기체발생 형태 3가지를 쓰고, 기체발생 감소대책에 대하여 설명하시오.", "cover": ["c-cavitation"], "new": "유압회로의 공기 혼입(에어레이션)", "cat": "유압"}
+{"round": 122, "period": 2, "q": "펌프 사용 시 고려하는 유효흡입수두에 대하여 설명하고, 유효흡입수두에 영향을 주는 요소에 대하여 설명하시오.", "cover": ["e-npsh"], "new": null, "cat": null}
+{"round": 122, "period": 2, "q": "보일러의 부식 손상을 방지하기 위하여 다음의 각 단계별 대책에 대하여 설명하시오. ① 설계 및 제작 단계 ② 가동 중 단계 ③ 가동 후 단계", "cover": ["j-boiler", "h-corrosion-protection"], "new": "보일러수 관리와 부식 방지(블로우다운·프라이밍)", "cat": "플랜트·기계설비"}
+{"round": 122, "period": 2, "q": "그림과 같은 중실축의 양 끝단에 축하중(P), 비틀림 모멘트(T)가 각각 작용하여 길이는 δ만큼 증가, 비틀림각은 ψ만큼 발생하였을 때 다음을 구하시오. (단, 축 재료의 종탄성계수 E, 전단탄성계수 G이다.) ① 축 방향 응력과 변형률 ② 축 강성도(또는 스프링 상수) ③ 축 유연도(또는 컴플라이언스) ④ 비틀림 응력과 비틀림 변형률 ⑤ 비틀림축 강성도와 비틀림축 유연도", "cover": ["g-stress-strain", "g-torsion"], "new": null, "cat": null}
+{"round": 122, "period": 2, "q": "엔진에 사용되는 윤활유의 첨가제 종류 및 구비조건에 대하여 설명하시오.", "cover": ["i-lubrication"], "new": "윤활유의 기능·구비조건·첨가제", "cat": "내연기관"}
+{"round": 122, "period": 3, "q": "유체가 관내를 흐를 때 발생하는 직관부와 곡관부의 마찰손실수두를 설명하고, 무디선도에 대하여 설명하시오.", "cover": ["f-darcy-weisbach", "f-moody-chart", "f-minor-loss"], "new": null, "cat": null}
+{"round": 122, "period": 3, "q": "송풍기 운전 시 발생하는 서징(Surging) 현상에 대하여 설명하시오.", "cover": ["e-surging"], "new": null, "cat": null}
+{"round": 122, "period": 3, "q": "유압 액추에이터의 속도 제어방식 3가지를 설명하시오.", "cover": ["l-speed-control-circuit"], "new": null, "cat": null}
+{"round": 122, "period": 3, "q": "항온열처리 종류 5가지를 쓰고, 각각의 특성에 대하여 설명하시오.", "cover": ["h-ttt-cct", "h-bainite"], "new": "항온열처리(오스템퍼링·마템퍼링·마퀜칭)", "cat": "금속재료"}
+{"round": 122, "period": 3, "q": "건설기계관리법 시행령에 따른 건설기계의 범위에 대하여 설명하시오. (단, 불도저 및 특수건설기계 제외한다.)", "cover": ["a-machine-scope"], "new": null, "cat": null}
+{"round": 122, "period": 3, "q": "타이어식 건설장비의 앞바퀴 정렬(Front wheel alignment) 종류 4가지를 쓰고, 각각의 설치 이유를 2가지씩 설명하시오. (단, 셋백(Set back) 및 스러스트 앵글(Thrust angle)은 제외한다.)", "cover": [], "new": "앞바퀴 정렬(캠버·캐스터·킹핀·토인)", "cat": "동력전달·주행장치"}
+{"round": 122, "period": 4, "q": "고소작업대를 무게중심 및 주행장치에 따라 분류하고, 차량탑재형 고소작업대 안전장치에 대하여 설명하시오.", "cover": ["k-aerial-work-platform"], "new": null, "cat": null}
+{"round": 122, "period": 4, "q": "송풍기의 풍량 제어방법에 대하여 설명하시오.", "cover": ["e-fan-control"], "new": null, "cat": null}
+{"round": 122, "period": 4, "q": "펌프 운전 시 2대 이상의 펌프를 직렬과 병렬로 연결할 경우 다음의 내용에 대하여 설명하시오. ① 연결방법 ② 운전특성", "cover": ["e-series-parallel"], "new": null, "cat": null}
+{"round": 122, "period": 4, "q": "건설기계 주요 부품에 3차원 응력이 작용하는 경우, 취성재료와 연성재료에 적용되는 4개의 항복조건설을 설명하시오.", "cover": ["g-failure-theory"], "new": null, "cat": null}
+{"round": 122, "period": 4, "q": "베어링 설계 시 고려해야 할 사항에 대하여 설명하시오.", "cover": ["g-rolling-bearing-type", "d-rolling-bearing-life", "g-sliding-bearing"], "new": null, "cat": null}
+{"round": 122, "period": 4, "q": "건설기계용 유압 천공기의 위험요소와 일반 안전 요구사항에 대하여 설명하시오.", "cover": ["b-drilling-machine", "d-safety-standard-rule"], "new": null, "cat": null}
+{"round": 123, "period": 1, "q": "공기 압축기(Air Compressor)의 종류에 대하여 원리와 특성을 설명하시오.", "cover": ["e-compressor-classification", "e-construction-air-compressor"], "new": null, "cat": null}
+{"round": 123, "period": 1, "q": "압축 공기의 제습장치에 대하여 설명하시오.", "cover": ["l-compressed-air-drain"], "new": null, "cat": null}
+{"round": 123, "period": 1, "q": "펌프의 유효흡입수두(NPSH)에 대하여 설명하시오.", "cover": ["e-npsh"], "new": null, "cat": null}
+{"round": 123, "period": 1, "q": "유체역학의 무차원수 5가지를 열거하고 설명하시오.", "cover": ["f-dimensionless-numbers", "f-reynolds-number"], "new": null, "cat": null}
+{"round": 123, "period": 1, "q": "배관 내부의 수격 방지 대책을 설명하시오.", "cover": ["e-water-hammer"], "new": null, "cat": null}
+{"round": 123, "period": 1, "q": "와이어로프(Wire Rope)의 마모원인 및 취급 시 주의사항에 대하여 설명하시오.", "cover": ["b-wire-rope-discard", "b-wire-rope-lay"], "new": "와이어로프 취급·보관과 마모", "cat": "양중기계"}
+{"round": 123, "period": 1, "q": "건설기계 타이어 트레드(Tread) 형태별 특성을 설명하시오.", "cover": ["k-tire-tread"], "new": null, "cat": null}
+{"round": 123, "period": 1, "q": "내연기관 과급장치의 효과에 대하여 설명하시오.", "cover": ["d-turbo-intercooler", "i-supercharger"], "new": null, "cat": null}
+{"round": 123, "period": 1, "q": "연료소비율(Specific Fuel Consumption)을 구하는 식을 쓰고 설명하시오.", "cover": ["d-engine-power-bsfc"], "new": null, "cat": null}
+{"round": 123, "period": 1, "q": "신·재생에너지에 대하여 설명하시오.", "cover": ["j-rps", "j-solar-pv", "j-fuel-cell"], "new": "신·재생에너지의 종류", "cat": "플랜트·기계설비"}
+{"round": 123, "period": 1, "q": "용접 후 잔류응력의 발생원인 및 방지대책을 설명하시오.", "cover": ["h-residual-stress"], "new": null, "cat": null}
+{"round": 123, "period": 1, "q": "플랜트(Plant) 설비 설치 후 시행하는 세정(Cleaning)에 대하여 설명하시오.", "cover": ["l-hydraulic-flushing", "j-commissioning"], "new": "플랜트 세정(산세정·블로잉·플러싱)", "cat": "플랜트·기계설비"}
+{"round": 123, "period": 1, "q": "탄소강의 조직과 특성을 설명하시오.", "cover": ["h-steel-microstructures", "h-fe-c-diagram"], "new": null, "cat": null}
+{"round": 123, "period": 2, "q": "수소연료전지(Hydrogen Fuel Cell)의 발전 원리에 대하여 설명하시오.", "cover": ["j-fuel-cell"], "new": null, "cat": null}
+{"round": 123, "period": 2, "q": "반도체, LCD, OLED 공장에 설치되는 클린룸(Clean Room)에 대하여 설명하시오.", "cover": [], "new": "클린룸", "cat": "플랜트·기계설비"}
+{"round": 123, "period": 2, "q": "이상적인 증기 사이클(Rankine Cycle)의 기본적 요소와 T-s(온도-엔트로피)선도를 작성하고 각 과정에 대하여 설명하시오.", "cover": ["f-rankine-cycle"], "new": null, "cat": null}
+{"round": 123, "period": 2, "q": "내연기관 효율에 관련된 다음 용어에 대하여 식을 쓰고 설명하시오. 1) 이론 열효율(Theoretical Thermal Efficiency) 2) 도시 열효율(Indicated Thermal Efficiency) 3) 제동 열효율(Brake Thermal Efficiency) 4) 기계 효율(Mechanical Efficiency)", "cover": ["i-heat-balance", "i-ihp-bhp", "d-engine-power-bsfc"], "new": null, "cat": null}
+{"round": 123, "period": 2, "q": "환경오염 측정장치 중에서 굴뚝 원격측정장치(TMS, Tele-monitoring System)에 대하여 설명하시오.", "cover": [], "new": "굴뚝 원격감시체계(TMS)", "cat": "플랜트·기계설비"}
+{"round": 123, "period": 2, "q": "보일러 드럼(Drum)의 구조, 기능 및 주요 설비의 역할에 대하여 설명하시오.", "cover": ["j-boiler"], "new": null, "cat": null}
+{"round": 123, "period": 3, "q": "원심력집진기(Cyclone)의 집진 원리와 장단점을 설명하시오.", "cover": ["j-dust-collector"], "new": null, "cat": null}
+{"round": 123, "period": 3, "q": "원심펌프의 설치 방법과 절차에 대하여 설명하시오.", "cover": ["j-equipment-installation", "j-shaft-alignment"], "new": null, "cat": null}
+{"round": 123, "period": 3, "q": "쇄석기(Crusher)의 종류를 열거하고 특징을 설명하시오.", "cover": ["k-crusher-types"], "new": null, "cat": null}
+{"round": 123, "period": 3, "q": "항타 작업에 사용되는 항타기(Pile Driver)의 종류에 대한 특징을 설명하시오.", "cover": ["b-pile-driver", "b-diesel-hammer", "b-hydraulic-hammer"], "new": null, "cat": null}
+{"round": 123, "period": 3, "q": "로더(Loader) 부수작업장치(Attachment)의 종류를 나열하고 특징을 설명하시오.", "cover": ["a-loader"], "new": "로더 작업장치(어태치먼트)", "cat": "토공기계"}
+{"round": 123, "period": 3, "q": "게이트밸브의 용도 및 구성요소에 대하여 설명하시오.", "cover": ["j-valve-selection"], "new": null, "cat": null}
+{"round": 123, "period": 4, "q": "타워크레인 설치 순서와 선택 시 유의할 점에 대하여 설명하시오.", "cover": ["b-tower-crane", "b-tc-erection-safety"], "new": null, "cat": null}
+{"round": 123, "period": 4, "q": "베어링의 접촉상태, 하중 방향에 따라 분류하고 베어링의 표시방법에 대하여 설명하시오.", "cover": ["g-rolling-bearing-type", "g-sliding-bearing"], "new": "베어링 호칭번호(표시방법)", "cat": "기계요소설계"}
+{"round": 123, "period": 4, "q": "디젤기관의 대표적인 배출가스인 NOx와 PM(Particulate Matter)의 생성원인을 설명하시오.", "cover": ["i-nox-pm-tradeoff"], "new": null, "cat": null}
+{"round": 123, "period": 4, "q": "건설사업관리(CM : Construction Management)에 대하여 설명하시오.", "cover": [], "new": "건설사업관리(CM)", "cat": "시공관리·경제성"}
+{"round": 123, "period": 4, "q": "증기(Steam) 배관에 설치하는 증기트랩(Steam Trap)에 대하여 설명하시오.", "cover": [], "new": "증기트랩", "cat": "플랜트·기계설비"}
+{"round": 123, "period": 4, "q": "원심펌프의 진동 원인과 대책에 대하여 설명하시오.", "cover": ["e-pump-vibration"], "new": null, "cat": null}
+{"round": 125, "period": 1, "q": "펌프구동 시 서징(Surging) 발생원인을 설명하고, 방지방법 3가지를 설명하시오.", "cover": ["e-surging"], "new": null, "cat": null}
+{"round": 125, "period": 1, "q": "펌프에서 유량에 관한 상사법칙(Law of Similarity)에 대하여 설명하시오.", "cover": ["e-affinity-laws"], "new": null, "cat": null}
+{"round": 125, "period": 1, "q": "건설기계 재료의 강도(Strength)와 강성(Stiffness)에 대하여 설명하시오.", "cover": [], "new": "재료의 기계적 성질(강도·강성·연성·인성)", "cat": "금속재료"}
+{"round": 125, "period": 1, "q": "유압유의 점도지수(Viscosity Index)에 대하여 설명하시오.", "cover": ["c-viscosity-index"], "new": null, "cat": null}
+{"round": 125, "period": 1, "q": "건설기계 제작 시 용접부에 질소가 미치는 영향을 설명하시오.", "cover": [], "new": "용접부에 대한 가스(산소·질소·수소)의 영향", "cat": "용접공학"}
+{"round": 125, "period": 1, "q": "유압유 첨가제의 종류 5가지에 대하여 설명하시오.", "cover": ["l-fluid-additives"], "new": null, "cat": null}
+{"round": 125, "period": 1, "q": "금속재료의 성질 중 인성(Toughness)의 정의와 시험방법에 대하여 설명하시오.", "cover": ["h-impact-dbtt"], "new": null, "cat": null}
+{"round": 125, "period": 1, "q": "동력인출장치(PTO : Power Take-Off)의 정의와 용도에 대하여 설명하시오.", "cover": [], "new": "동력인출장치(PTO)", "cat": "동력전달·주행장치"}
+{"round": 125, "period": 1, "q": "Loader의 정의 및 작업부수장치에 대하여 설명하시오.", "cover": ["a-loader"], "new": "로더 작업장치(어태치먼트)", "cat": "토공기계"}
+{"round": 125, "period": 1, "q": "엔진의 배기량 및 압축비에 대하여 설명하시오.", "cover": ["i-compression-ratio"], "new": null, "cat": null}
+{"round": 125, "period": 1, "q": "도심지 공사에 적합한 타워크레인 선정 및 그 이유와 건설용 타워크레인의 종류 3가지를 설명하시오.", "cover": ["b-tower-crane"], "new": null, "cat": null}
+{"round": 125, "period": 1, "q": "열역학 제0법칙, 제1법칙, 제2법칙에 대하여 설명하시오.", "cover": ["f-first-law", "f-second-law-entropy"], "new": "열역학 제0법칙과 제3법칙", "cat": "열역학"}
+{"round": 125, "period": 1, "q": "점성계수(Coefficient of Viscosity)와 동점성계수(Kinematic Viscosity)의 차이점과 국제단위계에 의한 단위를 설명하시오.", "cover": ["f-viscosity-newtonian"], "new": null, "cat": null}
+{"round": 125, "period": 2, "q": "펌프형식 결정기준이 되는 비속도(Specific Speed)의 공식을 유도하고 설명하시오.", "cover": ["e-specific-speed"], "new": null, "cat": null}
+{"round": 125, "period": 2, "q": "유압설비에서 압력제어회로에 대하여 설명하시오.", "cover": ["c-relief-valve", "c-reducing-valve", "c-unload-valve"], "new": "유압 압력제어회로", "cat": "유압"}
+{"round": 125, "period": 2, "q": "기계굴착 현장타설 말뚝공법에 사용하는 기초공사용 장비(Foundation earth drilling equipment)의 종류 및 공법에 대하여 설명하시오.", "cover": ["b-rcd", "b-drilling-machine"], "new": null, "cat": null}
+{"round": 125, "period": 2, "q": "쇄석기(Rock crusher)의 종류 및 특성을 설명하고, 순환골재 생산업체에서 주로 사용되는 쇄석기에 대하여 설명하시오.", "cover": ["k-crusher-types"], "new": "순환골재 생산설비(리사이클링 플랜트)", "cat": "터널·준설·골재기계"}
+{"round": 125, "period": 2, "q": "동력전달을 위한 전동축의 종류와 축지름 결정방법에 대하여 설명하시오.", "cover": ["g-shaft-design"], "new": null, "cat": null}
+{"round": 125, "period": 2, "q": "건설기계 허용응력과 사용응력의 정의 및 허용응력의 결정에 고려되는 사항에 대하여 설명하시오.", "cover": ["g-safety-factor"], "new": null, "cat": null}
+{"round": 125, "period": 3, "q": "터보기계의 회전차(Impeller)에 적용되는 오일러 방정식(Euler's Equation)을 유도하시오.", "cover": [], "new": "터보기계 오일러 방정식(속도삼각형)", "cat": "유체기계"}
+{"round": 125, "period": 3, "q": "유압장치에서 대형실린더와 소형실린더가 직렬로 연결되어 있을 때, 클램프로 목적물을 강하게 밀어낼 수 있는 증압회로도를 아래 그림을 이용하여 그리고 설명하시오. (단, 솔레노이드 조작 4포트 3위치 변환밸브, 릴리프밸브, 시퀀스밸브, 체크밸브, 서지탱크, 유압펌프, 유압모터 등의 유압기호를 이용할 것)", "cover": ["l-intensifier"], "new": null, "cat": null}
+{"round": 125, "period": 3, "q": "신설도로 개설공사 시 사용되는 아스팔트 포장용 기계의 종류 및 포설방법에 대하여 설명하시오.", "cover": ["b-asphalt-finisher", "b-asphalt-plant", "k-asphalt-distributor"], "new": null, "cat": null}
+{"round": 125, "period": 3, "q": "건설기계 타이어의 단면형상(Tread 등) 구성요소 및 타이어 TKPH(Ton-Km-Per Hour) 값을 이용한 타이어 선정방법을 설명하시오.", "cover": ["k-tire-types-load", "k-tire-tread"], "new": null, "cat": null}
+{"round": 125, "period": 3, "q": "체적변형률과 길이변형률의 관계를 설명하시오.", "cover": ["g-stress-strain"], "new": "체적탄성계수와 탄성상수 관계(E·G·K·ν)", "cat": "재료역학"}
+{"round": 125, "period": 3, "q": "건설기계 로프 구동의 장단점 및 설계상 유의점에 대하여 설명하시오.", "cover": ["b-wire-rope-lay", "b-sheave-dd-ratio"], "new": "로프 전동(와이어로프 구동)", "cat": "기계요소설계"}
+{"round": 125, "period": 4, "q": "펌프의 설계 순서 및 각 단계별 검토사항에 대하여 설명하시오.", "cover": ["e-pump-selection"], "new": "펌프 설계 절차", "cat": "유체기계"}
+{"round": 125, "period": 4, "q": "유체가 원형관 내를 유동할 때 일어나는 아래 손실에 관하여 관계식을 이용하여 설명하시오. 가. 직관내 유동 나. 곡관내 유동 다. 급축소관 유동 라. 급확대관 유동 마. 부차적 손실", "cover": ["f-darcy-weisbach", "f-minor-loss"], "new": null, "cat": null}
+{"round": 125, "period": 4, "q": "준설에 필요한 작업선과 부속선의 종류를 쓰고, 그래브 준설선과 버켓 준설선에 대하여 설명하시오.", "cover": ["k-dredger-types"], "new": null, "cat": null}
+{"round": 125, "period": 4, "q": "디젤기관의 성능곡선을 그리고 출력(마력), 토크, 연료소비율, 엔진의 성능평가 방법에 대하여 설명하시오.", "cover": ["i-performance-curve", "d-engine-power-bsfc"], "new": null, "cat": null}
+{"round": 125, "period": 4, "q": "도심지 재건축현장의 콘크리트 구조물 해체공법 종류와 기계조합을 설명하시오.", "cover": ["k-excavator-attachments"], "new": "구조물 해체공법과 해체장비", "cat": "토공기계"}
+{"round": 125, "period": 4, "q": "건설현장에서 건설기계 사용에 따른 안전사고 원인 및 방지대책에 대하여 설명하시오.", "cover": [], "new": "건설기계 안전사고 원인과 방지대책", "cat": "안전·법규"}
+{"round": 126, "period": 1, "q": "관속의 유체흐름에서 층류와 난류에 대해 설명하시오.", "cover": ["f-reynolds-number"], "new": null, "cat": null}
+{"round": 126, "period": 1, "q": "건설기계안전기준 시행세칙에서 낙하물 보호가드(FOG), 전방가드, 변형한계체적(DLV), 시편의 정의를 각각 설명하시오.", "cover": ["d-tipover-prevention"], "new": "ROPS·FOPS 보호구조", "cat": "안전·법규"}
+{"round": 126, "period": 1, "q": "기계가공에서 기하공차의 사용목적을 설명하시오.", "cover": ["g-tolerance-fit"], "new": "기하공차", "cat": "기계요소설계"}
+{"round": 126, "period": 1, "q": "펌프의 수격현상(Water hammer)을 감소시킬 수 있는 대책을 설명하시오.", "cover": ["e-water-hammer"], "new": null, "cat": null}
+{"round": 126, "period": 1, "q": "건설용 리프트의 주요구조, 안전장치 및 비상정지 장치의 종류에 대해 설명하시오.", "cover": [], "new": "건설작업용 리프트와 이삿짐운반용 리프트", "cat": "양중기계"}
+{"round": 126, "period": 1, "q": "건설기계 제원으로 활용되는 마력의 종류 4가지를 각각 설명하시오.", "cover": ["d-engine-power-bsfc", "i-ihp-bhp"], "new": null, "cat": null}
+{"round": 126, "period": 1, "q": "크리프(creep) 현상에 대해 설명하시오.", "cover": ["d-creep"], "new": null, "cat": null}
+{"round": 126, "period": 1, "q": "단면계수, 회전반경과 극단면계수에 대해 설명하시오.", "cover": ["g-torsion"], "new": "단면 성질(단면2차모멘트·단면계수·회전반경)", "cat": "재료역학"}
+{"round": 126, "period": 1, "q": "축이음 중 플렉시블 커플링(Flexible Coupling)의 특징과 용도에 대해 설명하시오.", "cover": ["g-coupling"], "new": null, "cat": null}
+{"round": 126, "period": 1, "q": "커플링(Coupling)과 클러치(Clutch)에 대해 설명하시오.", "cover": ["g-coupling", "g-clutch"], "new": null, "cat": null}
+{"round": 126, "period": 1, "q": "유체펌프 중 재생펌프와 분사펌프에 대해 설명하시오.", "cover": [], "new": "특수펌프(재생·제트·수중펌프)", "cat": "유체기계"}
+{"round": 126, "period": 1, "q": "단동형 실린더와 복동형 실린더의 용도와 특징에 대해 설명하시오.", "cover": ["l-cylinder-buckling"], "new": "유압 실린더의 종류(단동·복동)", "cat": "유압"}
+{"round": 126, "period": 1, "q": "공기압축기에서 발생하는 선회실속(rotating stall) 현상에 대해 설명하시오.", "cover": ["e-compressor-surge-choke"], "new": "선회실속(Rotating Stall)", "cat": "유체기계"}
+{"round": 126, "period": 2, "q": "준설작업과 관련하여 준설선 선정 시 고려사항과 펌프 준설선의 기능, 구조 및 장·단점에 대해 설명하시오.", "cover": ["k-dredger-types"], "new": null, "cat": null}
+{"round": 126, "period": 2, "q": "디젤기관(압축착화기관)의 연소과정을 단계별로 설명하시오.", "cover": ["i-diesel-combustion-stages"], "new": null, "cat": null}
+{"round": 126, "period": 2, "q": "용접 시 발생하는 용접부의 결함 중 용접열영향부(HAZ)에 대해 설명하시오.", "cover": [], "new": "용접 열영향부(HAZ)", "cat": "용접공학"}
+{"round": 126, "period": 2, "q": "타워크레인의 텔레스코핑의 주요작업과 중대재해예방 대책에 대해 설명하시오.", "cover": ["b-telescoping"], "new": null, "cat": null}
+{"round": 126, "period": 2, "q": "건설기계별 용접부 결함 및 부식에 대한 비파괴검사 방법에 대해 설명하시오.", "cover": ["d-ndt"], "new": null, "cat": null}
+{"round": 126, "period": 2, "q": "열역학 제0, 1, 2, 3 법칙에 대해 각각 설명하시오.", "cover": ["f-first-law", "f-second-law-entropy"], "new": "열역학 제0법칙과 제3법칙", "cat": "열역학"}
+{"round": 126, "period": 3, "q": "내연기관을 분류하고 내연기관의 연소과정에서 과열 및 과냉 시 발생되는 문제점에 대해 설명하시오.", "cover": ["i-ice-classification", "i-cooling"], "new": null, "cat": null}
+{"round": 126, "period": 3, "q": "지게차 운영 시 위험성과 그 원인을 열거하고 재해 방지대책을 설명하시오.", "cover": ["k-forklift"], "new": "지게차의 종류와 동력전달·안전장치", "cat": "건설기계 일반"}
+{"round": 126, "period": 3, "q": "마찰용접법(Friction welding)에 대해 설명하고 장점 5가지를 설명하시오.", "cover": [], "new": "특수용접(폭발·마찰·테르밋)", "cat": "용접공학"}
+{"round": 126, "period": 3, "q": "기계설비의 제작공정의 공장검수 중 펌프의 시험항목과 검사기준에 대해 설명하시오.", "cover": [], "new": "펌프 성능시험과 공장검수", "cat": "유체기계"}
+{"round": 126, "period": 3, "q": "용접 시 용접결함의 종류와 방지책에 대해 설명하시오.", "cover": ["d-weld-defects"], "new": null, "cat": null}
+{"round": 126, "period": 3, "q": "축 설계에 있어서 고려되는 사항에 대해 설명하시오.", "cover": ["g-shaft-design"], "new": null, "cat": null}
+{"round": 126, "period": 4, "q": "가변 속 펌프시스템의 구동장치인 인버터의 종류, 구성, 장점과 적용법, 제동에 대해 설명하시오.", "cover": ["e-flow-control"], "new": "유도전동기 인버터(VVVF) 제어", "cat": "플랜트·기계설비"}
+{"round": 126, "period": 4, "q": "유압 기기의 속도제어 회로 중 미터-인 회로와 미터-아웃 회로를 그리고 특징을 설명하시오.", "cover": ["l-speed-control-circuit"], "new": null, "cat": null}
+{"round": 126, "period": 4, "q": "발전플랜트 중 열병합 발전에 대해 설명하시오.", "cover": ["f-steam-plant-efficiency"], "new": null, "cat": null}
+{"round": 126, "period": 4, "q": "펌프에서 발생하는 이상 현상(공동현상, 서징)의 발생 원인과 방지책에 대해 설명하시오.", "cover": ["e-pump-cavitation", "e-surging"], "new": null, "cat": null}
+{"round": 126, "period": 4, "q": "건설기계 재료의 항복강도(Yield strength)와 인장강도(Tensile strength)에 대해 설명하시오.", "cover": ["h-tensile-test"], "new": null, "cat": null}
+{"round": 126, "period": 4, "q": "유압장치의 작동유 선정 시 고려해야할 점과 첨가제에 대해 설명하시오.", "cover": ["l-fluid-additives", "l-hydraulic-fluid-types"], "new": "유압 작동유의 기능과 구비조건", "cat": "유압"}
+{"round": 128, "period": 1, "q": "기중기와 타워크레인에서 사용되는 와이어로프의 종류별 안전율에 대하여 설명하시오.", "cover": ["b-wire-rope-discard"], "new": null, "cat": null}
+{"round": 128, "period": 1, "q": "엔진(기관)의 기계적 마찰에 영향을 주는 인자에 대하여 설명하시오.", "cover": ["i-ihp-bhp"], "new": "엔진 마찰손실", "cat": "내연기관"}
+{"round": 128, "period": 1, "q": "건설폐기물을 파쇄 선별하여 순환골재를 생산하는 리싸이클링 플랜트의 폐목재 선별 방법을 설명하시오.", "cover": [], "new": "순환골재 생산설비(리사이클링 플랜트)", "cat": "터널·준설·골재기계"}
+{"round": 128, "period": 1, "q": "열역학의 비가역과정에 대한 개념과 실제로 일어나는 비가역성 과정을 설명하시오.", "cover": ["f-second-law-entropy"], "new": null, "cat": null}
+{"round": 128, "period": 1, "q": "내연기관의 과급기에 대하여 설명하시오.", "cover": ["d-turbo-intercooler", "i-supercharger"], "new": null, "cat": null}
+{"round": 128, "period": 1, "q": "동력 전달용 축이음 종류 및 설계 시 고려사항을 설명하시오.", "cover": ["g-coupling"], "new": null, "cat": null}
+{"round": 128, "period": 1, "q": "내압을 받는 강관의 원주방향과 축방향의 응력 값에 대하여 산출하는 공식을 설명하시오. (단, 강관의 외경 D, 두께 t, 강관의 내압 P, 외경을 두께로 나눈 값 D/t = 30 이다.)", "cover": ["g-pressure-vessel"], "new": null, "cat": null}
+{"round": 128, "period": 1, "q": "강구조 건축물 용접이음 형태별 초음파탐상검사법에 대하여 설명하시오.", "cover": ["d-ndt"], "new": null, "cat": null}
+{"round": 128, "period": 1, "q": "폐기물 소각기술의 장점과 단점에 대하여 설명하시오.", "cover": [], "new": "소각로(폐기물 소각 플랜트)", "cat": "플랜트·기계설비"}
+{"round": 128, "period": 1, "q": "사이클로이드 치형곡선의 특성에 대하여 설명하시오.", "cover": ["g-involute"], "new": null, "cat": null}
+{"round": 128, "period": 1, "q": "펌프의 특성을 비교하기 위한 척도로서 비속도에 대하여 설명하시오.", "cover": ["e-specific-speed"], "new": null, "cat": null}
+{"round": 128, "period": 1, "q": "다음 유압기호의 용어 및 작동에 대하여 설명하시오. [유압기호 그림: 솔레노이드 4포트 3위치 밸브(A,B,P,T)]", "cover": ["c-directional-valve"], "new": "유압 기호와 회로도 작성", "cat": "유압"}
+{"round": 128, "period": 1, "q": "유압 펌프의 소음 발생 원인에 대하여 설명하시오.", "cover": ["l-hydraulic-noise"], "new": null, "cat": null}
+{"round": 128, "period": 2, "q": "고정형 타워크레인 지지 및 고정 시 사전에 확인하여 안전성을 확보해야할 사항에 대하여 설명하시오.", "cover": ["b-tower-crane"], "new": "타워크레인 지지방식", "cat": "양중기계"}
+{"round": 128, "period": 2, "q": "카르노 사이클(Carnot Cycle)의 4가지 과정을 설명하고, 기관이 흡수한 열량과 방출한 열량에 대하여 설명하시오.", "cover": ["f-carnot-cycle"], "new": null, "cat": null}
+{"round": 128, "period": 2, "q": "건설기계와 구조물에서 나타난 변동하중이나 반복하중으로 인해 발생되는 피로파괴 현상과 피로강도 상승 대책을 설명하시오.", "cover": ["d-fatigue-sn"], "new": null, "cat": null}
+{"round": 128, "period": 2, "q": "송풍기의 종류와 각각의 특징을 설명하시오.", "cover": ["e-fan-classification"], "new": null, "cat": null}
+{"round": 128, "period": 2, "q": "콘크리트 플랜트와 콘크리트 믹서에 대하여 설명하고 두 장치에 대한 특성과 작업량 산정에 대하여 설명하시오.", "cover": ["b-batching-plant", "b-truck-mixer"], "new": null, "cat": null}
+{"round": 128, "period": 2, "q": "플랜트 현장 내 공기 단축을 위한 Module화 공법의 장·단점을 설명하시오.", "cover": ["j-modularization"], "new": null, "cat": null}
+{"round": 128, "period": 3, "q": "다짐기계인 롤러의 종류를 열거하고 각각의 특징을 설명하시오.", "cover": ["b-vibratory-roller", "b-tire-roller", "b-tamping-roller"], "new": null, "cat": null}
+{"round": 128, "period": 3, "q": "디젤기관의 대표적인 배출가스인 NOx와 PM(Particulate Matter)의 생성원인과 이 2가지 물질에 대한 상관관계(trade-off)를 설명하시오.", "cover": ["i-nox-pm-tradeoff"], "new": null, "cat": null}
+{"round": 128, "period": 3, "q": "기계나 구조물의 허용응력을 결정하기 위해서는 기준강도 이외에 기계부재에 영향을 주는 여러 인자(계수)를 고려해야 한다. 이러한 인자(계수)들을 적용한 안전율과 적용하지 않는 경험적 인자(계수)에 대하여 설명하시오.", "cover": ["g-safety-factor"], "new": null, "cat": null}
+{"round": 128, "period": 3, "q": "공기압축기의 정의, 종류 및 특징에 대하여 간단히 설명하고, [산업안전보건기준에 관한 규칙(안전보건규칙)]에서 규정하는 아래 사항에 대하여 설명하시오. 1) 공기압축기 작업시작 전 점검사항 2) 안전밸브 등(안전밸브 또는 파열판)의 설치 대상 3) 파열판을 설치해야 하는 경우 4) 파열판 및 안전밸브를 직렬설치해야 하는 경우", "cover": ["e-construction-air-compressor"], "new": "공기압축기 안전기준(안전밸브·파열판)", "cat": "안전·법규"}
+{"round": 128, "period": 3, "q": "수소연료전지(Hydrogen Fuel Cell)의 발전원리와 구조에 대하여 설명하시오.", "cover": ["j-fuel-cell"], "new": null, "cat": null}
+{"round": 128, "period": 3, "q": "공기수송장치(Pneumatic Conveyor)의 흐름도(Flow Diagram)를 그리고 원리, 용도, 구성품에 대하여 설명하시오.", "cover": [], "new": "컨베이어의 종류(체인·스크류·공기·유체)", "cat": "플랜트·기계설비"}
+{"round": 128, "period": 4, "q": "강의 열처리방법 중 불림(Normalizing)과 풀림(Annealing)에 대하여 설명하시오.", "cover": ["d-heat-treatment"], "new": null, "cat": null}
+{"round": 128, "period": 4, "q": "스테인리스 강(stainless steel)중 오스테나이트계 스테인리스 강은 자성을 띄지 않는다. 그러나 현장에서는 자성을 갖게 되는 경우가 발생하는데 그 이유를 설명하시오.", "cover": ["h-stainless-sensitization"], "new": "오스테나이트계 스테인리스강의 자성(가공유기 마르텐사이트)", "cat": "금속재료"}
+{"round": 128, "period": 4, "q": "풍력 발전의 원리와 구조 및 구성품의 역할에 대하여 설명하시오.", "cover": ["j-wind-turbine-installation"], "new": null, "cat": null}
+{"round": 128, "period": 4, "q": "유압관로 내 난류유동에 의한 마찰손실에 영향을 미치는 인자들을 설명하고 무디선도와 연관 지어 설명하시오.", "cover": ["f-moody-chart", "f-darcy-weisbach"], "new": null, "cat": null}
+{"round": 128, "period": 4, "q": "선회실속(Rotating stall) 현상 및 방지책에 대하여 설명하시오.", "cover": [], "new": "선회실속(Rotating Stall)", "cat": "유체기계"}
+{"round": 128, "period": 4, "q": "레이놀즈 수를 계산하는 식을 적고, 사용되는 변수와 물리적인 의미를 설명하시오.", "cover": ["f-reynolds-number"], "new": null, "cat": null}
+{"round": 129, "period": 1, "q": "공압시스템의 장·단점을 유압시스템과 비교하여 설명하시오.", "cover": ["l-pneumatic-features"], "new": null, "cat": null}
+{"round": 129, "period": 1, "q": "원심펌프에서의 비속도(specific speed) 공식을 유량 및 양정에 관한 상사법칙으로부터 유도하시오.", "cover": ["e-specific-speed", "e-affinity-laws"], "new": null, "cat": null}
+{"round": 129, "period": 1, "q": "송풍기에서 발생하는 기계적 소음과 난류성 소음의 원인 및 대책 방안에 대하여 설명하시오.", "cover": ["e-fluid-machinery-noise"], "new": null, "cat": null}
+{"round": 129, "period": 1, "q": "지름 d 인 중실축을 바깥지름 d, 안지름 (1/2)d 인 중공축으로 변경하려고 한다. 이 경우 축에서 받을 수 있는 비틀림 모멘트는 몇 % 감소하는지 설명하시오.", "cover": ["g-torsion"], "new": null, "cat": null}
+{"round": 129, "period": 1, "q": "발전플랜트에 사용되는 가스터빈(Gas Turbine)과 증기터빈(Steam Turbine)에 대한 원리와 열역학적 사이클에 대하여 설명하시오.", "cover": ["i-gas-turbine", "f-brayton-cycle", "f-rankine-cycle"], "new": null, "cat": null}
+{"round": 129, "period": 1, "q": "플랜트배관 지지방법의 고려사항과 구속(Restraint) 종류에 대하여 설명하시오.", "cover": ["j-piping-construction", "j-pipe-stress-analysis"], "new": null, "cat": null}
+{"round": 129, "period": 1, "q": "보일러 마력에 대하여 설명하시오.", "cover": ["j-boiler"], "new": "보일러 용량(보일러 마력·상당증발량)", "cat": "플랜트·기계설비"}
+{"round": 129, "period": 1, "q": "금속 용접 시 발생하는 균열의 종류에 대하여 설명하시오.", "cover": ["h-cold-hot-cracking"], "new": null, "cat": null}
+{"round": 129, "period": 1, "q": "대형 건설기계의 운반 시 고려할 사항에 대하여 설명하시오.", "cover": [], "new": "건설기계 운반(트레일러 수송)", "cat": "건설기계 일반"}
+{"round": 129, "period": 1, "q": "동점성계수(Kinematic Viscosity Coefficient)에 대하여 정의하고 단위를 쓰시오.", "cover": ["f-viscosity-newtonian"], "new": null, "cat": null}
+{"round": 129, "period": 1, "q": "체인전동의 장·단점에 대하여 설명하시오.", "cover": ["g-chain-drive"], "new": null, "cat": null}
+{"round": 129, "period": 1, "q": "베어링 설계 시 고려할 주요 특성에 대하여 설명하시오.", "cover": ["g-rolling-bearing-type", "g-sliding-bearing"], "new": null, "cat": null}
+{"round": 129, "period": 1, "q": "콘크리트 진동기의 용도와 종류에 대하여 설명하시오.", "cover": [], "new": "콘크리트 진동기", "cat": "콘크리트·포장·다짐기계"}
+{"round": 129, "period": 2, "q": "표면경화 열처리에 대한 아래 내용을 설명하시오. 가. 질화법과 침탄법에 대한 비교 나. 질화법 시에 미치는 합금원소의 영향", "cover": ["d-surface-hardening", "h-alloying-elements"], "new": null, "cat": null}
+{"round": 129, "period": 2, "q": "액화천연가스 저장탱크와 가스홀더에 대하여 설명하시오.", "cover": [], "new": "LNG 저장탱크와 가스홀더", "cat": "플랜트·기계설비"}
+{"round": 129, "period": 2, "q": "이동식크레인 및 고정식크레인에 대한 종류 및 특성을 설명하시오.", "cover": ["b-mobile-crane", "b-tower-crane"], "new": "크레인의 종류(양중기 분류)", "cat": "양중기계"}
+{"round": 129, "period": 2, "q": "철강 재료의 연성파괴와 취성파괴에 대하여 설명하시오.", "cover": ["h-impact-dbtt"], "new": "기계부품 파손 양식과 파손분석", "cat": "재료역학"}
+{"round": 129, "period": 2, "q": "탄소강 용접 시 용접부의 수소취화에 대하여 설명하시오.", "cover": ["h-hydrogen-embrittlement", "h-cold-hot-cracking"], "new": null, "cat": null}
+{"round": 129, "period": 2, "q": "유압작동유에 대한 아래 내용을 설명하시오. 가. 물리화학적 성질 나. 분류 다. 관리", "cover": ["l-hydraulic-fluid-types", "c-viscosity-index", "c-contamination-nas"], "new": null, "cat": null}
+{"round": 129, "period": 3, "q": "열역학 제1법칙에 대한 아래 내용을 설명하시오. 가. 열과 일의 관계 나. 단열과정, 등적과정, 등온과정", "cover": ["f-first-law", "f-ideal-gas-polytropic"], "new": null, "cat": null}
+{"round": 129, "period": 3, "q": "아래 그림과 같은 단순보에 집중하중, 분포하중 및 모멘트가 작용하고 있는 경우에 대한 전단력 및 모멘트 선도를 그리시오. [그림: A점 50kN·m 모멘트, B점(5m) 10kN 집중하중, BC구간(5m) 5kN/m 분포하중]", "cover": ["g-beam-bending"], "new": "보의 전단력·굽힘모멘트 선도(SFD·BMD)", "cat": "재료역학"}
+{"round": 129, "period": 3, "q": "디젤기관용 수냉식 냉각시스템의 구성요소에 대하여 설명하시오.", "cover": ["i-cooling"], "new": null, "cat": null}
+{"round": 129, "period": 3, "q": "건설기계의 견인력과 주행저항에 대하여 설명하시오.", "cover": ["a-tractive-force", "a-travel-resistance"], "new": null, "cat": null}
+{"round": 129, "period": 3, "q": "펌프에서 발생하는 제반손실의 종류에 대하여 설명하시오.", "cover": ["e-pump-power"], "new": null, "cat": null}
+{"round": 129, "period": 3, "q": "유체역학의 주요 무차원수(5가지)에 대하여 물리적 의미와 함께 설명하시오.", "cover": ["f-dimensionless-numbers"], "new": null, "cat": null}
+{"round": 129, "period": 4, "q": "구름베어링에 대한 아래 내용을 설명하시오. 가. 장·단점 나. 수명계산식", "cover": ["d-rolling-bearing-life", "g-rolling-bearing-type"], "new": null, "cat": null}
+{"round": 129, "period": 4, "q": "대용량과 소용량 두 개의 펌프를 병렬과 직렬로 연결하여 운전시 관로 저항 크기에 따라 발생할 수 있는 문제점에 대하여 펌프의 성능곡선에 저항곡선을 그려서 각각 설명하시오.", "cover": ["e-series-parallel", "e-operating-point"], "new": null, "cat": null}
+{"round": 129, "period": 4, "q": "복합화력발전의 장점에 대하여 설명하시오.", "cover": ["j-thermal-combined-power"], "new": null, "cat": null}
+{"round": 129, "period": 4, "q": "기중기에 대한 아래 내용을 설명하시오. 가. 작업반경 나. 후방안정도 다. 안전장치", "cover": ["b-crane-stability", "b-overload-limiter", "b-mobile-crane"], "new": null, "cat": null}
+{"round": 129, "period": 4, "q": "내연기관 엔진의 동력(출력)에 대한 아래 내용을 설명하시오. 가. 압축비 나. 지시마력 다. 분당회전수 라. 엔진성능시험조건 마. 토크와 토크상승", "cover": ["i-compression-ratio", "i-ihp-bhp", "i-performance-curve"], "new": null, "cat": null}
+{"round": 129, "period": 4, "q": "냉동식 및 흡착식 에어드라이어의 제습방식과 장·단점에 대하여 설명하시오.", "cover": ["l-compressed-air-drain"], "new": null, "cat": null}
+{"round": 131, "period": 1, "q": "산업안전보건법에 의한 굴착기 선정 시 고려사항, 안전장치 종류, 인양작업 전 확인사항, 작업 시 안전준수 사항에 대하여 설명하시오.", "cover": ["d-work-plan", "a-excavator"], "new": "굴착기 안전장치와 인양작업 안전", "cat": "안전·법규"}
+{"round": 131, "period": 1, "q": "스마트건설기계의 개발동향과 디지털기술 접목 발전단계에 대하여 설명하시오.", "cover": ["d-smart-construction", "d-machine-guidance-control"], "new": null, "cat": null}
+{"round": 131, "period": 1, "q": "베어링 오일 휩(Oil Whip)의 발생원인과 특징, 방지대책에 대하여 설명하시오.", "cover": ["g-sliding-bearing"], "new": "오일 휩(오일 위프)", "cat": "기계요소설계"}
+{"round": 131, "period": 1, "q": "재생펌프의 작동원리와 특징, 주요 구성요소에 대하여 설명하시오.", "cover": [], "new": "특수펌프(재생·제트·수중펌프)", "cat": "유체기계"}
+{"round": 131, "period": 1, "q": "송풍기의 소음원인에 대해 설명하고 소음 감소대책에 대하여 설명하시오.", "cover": ["e-fluid-machinery-noise"], "new": null, "cat": null}
+{"round": 131, "period": 1, "q": "탄소강의 응력변형률선도(Stress-Strain Diagram)에 대하여 설명하시오.", "cover": ["h-tensile-test", "g-stress-strain"], "new": null, "cat": null}
+{"round": 131, "period": 1, "q": "건설기계용 윤활유의 기능 및 구비조건에 대하여 설명하시오.", "cover": ["d-wear-lubrication"], "new": "윤활유의 기능·구비조건·첨가제", "cat": "내연기관"}
+{"round": 131, "period": 1, "q": "플랜트현장에서 많이 사용되는 연료 중에서 석탄, 석유, 천연가스 등을 인공적으로 합성시켜 얻어진 고분자 물질인 합성수지의 종류, 특성 및 주요 성질에 대하여 설명하시오.", "cover": [], "new": "합성수지(플라스틱)의 종류와 특성", "cat": "금속재료"}
+{"round": 131, "period": 1, "q": "펌프의 모터 인버터 제어(Inverter Control)의 원리와 장점을 설명하시오.", "cover": ["e-flow-control"], "new": "유도전동기 인버터(VVVF) 제어", "cat": "플랜트·기계설비"}
+{"round": 131, "period": 1, "q": "크레인에 매단 강구(steel ball)를 사용한 파괴공법의 원리와 장·단점에 대하여 설명하시오.", "cover": [], "new": "구조물 해체공법과 해체장비", "cat": "토공기계"}
+{"round": 131, "period": 1, "q": "플랜트 기계설비에서 나타나는 맥동현상을 설명하시오.", "cover": ["e-surging"], "new": null, "cat": null}
+{"round": 131, "period": 1, "q": "기계요소 동력전달장치 중 평행축기어, 교차축기어, 엇갈림축기어의 종류 및 특징에 대하여 설명하시오.", "cover": ["d-gear-strength", "g-helical-bevel-gear", "g-worm-gear"], "new": null, "cat": null}
+{"round": 131, "period": 1, "q": "기계설계시 재료의 안전율에 대하여 설명하시오.", "cover": ["g-safety-factor"], "new": null, "cat": null}
+{"round": 131, "period": 2, "q": "플랜트 현장 건설공사에 사용되는 크레인의 종류별 특징을 설명하고, 크레인 작업 시 안전작업 절차에 대하여 설명하시오.", "cover": ["k-crane-selection", "j-heavy-lift-plan"], "new": "크레인의 종류(양중기 분류)", "cat": "양중기계"}
+{"round": 131, "period": 2, "q": "하수처리장에 방류수를 이용한 소수력 발전설비 설치 시 검토 및 고려해야 할 사항에 대하여 설명하시오.", "cover": [], "new": "소수력·해양에너지 발전", "cat": "플랜트·기계설비"}
+{"round": 131, "period": 2, "q": "신재생에너지 중 수소에 대한 저장탱크의 개요 및 종류별 저장기술에 대하여 설명하시오.", "cover": ["j-hydrogen-plant"], "new": null, "cat": null}
+{"round": 131, "period": 2, "q": "내연기관의 과급기 원리 및 방식에 대하여 설명하시오.", "cover": ["d-turbo-intercooler", "i-supercharger"], "new": null, "cat": null}
+{"round": 131, "period": 2, "q": "동일 성능의 펌프를 직렬, 병렬 운전하는 경우의 토출압력 및 유량에 대하여 Q-H 선도를 이용하여 설명하시오.", "cover": ["e-series-parallel"], "new": null, "cat": null}
+{"round": 131, "period": 2, "q": "도장 공사를 위한 강재의 표면처리에 대하여 설명하시오.", "cover": ["h-corrosion-protection"], "new": "강구조물 도장(표면처리·블라스팅)", "cat": "플랜트·기계설비"}
+{"round": 131, "period": 3, "q": "대기오염을 방지하기 위한 집진장치 종류 및 특성에 대하여 설명하시오.", "cover": ["j-dust-collector"], "new": null, "cat": null}
+{"round": 131, "period": 3, "q": "유체의 누설 또는 외부로부터의 이물질 침입을 방지하기 위해 사용하는 씰(Seal)의 구비조건 및 종류에 대하여 설명하시오.", "cover": ["l-seals", "e-shaft-seal"], "new": null, "cat": null}
+{"round": 131, "period": 3, "q": "자주식 기중기의 후방안정도에 대하여 무한궤도식과 타이어식으로 구분하여 설명하시오.", "cover": ["b-crane-stability"], "new": null, "cat": null}
+{"round": 131, "period": 3, "q": "풍력발전기의 구조 및 특징에 대하여 설명하시오.", "cover": ["j-wind-turbine-installation"], "new": null, "cat": null}
+{"round": 131, "period": 3, "q": "산업설비에 사용되는 공기수송장치(Pneumatic Conveyor)의 흐름도(Flow Diagram) 및 특징에 대하여 설명하시오.", "cover": [], "new": "컨베이어의 종류(체인·스크류·공기·유체)", "cat": "플랜트·기계설비"}
+{"round": 131, "period": 3, "q": "내연기관의 기본사이클인 오토(Otto), 디젤(Diesel), 사바테(Sabathe) 사이클에 대하여 설명하시오.", "cover": ["f-otto-diesel-sabathe"], "new": null, "cat": null}
+{"round": 131, "period": 4, "q": "타워크레인 설치·해체 작업 시 위험요인을 기술하고, 작업절차서 작성 시 유의사항에 대하여 설명하시오.", "cover": ["b-tc-erection-safety"], "new": null, "cat": null}
+{"round": 131, "period": 4, "q": "순환골재 쇄석기(Crusher)의 종류 및 특성에 대하여 설명하시오.", "cover": ["k-crusher-types"], "new": "순환골재 생산설비(리사이클링 플랜트)", "cat": "터널·준설·골재기계"}
+{"round": 131, "period": 4, "q": "유체운동방정식 중에서 연속방정식(Continuity Equation)과 베르누이방정식(Bernoulli's Equation)의 수식을 쓰고 설명하시오.", "cover": ["f-continuity", "f-bernoulli"], "new": null, "cat": null}
+{"round": 131, "period": 4, "q": "용접결함의 원인 및 대책에 대하여 설명하시오.", "cover": ["d-weld-defects"], "new": null, "cat": null}
+{"round": 131, "period": 4, "q": "강의 표면경화법 중 물리적 방법인 화염경화법과 고주파경화법에 대하여 각각 설명하시오.", "cover": ["d-surface-hardening"], "new": null, "cat": null}
+{"round": 131, "period": 4, "q": "나사산의 단면모양에 따라 나사를 분류하고 설명하시오.", "cover": ["g-screw-thread-type"], "new": null, "cat": null}
+{"round": 132, "period": 1, "q": "건설기계의 타이어 부하율에 대하여 설명하시오.", "cover": ["k-tire-types-load"], "new": null, "cat": null}
+{"round": 132, "period": 1, "q": "크레인 등에 사용되는 와이어로프의 취급 및 보관 요령에 대하여 설명하시오.", "cover": [], "new": "와이어로프 취급·보관과 마모", "cat": "양중기계"}
+{"round": 132, "period": 1, "q": "철강재료의 안전율과 허용응력에 대하여 설명하시오.", "cover": ["g-safety-factor"], "new": null, "cat": null}
+{"round": 132, "period": 1, "q": "열처리 종류 중 풀림, 불림, 담금질에 대하여 설명하시오.", "cover": ["d-heat-treatment"], "new": null, "cat": null}
+{"round": 132, "period": 1, "q": "용접결함 중 언더컷(Undercut)과 오버랩(Overlap)의 발생원인과 방지대책에 대하여 설명하시오.", "cover": ["d-weld-defects"], "new": null, "cat": null}
+{"round": 132, "period": 1, "q": "재료의 기계적 성질에 대한 다음 용어를 설명하시오. 1) 경도 2) 취성 3) 피로한도 4) 크리프(Creep) 5) 응력(Stress)", "cover": ["h-hardness-test", "d-fatigue-sn", "d-creep"], "new": null, "cat": null}
+{"round": 132, "period": 1, "q": "공기의 압력 에너지를 기계적 에너지로 변환하는 액츄에이터의 종류와 특징을 설명하시오.", "cover": ["l-pneumatic-actuator"], "new": null, "cat": null}
+{"round": 132, "period": 1, "q": "유체(수력)컨베이어의 장점과 단점에 대하여 설명하시오.", "cover": [], "new": "컨베이어의 종류(체인·스크류·공기·유체)", "cat": "플랜트·기계설비"}
+{"round": 132, "period": 1, "q": "원심펌프의 축방향 추력에 대한 방지대책을 설명하시오.", "cover": ["e-axial-thrust"], "new": null, "cat": null}
+{"round": 132, "period": 1, "q": "펌프의 효율을 수력학적 방법과 열역학적 방법으로 설명하시오.", "cover": ["e-pump-power"], "new": "펌프 성능시험과 공장검수", "cat": "유체기계"}
+{"round": 132, "period": 1, "q": "타워크레인에 대한 아래 사항에 대하여 설명하시오. 1) 안전장치 종류 2) 설치 순서 3) 설치 작업 시 주의사항", "cover": ["b-tower-crane", "b-tc-erection-safety", "b-overload-limiter"], "new": null, "cat": null}
+{"round": 132, "period": 1, "q": "열역학 2법칙에 대하여 설명하고, 카르노 사이클(Carnot Cycle)과 관련한 아래 사항에 대하여 설명하시오. 1) 카르노 정리 2) 카르노 사이클의 PV 선도", "cover": ["f-second-law-entropy", "f-carnot-cycle"], "new": null, "cat": null}
+{"round": 132, "period": 1, "q": "완전가스의 정적변화, 정압변화 및 등온변화에서의 아래 내용에 대하여 설명하시오. (단, 온도 T, 압력 P, 비체적 v, 정적계수 Cv, 정압계수 Cp, 비열비 k, 기체상수 R의 기호를 이용할 것) 1) 절대일 2) 공업일 3) 계에 출입하는 열량 4) 내부에너지 변화량 5) 엔탈피 변화량", "cover": ["f-ideal-gas-polytropic", "f-first-law"], "new": null, "cat": null}
+{"round": 132, "period": 2, "q": "건설공사 시 발생되는 환경오염의 원인 및 대책을 설명하시오.", "cover": ["d-noise-vibration"], "new": "건설공사 환경공해와 대책", "cat": "안전·법규"}
+{"round": 132, "period": 2, "q": "건설기계 선정방법 및 선정 시 고려해야 할 사항에 대하여 설명하시오.", "cover": ["a-machine-selection"], "new": null, "cat": null}
+{"round": 132, "period": 2, "q": "유체기계에서 발생하는 캐비테이션(Cavitation, 공동현상)의 방지 대책을 공동현상계수(Cavitation Factor)를 기준으로 설명하시오.", "cover": ["e-pump-cavitation", "e-npsh"], "new": null, "cat": null}
+{"round": 132, "period": 2, "q": "그림과 같은 4각 나사의 자립조건과 자립 상태를 유지하는 나사의 효율을 설명하시오. (P: 회전력, Q: 축 방향 하중, α: 리드각, μ: 마찰계수, ρ: 마찰각)", "cover": ["g-screw-efficiency"], "new": null, "cat": null}
+{"round": 132, "period": 2, "q": "배관 내부에서 발생하는 유체의 압력손실에 대하여 설명하시오.", "cover": ["f-darcy-weisbach", "f-minor-loss"], "new": null, "cat": null}
+{"round": 132, "period": 2, "q": "회전축 설계 시 고려되는 사항에 대하여 설명하시오.", "cover": ["g-shaft-design", "g-critical-speed"], "new": null, "cat": null}
+{"round": 132, "period": 3, "q": "건설기계의 구성품(부품) 파손분석에서 원인해석을 위한 일반적인 파손분석 순서에 대하여 설명하시오.", "cover": [], "new": "기계부품 파손 양식과 파손분석", "cat": "재료역학"}
+{"round": 132, "period": 3, "q": "펌프관로계에서 발생하는 수격현상의 발생요인과 수격현상 방지 대책을 설명하시오.", "cover": ["e-water-hammer"], "new": null, "cat": null}
+{"round": 132, "period": 3, "q": "용접시 발생하는 잔류응력(Residual Stress)에 대하여 기술하고, 이의 완화 및 방지책에 대하여 설명하시오.", "cover": ["h-residual-stress"], "new": null, "cat": null}
+{"round": 132, "period": 3, "q": "건설기계 재료 중 엔지니어링 세라믹스(Engineering Ceramics)에 대하여 설명하시오.", "cover": [], "new": "엔지니어링 세라믹스", "cat": "금속재료"}
+{"round": 132, "period": 3, "q": "용접절차시방서(WPS, Welding Procedure Specification)에 대하여 설명하시오.", "cover": ["h-wps-pqr"], "new": null, "cat": null}
+{"round": 132, "period": 3, "q": "유체 점성계수에 대하여 설명하고, 점성계수를 뉴턴유체와 비뉴턴유체로 구분하여 특성을 설명하시오.", "cover": ["f-viscosity-newtonian"], "new": null, "cat": null}
+{"round": 132, "period": 4, "q": "대기환경오염 물질인 질소산화물(NOx)을 발생원에 따라 분류하고 질소산화물 제거 기술인 선택적 촉매 환원(SCR, Selective Catalytic Reduction)과 선택적 비촉매 환원(SNCR, Selective Non-Catalytic Reduction)에 대하여 설명하시오.", "cover": ["j-fgd-denox", "d-scr"], "new": null, "cat": null}
+{"round": 132, "period": 4, "q": "연강의 응력-변형률 선도를 그리고 설명하시오.", "cover": ["h-tensile-test", "g-stress-strain"], "new": null, "cat": null}
+{"round": 132, "period": 4, "q": "베어링의 과열(소손) 원인과 대책에 대하여 설명하시오.", "cover": ["g-sliding-bearing", "d-wear-lubrication"], "new": "베어링 손상(과열·소손) 원인과 대책", "cat": "기계요소설계"}
+{"round": 132, "period": 4, "q": "복합 정하중이 작용하는 건설기계의 축을 설계하기 위한 계산식을 설명하시오.", "cover": ["g-shaft-design"], "new": null, "cat": null}
+{"round": 132, "period": 4, "q": "냉동기 압축기의 역할을 설명하고, 압축기의 구조와 압축방식에 따라 분류한 후 각각에 대하여 설명하시오.", "cover": ["f-refrigeration-cop", "e-compressor-classification"], "new": null, "cat": null}
+{"round": 132, "period": 4, "q": "디젤엔진 연소실의 종류를 나열하고 각각의 특징, 장점 및 단점에 대하여 설명하시오.", "cover": ["i-diesel-combustion-chamber"], "new": null, "cat": null}
+{"round": 134, "period": 1, "q": "도로포장용 건설기계 3가지를 제시하고 특징에 대하여 설명하시오.", "cover": ["b-asphalt-finisher", "k-slipform-paver", "b-vibratory-roller"], "new": null, "cat": null}
+{"round": 134, "period": 1, "q": "건설기계 중 굴착기의 작업효율 저하 요인 및 대책에 대하여 설명하시오.", "cover": ["a-work-efficiency", "k-excavator-productivity-factors"], "new": null, "cat": null}
+{"round": 134, "period": 1, "q": "공사 시행 시 공정관리 4단계(Level Ⅰ, Level Ⅱ, Level Ⅲ, Level Ⅳ)에 대하여 설명하시오.", "cover": [], "new": "공정관리 기법(공정표·관리수준)", "cat": "시공관리·경제성"}
+{"round": 134, "period": 1, "q": "배관공사 중 부단수 차단(Line Stopping)에 대하여 설명하시오.", "cover": [], "new": "핫태핑과 부단수 공법", "cat": "플랜트·기계설비"}
+{"round": 134, "period": 1, "q": "유체커플링의 장점을 5가지만 설명하시오.", "cover": ["c-torque-converter"], "new": "유체 커플링(유체 클러치)", "cat": "동력전달·주행장치"}
+{"round": 134, "period": 1, "q": "펌프의 상사법칙 중 유량에 관한 상사법칙을 아래의 인자로 설명하시오. (단, 유량 Q[m³/s], 회전수 N[rpm], 임펠러 직경 D[m])", "cover": ["e-affinity-laws"], "new": null, "cat": null}
+{"round": 134, "period": 1, "q": "용접후열처리(PWHT : Post Weld Heat Treatment)에 대하여 설명하시오.", "cover": ["h-preheat-pwht"], "new": null, "cat": null}
+{"round": 134, "period": 1, "q": "배관 내부에서 발생하는 유체의 압력손실에 대하여 설명하시오.", "cover": ["f-darcy-weisbach", "f-minor-loss"], "new": null, "cat": null}
+{"round": 134, "period": 1, "q": "열교환기 설계 시 효율을 최적화하기 위하여 열역학 제1법칙을 고려하여야 하는 이유에 대하여 설명하시오.", "cover": ["f-heat-exchanger-lmtd", "f-first-law"], "new": null, "cat": null}
+{"round": 134, "period": 1, "q": "금속의 부식방지법 중 전기방식의 하나인 희생양극법에 대하여 설명하시오.", "cover": ["h-corrosion-protection"], "new": null, "cat": null}
+{"round": 134, "period": 1, "q": "돌연확대관과 돌연축소관에서의 손실수두를 유도하시오.", "cover": ["f-minor-loss"], "new": null, "cat": null}
+{"round": 134, "period": 1, "q": "디젤노크(Diesel Knock)에 대하여 설명하시오.", "cover": ["d-diesel-knock-cetane"], "new": null, "cat": null}
+{"round": 134, "period": 1, "q": "건설기계 재료의 취성파괴를 설명하고 단면적 변화를 도시하시오.", "cover": ["h-impact-dbtt"], "new": "기계부품 파손 양식과 파손분석", "cat": "재료역학"}
+{"round": 134, "period": 2, "q": "건설기계 스마트화 기술의 종류와 특성에 대하여 설명하시오.", "cover": ["d-smart-construction", "d-machine-guidance-control", "d-telematics"], "new": null, "cat": null}
+{"round": 134, "period": 2, "q": "유압펌프의 고장원인에 대하여 설명하시오.", "cover": ["l-hydraulic-troubleshooting"], "new": null, "cat": null}
+{"round": 134, "period": 2, "q": "BIM(Building Information Modeling)에 대하여 설명하시오.", "cover": ["d-smart-construction"], "new": null, "cat": null}
+{"round": 134, "period": 2, "q": "원심펌프에서 유효흡입수두(NPSHav)와 필요흡입수두(NPSHre)를 설명하고 공동현상의 조건과 원인에 대하여 설명하시오.", "cover": ["e-npsh", "e-pump-cavitation"], "new": null, "cat": null}
+{"round": 134, "period": 2, "q": "유체의 연속방정식을 질량유량(M)과 중량유량(G), 체적유량(Q)을 이용하여 설명하시오.", "cover": ["f-continuity"], "new": null, "cat": null}
+{"round": 134, "period": 2, "q": "여름철 기상특보 발령기준과 태풍·강풍으로 인한 타워크레인의 재해위험 요인별 안전관리방안에 대하여 설명하시오.", "cover": ["b-wind-speed-limit"], "new": null, "cat": null}
+{"round": 134, "period": 3, "q": "건설기계용 배기가스 저감장치인 SCR, EGR에 대하여 설명하시오.", "cover": ["d-scr", "d-egr"], "new": null, "cat": null}
+{"round": 134, "period": 3, "q": "순환골재 파쇄기와 수직형 임팩트 크러셔에 대하여 설명하시오.", "cover": ["k-crusher-types"], "new": "순환골재 생산설비(리사이클링 플랜트)", "cat": "터널·준설·골재기계"}
+{"round": 134, "period": 3, "q": "송풍기 성능곡선을 도시하고 이에 대하여 설명하시오.", "cover": ["e-fan-classification", "e-surging"], "new": "송풍기 성능곡선", "cat": "유체기계"}
+{"round": 134, "period": 3, "q": "공기부양 Belt Conveyor System에 대하여 설명하시오.", "cover": ["j-belt-conveyor"], "new": "컨베이어의 종류(체인·스크류·공기·유체)", "cat": "플랜트·기계설비"}
+{"round": 134, "period": 3, "q": "엔진의 블로바이(Blow-by) 현상과 슬로버링(Slobbering) 현상에 대하여 설명하시오.", "cover": ["i-blow-by"], "new": "슬로버링(Slobbering)", "cat": "내연기관"}
+{"round": 134, "period": 3, "q": "금속재료의 바우싱거 효과(Bauschinger's Effect)에 대하여 설명하시오.", "cover": [], "new": "바우싱거 효과", "cat": "금속재료"}
+{"round": 134, "period": 4, "q": "항만, 하천, 운하 등에서 사용하는 준설선 선정 시 고려사항과 펌프 준설선의 기능, 구조 및 장·단점에 대하여 설명하시오.", "cover": ["k-dredger-types"], "new": null, "cat": null}
+{"round": 134, "period": 4, "q": "유압장치에서 공기혼입현상(Aeration)이 발생하는 원인과 문제점 및 대책방안에 대하여 설명하시오.", "cover": [], "new": "유압회로의 공기 혼입(에어레이션)", "cat": "유압"}
+{"round": 134, "period": 4, "q": "원심송풍기에서 발생하는 소음의 종류, 원인 및 대책방안에 대하여 설명하시오.", "cover": ["e-fluid-machinery-noise"], "new": null, "cat": null}
+{"round": 134, "period": 4, "q": "산업안전보건기준에 관한 규칙에 준하여 차량계 건설기계를 사용하기 전에 작성하는 작업계획서에 대하여 설명하시오.", "cover": ["d-work-plan"], "new": null, "cat": null}
+{"round": 134, "period": 4, "q": "이상기체상태 방정식에서 기체상수(Gas Constant)와 등온 및 단열변화에 대하여 설명하시오.", "cover": ["f-ideal-gas-polytropic"], "new": null, "cat": null}
+{"round": 134, "period": 4, "q": "액화연료 저장재료인 저온용 강을 분류하여 설명하고, 각 저온용 강의 용접 시 유의사항에 대하여 설명하시오.", "cover": ["h-impact-dbtt"], "new": "저온용 강과 용접", "cat": "금속재료"}
+{"round": 135, "period": 1, "q": "항타 작업에 사용되는 디젤해머에 대하여 설명하고 장·단점에 대하여 설명하시오.", "cover": ["b-diesel-hammer"], "new": null, "cat": null}
+{"round": 135, "period": 1, "q": "굴착기 작업 중 발생할 수 있는 유해·위험요인을 4M 위험성 평가 기법으로 설명하시오.", "cover": [], "new": "위험성평가(4M 기법)", "cat": "안전·법규"}
+{"round": 135, "period": 1, "q": "건설공사에 사용되는 이동식 크레인의 안전장치에 대하여 설명하시오.", "cover": ["b-overload-limiter", "b-mobile-crane"], "new": null, "cat": null}
+{"round": 135, "period": 1, "q": "건설기계용 금속재료에 대한 아래의 내용을 설명하시오. 가) 연성파괴와 취성파괴 시 단면적 변화를 수식으로 표현하시오. (단, 파괴 전후의 단면적을 각각 Ao, Af로 한다.) 나) 취성파괴", "cover": ["h-impact-dbtt"], "new": "기계부품 파손 양식과 파손분석", "cat": "재료역학"}
+{"round": 135, "period": 1, "q": "동력 전달장치인 원통마찰차, 원추마찰차 및 변속마찰차의 특성에 대하여 설명하시오.", "cover": ["g-friction-wheel"], "new": null, "cat": null}
+{"round": 135, "period": 1, "q": "카르노 사이클(Carnot cycle)을 P-V선도와 T-S선도로 도식화하고, 사이클을 구성하는 과정과 열효율에 대하여 설명하시오.", "cover": ["f-carnot-cycle"], "new": null, "cat": null}
+{"round": 135, "period": 1, "q": "대기압, 게이지압력, 진공압, 절대압력 사이의 관계를 그림으로 그리고, 이에 대하여 설명하시오. (단, 표준대기압과 국소대기압을 구분하지 않고 대기압으로 한다.)", "cover": [], "new": "절대압력·게이지압력·진공압", "cat": "유체역학"}
+{"round": 135, "period": 1, "q": "수격작용(water hammering)의 개요 및 방지 대책에 대하여 설명하시오.", "cover": ["e-water-hammer"], "new": null, "cat": null}
+{"round": 135, "period": 1, "q": "송풍기의 풍량 조절법에 대하여 설명하시오.", "cover": ["e-fan-control"], "new": null, "cat": null}
+{"round": 135, "period": 1, "q": "유압 작동유의 구비조건에 대하여 설명하시오.", "cover": ["l-hydraulic-fluid-types"], "new": "유압 작동유의 기능과 구비조건", "cat": "유압"}
+{"round": 135, "period": 1, "q": "용접부의 잔류응력을 감소시키는 방법 중 쇼트 피닝에 대한 장·단점 및 영향 인자에 대하여 설명하시오.", "cover": ["h-residual-stress"], "new": null, "cat": null}
+{"round": 135, "period": 1, "q": "리벳 이음과 비교하여 용접 이음의 장·단점에 대하여 설명하시오.", "cover": ["g-rivet-joint", "h-weld-joint-design"], "new": null, "cat": null}
+{"round": 135, "period": 1, "q": "토크 컨버터의 구성요소와 장·단점에 대하여 설명하시오.", "cover": ["c-torque-converter"], "new": null, "cat": null}
+{"round": 135, "period": 2, "q": "비등수형 원자로와 가압수형 원자로에 대하여 설명하고 차이점에 대하여 설명하시오.", "cover": ["j-smr"], "new": "원자력 발전(PWR·BWR)", "cat": "플랜트·기계설비"}
+{"round": 135, "period": 2, "q": "건설기계 산업 안전에 필요한 스마트 안전관리시스템의 핵심 기술에 대하여 설명하시오.", "cover": ["d-smart-construction", "d-telematics"], "new": "스마트 안전관리시스템", "cat": "친환경·스마트건설"}
+{"round": 135, "period": 2, "q": "펌프 비속도(specific speed)에 대한 아래 내용을 설명하시오. 가) 비속도 개념과 특성 나) 비속도가 펌프 효율과 동력에 미치는 영향", "cover": ["e-specific-speed"], "new": null, "cat": null}
+{"round": 135, "period": 2, "q": "공압 시스템에서 실린더의 작동 불량과 관련한 아래 내용에 대하여 설명하시오. 가) 스틱슬립(stick-slip) 현상 나) 공기압축기 및 실린더 관리방법 다) 실린더 내부 에어누설, 실린더 걸림현상 및 피스톤 속도저하 현상의 원인 및 대책", "cover": ["l-pneumatic-actuator", "l-pneumatic-circuit"], "new": "공압 실린더 작동불량(스틱슬립)", "cat": "공압"}
+{"round": 135, "period": 2, "q": "기어 설계 시 고려해야 하는 아래 내용에 대하여 설명하시오. 가) 이의 간섭 나) 언더컷 다) 백래시", "cover": ["g-undercut-profile-shift"], "new": "기어의 백래시와 이의 간섭", "cat": "기계요소설계"}
+{"round": 135, "period": 2, "q": "내연기관에 사용되는 윤활유에 대한 아래 내용을 설명하시오. 가) 윤활유의 역할 나) 윤활유 첨가제의 종류 및 그 기능", "cover": ["i-lubrication"], "new": "윤활유의 기능·구비조건·첨가제", "cat": "내연기관"}
+{"round": 135, "period": 3, "q": "쉴드(Shield) 공법과 세미쉴드(Semi Shield) 공법의 아래 내용에 대하여 설명하시오. 가) 차이점 나) 세미쉴드 공법의 종류 및 특징", "cover": ["k-shield-tbm"], "new": "세미쉴드(추진공법)", "cat": "터널·준설·골재기계"}
+{"round": 135, "period": 3, "q": "총중량이 3.5톤을 초과하는 트럭식 건설기계에 설치해야 하는 차로이탈경고장치에 대한 아래 내용을 설명하시오. 가) 성능기준 나) 기능정지 조종장치 다) 식별표시 기준", "cover": [], "new": "차로이탈경고장치", "cat": "안전·법규"}
+{"round": 135, "period": 3, "q": "펌프의 흡입 특성에 대한 아래 내용을 설명하시오. 가) 유효흡입양정과 필요흡입양정의 개념 나) 유효흡입양정과 캐비테이션의 상관 관계", "cover": ["e-npsh", "e-pump-cavitation"], "new": null, "cat": null}
+{"round": 135, "period": 3, "q": "건설기계 재료에 사용되는 금속의 부식(corrosion) 형식에 대하여 설명하시오.", "cover": ["h-corrosion-protection"], "new": null, "cat": null}
+{"round": 135, "period": 3, "q": "건설기계 설계 시 복합적인 정하중(굽힘하중, 비틀림하중 및 축하중)이 동력 전달 축에 동시에 작용할 때 축 설계를 위한 계산식에 대하여 설명하시오.", "cover": ["g-shaft-design"], "new": null, "cat": null}
+{"round": 135, "period": 3, "q": "가스터빈에 대한 아래 내용에 대하여 설명하시오. 가) 기본 구성요소 나) 작동 원리 다) 장·단점", "cover": ["i-gas-turbine"], "new": null, "cat": null}
+{"round": 135, "period": 4, "q": "그림과 같은 등방성 탄성재료의 아래 내용에 대하여 설명하시오. (단, 등방성 탄성재료는 정육면체로 σX = σY = σZ 임) 가) 훅의 법칙, 탄성계수(E) 및 체적탄성계수(K) 나) 푸아송의 비(ν)와 푸아송의 수(m) 다) 각 면의 변형률(εX, εY, εZ)을 식으로 표현 라) 탄성계수(E), 체적탄성계수(K) 및 푸아송의 수(m) 사이의 관계식 유도", "cover": ["g-stress-strain"], "new": "체적탄성계수와 탄성상수 관계(E·G·K·ν)", "cat": "재료역학"}
+{"round": 135, "period": 4, "q": "대규모 아파트 재건축 현장 등의 콘크리트 구조물 해체 시 아래 내용에 대하여 설명하시오. 가) 해체공법 종류 및 특성 나) 건설기계 조합", "cover": [], "new": "구조물 해체공법과 해체장비", "cat": "토공기계"}
+{"round": 135, "period": 4, "q": "유압 발생장치의 주요한 구성 기기에 대하여 설명하시오.", "cover": ["c-hydraulic-pump-types", "l-hydraulic-tank", "l-hydraulic-system-design"], "new": null, "cat": null}
+{"round": 135, "period": 4, "q": "불활성가스 텅스텐 아크용접과 불활성가스 금속 아크용접의 아래 내용에 대하여 설명하시오. 가) 차이점 나) 장·단점", "cover": ["h-gtaw", "h-gmaw"], "new": null, "cat": null}
+{"round": 135, "period": 4, "q": "내연기관에서 연료와 공기가 연소할 경우에 아래 내용에 대하여 설명하시오. 가) 공연비 나) 연공비 다) 당량비 라) 과잉공기비", "cover": [], "new": "공기과잉률과 공연비", "cat": "내연기관"}
+{"round": 135, "period": 4, "q": "차압식 유량계의 아래 내용에 대하여 설명하시오. 가) 정의 나) 종류 다) 장·단점", "cover": ["f-flow-measurement"], "new": null, "cat": null}
+{"round": 99, "period": 1, "q": "와이어로프 보통꼬임과 랭꼬임을 용도와 외관으로 구분하여 특징을 설명하시오.", "cover": ["b-wire-rope-lay"], "new": null, "cat": null}
+{"round": 99, "period": 1, "q": "건설기계경비 적산 시에 적용되는 운전시간을 설명하시오.", "cover": ["a-machine-cost"], "new": null, "cat": null}
+{"round": 99, "period": 1, "q": "셔블계 굴착기의 종류와 용도를 설명하시오.", "cover": ["a-excavator"], "new": null, "cat": null}
+{"round": 99, "period": 1, "q": "건설기계에 사용되는 디젤엔진에서 조속기(Governor)가 필요한 이유를 설명하시오.", "cover": [], "new": "디젤기관 조속기(거버너)", "cat": "내연기관"}
+{"round": 99, "period": 1, "q": "건설기계 조향장치의 구비조건에 대하여 설명하시오.", "cover": ["k-steering"], "new": null, "cat": null}
+{"round": 99, "period": 1, "q": "건설기계 등 기계장치에 사용되는 윤활유 첨가제(Lubricant additives)에 대해 설명하시오.", "cover": ["d-wear-lubrication"], "new": "윤활유의 기능·구비조건·첨가제", "cat": "내연기관"}
+{"round": 99, "period": 1, "q": "서브머지드 아아크 용접(Submerged arc welding)에 대해 설명하시오.", "cover": ["h-saw"], "new": null, "cat": null}
+{"round": 99, "period": 1, "q": "고장력강 및 저합금강 용접 시의 저온균열 방지법에 대해 설명하시오.", "cover": ["h-cold-hot-cracking", "h-preheat-pwht", "h-tmcp-steel"], "new": null, "cat": null}
+{"round": 99, "period": 1, "q": "표준기어보다 전위기어가 채택되는 경우에 대해 설명하시오.", "cover": ["g-undercut-profile-shift"], "new": null, "cat": null}
+{"round": 99, "period": 1, "q": "강재(鋼材)와 주강재(鑄鋼材)의 차이점에 대하여 설명하시오.", "cover": ["h-cast-iron", "h-carbon-alloy-steel"], "new": "주강의 특성", "cat": "금속재료"}
+{"round": 99, "period": 1, "q": "복사 열전달량에 대하여 설명하시오.", "cover": ["f-heat-transfer-modes"], "new": null, "cat": null}
+{"round": 99, "period": 1, "q": "액체, 기체의 온도변화(0℃~1000℃)에 따른 점성크기 변화에 대해 설명하시오.", "cover": ["f-viscosity-newtonian"], "new": null, "cat": null}
+{"round": 99, "period": 1, "q": "강도(强度: Strength)와 강성(剛性: Stiffness)에 대해 설명하시오.", "cover": [], "new": "재료의 기계적 성질(강도·강성·연성·인성)", "cat": "금속재료"}
+{"round": 99, "period": 2, "q": "최근 국내 음식물쓰레기 처리장치의 종류와 처리과정에서의 문제점에 대하여 설명하시오.", "cover": [], "new": "음식물쓰레기 처리설비", "cat": "플랜트·기계설비"}
+{"round": 99, "period": 2, "q": "플랜트(Plant) 공사에서 보온, 보냉, 도장기술에 대하여 설명하시오.", "cover": [], "new": "플랜트 보온·보냉 공사", "cat": "플랜트·기계설비"}
+{"round": 99, "period": 2, "q": "건설기계에 IT를 융합시킨 GPS(전지구적 위치측정시스템) 장착의 장점을 설명하시오.", "cover": ["d-machine-guidance-control", "d-telematics"], "new": null, "cat": null}
+{"round": 99, "period": 2, "q": "타워크레인의 와이어로프 지지·고정(Wire rope guying) 방식을 설명하시오.", "cover": ["b-tower-crane"], "new": "타워크레인 지지방식", "cat": "양중기계"}
+{"round": 99, "period": 2, "q": "기관(Engine)의 초기분사(Pilot injection)에 대하여 설명하시오.", "cover": ["d-common-rail"], "new": null, "cat": null}
+{"round": 99, "period": 2, "q": "용접이음에서 충격강도 및 피로강도에 대하여 설명하시오.", "cover": ["h-weld-joint-design", "d-fatigue-sn"], "new": null, "cat": null}
+{"round": 99, "period": 3, "q": "플랜트(Plant)현장에서 사용되는 보일러의 종류에 대하여 설명하시오.", "cover": ["j-boiler"], "new": null, "cat": null}
+{"round": 99, "period": 3, "q": "재료의 열응력(Thermal stress)과 열응력 발생을 억제하는 기술을 설명하시오.", "cover": ["g-thermal-stress"], "new": null, "cat": null}
+{"round": 99, "period": 3, "q": "건물 해체 시에 스틸볼(Steel ball)을 사용하는 경우의 장·단점을 설명하시오.", "cover": [], "new": "구조물 해체공법과 해체장비", "cat": "토공기계"}
+{"round": 99, "period": 3, "q": "타워크레인의 전도를 방지하기 위한 구조계산 시 사용되는 3가지 안정성 조건에 관하여 설명하시오.", "cover": ["b-crane-stability", "b-tower-crane"], "new": null, "cat": null}
+{"round": 99, "period": 3, "q": "건설공사에서 사용되는 굴삭기계를 굴삭방식에 따라 분류하고 그 기술적 특징을 설명하시오.", "cover": ["a-excavator", "a-bulldozer", "a-loader"], "new": null, "cat": null}
+{"round": 99, "period": 3, "q": "건설기계의 조임용 3각나사(Triangular thread)와 4각나사(Square thread) 마찰력에 대하여 설명하시오.", "cover": ["g-screw-efficiency"], "new": null, "cat": null}
+{"round": 99, "period": 4, "q": "건설기계 유압장치에서 방향제어밸브의 구조 및 조작방식에 대하여 설명하시오.", "cover": ["c-directional-valve"], "new": null, "cat": null}
+{"round": 99, "period": 4, "q": "발전소에서 배관설비의 설계, 시공 및 운전상의 주요사항과 주의점에 대하여 설명하시오.", "cover": ["j-piping-construction", "j-pipe-stress-analysis"], "new": null, "cat": null}
+{"round": 99, "period": 4, "q": "그랩(Grab) 준설선의 특징과 작업 운용상의 장·단점을 설명하시오.", "cover": ["k-dredger-types"], "new": null, "cat": null}
+{"round": 99, "period": 4, "q": "배처 플랜트(Batcher plant)의 주요 구조를 설명하시오.", "cover": ["b-batching-plant"], "new": null, "cat": null}
+{"round": 99, "period": 4, "q": "건설기계의 차체 경량화 및 안전성 강화를 위한 가공 기술에 대해 설명하시오.", "cover": ["h-tmcp-steel"], "new": "건설기계 경량화 기술", "cat": "건설기계 일반"}
+{"round": 99, "period": 4, "q": "플랜트 배관용 탄소강관과 스테인리스(Stainless)강관의 사용상의 특성과 용접성에 대해서 설명하시오.", "cover": ["h-stainless-sensitization"], "new": "플랜트 배관의 종류와 재질", "cat": "플랜트·기계설비"}
+{"round": 101, "period": 1, "q": "BMPP(Barge Mounted Power Plant)에 대하여 설명하시오.", "cover": ["j-offshore-plant"], "new": "부유식 플랜트(FLNG·BMPP)", "cat": "플랜트·기계설비"}
+{"round": 101, "period": 1, "q": "내력(proof stress)을 정의하고 내력 변형률 그래프를 이용하여 설명하시오.", "cover": ["h-tensile-test"], "new": null, "cat": null}
+{"round": 101, "period": 1, "q": "기어(gear)에서 치형의 간섭 및 방지법에 대하여 설명하시오.", "cover": ["g-undercut-profile-shift"], "new": "기어의 백래시와 이의 간섭", "cat": "기계요소설계"}
+{"round": 101, "period": 1, "q": "보(beam)의 단면형상 중에서 I형(또는 H형) 단면 보가 여러 가지 단면의 보 중에서 가장 널리 사용되는 이유를 설명하시오.", "cover": ["g-beam-bending"], "new": "단면 성질(단면2차모멘트·단면계수·회전반경)", "cat": "재료역학"}
+{"round": 101, "period": 1, "q": "배관의 감육(wall-thinning)에 대하여 설명하시오.", "cover": ["h-corrosion-protection"], "new": "배관 감육(FAC·침식부식)", "cat": "플랜트·기계설비"}
+{"round": 101, "period": 1, "q": "디젤 엔진오일에서 첨가제의 종류와 기능에 대하여 설명하시오.", "cover": ["i-lubrication"], "new": "윤활유의 기능·구비조건·첨가제", "cat": "내연기관"}
+{"round": 101, "period": 1, "q": "디젤 연료의 착화성에 대하여 설명하시오.", "cover": ["d-diesel-knock-cetane"], "new": null, "cat": null}
+{"round": 101, "period": 1, "q": "타이어식 건설기계에서 공기압이 타이어의 수명에 미치는 영향에 대하여 설명하시오.", "cover": [], "new": "타이어 마모와 공기압 관리", "cat": "동력전달·주행장치"}
+{"round": 101, "period": 1, "q": "건설기계에 사용되는 과급기의 종류와 사용상의 장·단점에 대하여 설명하시오.", "cover": ["d-turbo-intercooler", "i-supercharger"], "new": null, "cat": null}
+{"round": 101, "period": 1, "q": "건설기계의 작업효율에 영향을 미치는 요소를 설명하시오.", "cover": ["a-work-efficiency"], "new": null, "cat": null}
+{"round": 101, "period": 1, "q": "하이브리드 굴삭기(hybrid excavator)의 특징과 주요부의 동작에 대하여 설명하시오.", "cover": ["d-hybrid-excavator"], "new": null, "cat": null}
+{"round": 101, "period": 1, "q": "강(steel)에 포함된 Si, Mn, P, S, Cu의 원소가 강에 미치는 영향에 대해 기술하시오.", "cover": ["h-alloying-elements"], "new": null, "cat": null}
+{"round": 101, "period": 1, "q": "롤러 베어링의 구조와 장·단점을 설명하시오.", "cover": ["g-rolling-bearing-type"], "new": null, "cat": null}
+{"round": 101, "period": 2, "q": "TBM(Tunnel Boring Machine)의 기능과 시공에 따른 장·단점을 설명하시오.", "cover": ["k-tbm"], "new": null, "cat": null}
+{"round": 101, "period": 2, "q": "펌프식(pump type) 준설선을 정의하고, 작업요령, 구조와 기능, 특징 및 준설능력에 대하여 설명하시오.", "cover": ["k-dredger-types"], "new": null, "cat": null}
+{"round": 101, "period": 2, "q": "건설기계의 유압장치에서 사용되는 실(seal)의 요구조건에 대하여 설명하시오.", "cover": ["l-seals"], "new": null, "cat": null}
+{"round": 101, "period": 2, "q": "유압용 압력제어 밸브의 종류와 특징에 대하여 설명하시오.", "cover": ["c-relief-valve", "c-reducing-valve", "c-sequence-valve"], "new": null, "cat": null}
+{"round": 101, "period": 2, "q": "건설공사 표준품셈의 기계손료(ownership cost)를 산정하고자 한다. 기계손료에 포함되는 항목과 특징 그리고 계산식을 설명하시오.", "cover": ["a-machine-cost"], "new": null, "cat": null}
+{"round": 101, "period": 2, "q": "유동층 소각로(fluidized incinerator)의 특성 및 장·단점에 대하여 설명하시오.", "cover": [], "new": "소각로(폐기물 소각 플랜트)", "cat": "플랜트·기계설비"}
+{"round": 101, "period": 3, "q": "디젤엔진에서 크랭크축의 절손 원인에 대하여 설명하시오.", "cover": ["i-crankshaft", "d-fatigue-sn"], "new": null, "cat": null}
+{"round": 101, "period": 3, "q": "응력부식파괴(SCC : Stress Corrosion Cracking)와 수소취성파괴(HEC : Hydrogen Embrittlement Cracking)에 대하여 설명하시오.", "cover": ["h-corrosion-protection", "h-hydrogen-embrittlement"], "new": null, "cat": null}
+{"round": 101, "period": 3, "q": "유압장치에서 공기혼입현상(aeration)이 생기는 원인과 대책에 대해 설명하시오.", "cover": [], "new": "유압회로의 공기 혼입(에어레이션)", "cat": "유압"}
+{"round": 101, "period": 3, "q": "다짐용 건설기계에서 다짐에 이용되는 힘에 대해 설명하시오.", "cover": ["b-vibratory-roller", "b-tamping-roller", "b-tire-roller"], "new": "다짐기계의 다짐원리(정적·진동·충격)", "cat": "콘크리트·포장·다짐기계"}
+{"round": 101, "period": 3, "q": "건설기계의 주행 시 생성되는 4가지 저항에 대하여 설명하시오.", "cover": ["a-travel-resistance"], "new": null, "cat": null}
+{"round": 101, "period": 3, "q": "용접결함을 분류하고, 발생원인과 대응책을 설명하시오.", "cover": ["d-weld-defects"], "new": null, "cat": null}
+{"round": 101, "period": 4, "q": "플랜트(plant) 배관의 검사(inspection) 및 시험(test)에 대하여 설명하시오.", "cover": ["j-pipe-weld-hydrotest", "d-ndt"], "new": null, "cat": null}
+{"round": 101, "period": 4, "q": "플랜트(plant) 공사(발전 설비, 석유 화학)에서 공사 계획 수립 시 고려해야 할 사항에 대하여 설명하시오.", "cover": ["j-plant-epc", "j-equipment-input-plan"], "new": null, "cat": null}
+{"round": 101, "period": 4, "q": "굴삭기의 성능 시험을 위한 준비 과정에 대해 설명하시오.", "cover": [], "new": "건설기계 성능시험", "cat": "건설기계 일반"}
+{"round": 101, "period": 4, "q": "유압작동체(hydraulic actuator)의 속도를 제어하는 3가지 기본회로를 그리고 설명하시오.", "cover": ["l-speed-control-circuit"], "new": null, "cat": null}
+{"round": 101, "period": 4, "q": "불활성가스 아크용접의 2가지에 대하여 설명하시오.", "cover": ["h-gtaw", "h-gmaw"], "new": null, "cat": null}
+{"round": 101, "period": 4, "q": "석탄가스화 복합발전(IGCC)의 개요와 기술경향(technical trend)에 대하여 설명하시오.", "cover": ["j-igcc"], "new": null, "cat": null}
+{"round": 102, "period": 1, "q": "건설기계관리법에 따른 건설기계정비업의 작업범위에서 제외되는 행위에 대하여 설명하시오.", "cover": ["k-machinery-business"], "new": null, "cat": null}
+{"round": 102, "period": 1, "q": "기계가공에서 끼워맞춤 종류에 대하여 설명하시오.", "cover": ["g-tolerance-fit"], "new": null, "cat": null}
+{"round": 102, "period": 1, "q": "정압비열(Cp)과 정적비열(Cv)에 대하여 설명하시오.", "cover": ["f-ideal-gas-polytropic"], "new": null, "cat": null}
+{"round": 102, "period": 1, "q": "기계요소의 크리프(Creep)현상에 대하여 설명하시오.", "cover": ["d-creep"], "new": null, "cat": null}
+{"round": 102, "period": 1, "q": "전력수급비상(電力需給非常) 5단계에 대하여 설명하시오.", "cover": [], "new": "전력수급 비상단계", "cat": "플랜트·기계설비"}
+{"round": 102, "period": 1, "q": "물의 임계점(臨界點, Critical Point)에 대하여 설명하시오.", "cover": [], "new": "물의 임계점과 증기 성질", "cat": "열역학"}
+{"round": 102, "period": 1, "q": "건설기계용 중력식 Mixer와 강제식 Mixer를 비교 설명하시오.", "cover": ["b-batching-plant", "b-truck-mixer"], "new": "콘크리트 믹서(중력식·강제식)", "cat": "콘크리트·포장·다짐기계"}
+{"round": 102, "period": 1, "q": "금속재료의 경도시험에 대하여 설명하시오.", "cover": ["h-hardness-test"], "new": null, "cat": null}
+{"round": 102, "period": 1, "q": "에너지저장장치(ESS : Energy Storage System)에 대하여 설명하시오.", "cover": [], "new": "에너지저장장치(ESS)", "cat": "플랜트·기계설비"}
+{"round": 102, "period": 1, "q": "건설기계에 사용되는 와이어로프(Wire Rope)의 검사기준에 대하여 설명하시오.", "cover": ["b-wire-rope-discard"], "new": null, "cat": null}
+{"round": 102, "period": 1, "q": "내연기관에서 피스톤 링의 작용과 구비조건에 대하여 설명하시오.", "cover": ["i-piston-ring"], "new": null, "cat": null}
+{"round": 102, "period": 1, "q": "공작기계로 가공물을 절삭할 때 발생되는 절삭저항의 3분력에 대하여 설명하시오.", "cover": [], "new": "절삭가공(절삭저항·공구마멸)", "cat": "기계요소설계"}
+{"round": 102, "period": 1, "q": "용접에서 열 영향부(HAZ : Heat Affected Zone)에 대하여 설명하시오.", "cover": [], "new": "용접 열영향부(HAZ)", "cat": "용접공학"}
+{"round": 102, "period": 2, "q": "연소 배기가스의 탈질설비 중 선택적 촉매환원법(SCR : Selective Catalytic Reduction)에 대하여 설명하시오.", "cover": ["j-fgd-denox"], "new": null, "cat": null}
+{"round": 102, "period": 2, "q": "공기부상벨트 콘베이어(FDC : Flow Dynamics Conveyor)에 대하여 설명하시오.", "cover": ["j-belt-conveyor"], "new": "컨베이어의 종류(체인·스크류·공기·유체)", "cat": "플랜트·기계설비"}
+{"round": 102, "period": 2, "q": "피로한도(Fatigue Limit) 및 피로현상 요인에 대하여 설명하시오.", "cover": ["d-fatigue-sn"], "new": null, "cat": null}
+{"round": 102, "period": 2, "q": "건설장비용 윤활유의 역할 및 구비조건에 대하여 설명하시오.", "cover": ["d-wear-lubrication"], "new": "윤활유의 기능·구비조건·첨가제", "cat": "내연기관"}
+{"round": 102, "period": 2, "q": "수중 토사 굴삭 및 준설작업에 사용되는 펌프 준설선에 대하여 설명하시오.", "cover": ["k-dredger-types"], "new": null, "cat": null}
+{"round": 102, "period": 2, "q": "미끄럼 베어링의 요구특성에 대하여 설명하시오.", "cover": ["g-sliding-bearing"], "new": "미끄럼베어링 재료와 구비조건", "cat": "기계요소설계"}
+{"round": 102, "period": 3, "q": "T형 타워크레인(Tower Crane) 설치 순서 및 텔레스코핑(Telescoping) 작업 시 주의사항에 대하여 설명하시오.", "cover": ["b-tower-crane", "b-telescoping"], "new": null, "cat": null}
+{"round": 102, "period": 3, "q": "게이트 밸브(Gate Valve)의 용도 및 구성요소에 대하여 설명하시오.", "cover": ["j-valve-selection"], "new": null, "cat": null}
+{"round": 102, "period": 3, "q": "구조용 강의 Ni, Cr, Mn, Si, Mo 및 S의 역할에 대하여 설명하시오.", "cover": ["h-alloying-elements"], "new": null, "cat": null}
+{"round": 102, "period": 3, "q": "화력발전과 원자력발전에 대하여 설명하고 각각의 장·단점에 대하여 설명하시오.", "cover": ["j-thermal-combined-power"], "new": "원자력 발전(PWR·BWR)", "cat": "플랜트·기계설비"}
+{"round": 102, "period": 3, "q": "건설기계용 유압작동유의 구비조건과 건설현장에서 유압작동유 관리(管理)에 대하여 설명하시오.", "cover": ["c-contamination-nas"], "new": "유압 작동유의 기능과 구비조건", "cat": "유압"}
+{"round": 102, "period": 3, "q": "건설현장 용접작업 시 잔류응력 발생원인과 완화대책에 대하여 설명하시오.", "cover": ["h-residual-stress"], "new": null, "cat": null}
+{"round": 102, "period": 4, "q": "수소연료전지 발전(發電)에 대하여 설명하시오.", "cover": ["j-fuel-cell"], "new": null, "cat": null}
+{"round": 102, "period": 4, "q": "탄소강의 조직과 성질에 대하여 설명하시오.", "cover": ["h-steel-microstructures", "h-fe-c-diagram"], "new": null, "cat": null}
+{"round": 102, "period": 4, "q": "유압 크레인 붐(Hydraulic Crane Boom)의 자연하강 원인과 방지대책에 대하여 설명하시오.", "cover": ["l-boom-holding-valve", "c-counterbalance-valve", "l-check-valve"], "new": null, "cat": null}
+{"round": 102, "period": 4, "q": "내연기관 피스톤 링의 플러터(Flutter) 현상이 기관(Engine)에 미치는 영향과 대책에 대하여 설명하시오.", "cover": ["i-piston-ring"], "new": null, "cat": null}
+{"round": 102, "period": 4, "q": "플랜트 EPC(Engineering Procurement Construction) 사업 수행 시 발주처(Inventor)와 시공사(Constructor)의 역할에 대하여 설명하시오.", "cover": ["j-plant-epc"], "new": null, "cat": null}
+{"round": 102, "period": 4, "q": "타워크레인(Tower Crane)의 운용관리 시스템(System)에 대하여 설명하시오.", "cover": ["d-telematics", "b-tower-crane"], "new": "타워크레인 운용관리·충돌방지 시스템", "cat": "양중기계"}

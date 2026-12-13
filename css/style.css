@@ -223,3 +223,5 @@ details summary { cursor: pointer; color: var(--primary); margin-top: 8px; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 .stars { color: #e0a020; letter-spacing: -1px; }
+.kq li { margin: 4px 0; }
+.kq b { color: var(--primary); font-size: 13px; margin-right: 4px; }
