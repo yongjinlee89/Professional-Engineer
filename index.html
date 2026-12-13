@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>건설기계기술사 용어 귀공부</title>
+<meta name="description" content="모르는 용어를 진단하고, 모르는 것만 10~20분 음성 강의로 듣는 건설기계기술사 공부 앱">
+<meta name="theme-color" content="#1f4e79">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="기술사 귀공부">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img src="icon.svg" alt="" width="28" height="28">
+    <div>
+      <strong>건설기계기술사 귀공부</strong>
+      <small id="headerStats"></small>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-view="diag" class="active"><span class="ico">✓</span><span>진단</span></button>
+  <button data-view="listen"><span class="ico">🎧</span><span>듣기</span></button>
+  <button data-view="glossary"><span class="ico">📖</span><span>용어집</span></button>
+  <button data-view="settings"><span class="ico">⚙</span><span>설정</span></button>
+</nav>
+
+<main>
+  <!-- ===================== 진단 ===================== -->
+  <section id="view-diag" class="view active">
+    <div id="diagSetup">
+      <div class="card">
+        <h2>내가 모르는 용어 찾기</h2>
+        <p class="muted">용어만 보고 설명할 수 있는지 스스로 판정하세요. <b>몰라요·애매해요</b>로 표시한 용어가 음성 강의에 들어갑니다.</p>
+        <div class="statrow" id="diagStats"></div>
+        <div class="field">
+          <label for="diagCat">분야</label>
+          <select id="diagCat"></select>
+        </div>
+        <div class="field">
+          <label for="diagScope">대상</label>
+          <select id="diagScope">
+            <option value="new">아직 진단 안 한 용어</option>
+            <option value="weak">몰라요·애매해요 다시 확인</option>
+            <option value="all">전체</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="diagOrder">순서</label>
+          <select id="diagOrder">
+            <option value="random">무작위</option>
+            <option value="seq">분야 순서대로</option>
+          </select>
+        </div>
+        <button class="btn primary wide" id="diagStart">진단 시작</button>
+      </div>
+
+      <div class="card">
+        <h2>문제·교재 글에서 용어 찾기</h2>
+        <p class="muted">기출문제나 교재 문장을 붙여넣으면 그 안에 나온 용어만 골라서 진단합니다.</p>
+        <textarea id="pasteText" rows="5" placeholder="예) 건설기계용 유압펌프에서 발생하는 캐비테이션의 원인과 방지대책을 설명하시오."></textarea>
+        <button class="btn wide" id="pasteFind">용어 찾기</button>
+        <div id="pasteResult"></div>
+      </div>
+    </div>
+
+    <div id="diagRun" hidden>
+      <div class="progress-line"><div id="diagBar"></div></div>
+      <div class="diag-meta"><span id="diagCount"></span><button class="link" id="diagQuit">그만하기</button></div>
+      <div class="flash card">
+        <span class="badge" id="fcCat"></span>
+        <div class="fc-term" id="fcTerm"></div>
+        <div class="fc-alias muted" id="fcAlias"></div>
+        <div class="fc-q muted">이 용어를 30초 동안 설명할 수 있나요?</div>
+        <button class="btn ghost" id="fcReveal">정답(정의) 보기</button>
+        <div class="fc-def" id="fcDef" hidden></div>
+      </div>
+      <div class="judge">
+        <button class="btn bad" data-s="unknown"><b>몰라요</b><small>1</small></button>
+        <button class="btn mid" data-s="vague"><b>애매해요</b><small>2</small></button>
+        <button class="btn good" data-s="know"><b>알아요</b><small>3</small></button>
+      </div>
+      <button class="link center" id="fcSkip">건너뛰기</button>
+    </div>
+
+    <div id="diagDone" hidden>
+      <div class="card center">
+        <h2>진단 완료</h2>
+        <div class="statrow" id="diagDoneStats"></div>
+        <p class="muted" id="diagDoneMsg"></p>
+        <button class="btn primary wide" id="diagToListen">모르는 용어 강의 듣기</button>
+        <button class="btn wide" id="diagAgain">계속 진단하기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 듣기 ===================== -->
+  <section id="view-listen" class="view">
+    <div class="card" id="lecSetup">
+      <h2>모르는 용어 음성 강의</h2>
+      <p class="muted">진단 결과를 바탕으로 정해진 시간만큼 강의를 만들어 읽어줍니다. 시간이 남으면 복습 라운드로 반복합니다.</p>
+      <div class="field">
+        <label>강의 길이</label>
+        <div class="seg" id="lecMinutes">
+          <button data-m="10">10분</button>
+          <button data-m="15" class="active">15분</button>
+          <button data-m="20">20분</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="lecCat">분야</label>
+        <select id="lecCat"></select>
+      </div>
+      <div class="field checks">
+        <label><input type="checkbox" id="incUnknown" checked> 몰라요</label>
+        <label><input type="checkbox" id="incVague" checked> 애매해요</label>
+        <label><input type="checkbox" id="incExam" checked> 출제 포인트 포함</label>
+      </div>
+      <button class="btn primary wide" id="lecBuild">강의 만들기</button>
+      <p class="muted small" id="lecInfo"></p>
+    </div>
+
+    <div class="card player" id="player" hidden>
+      <div class="player-head">
+        <span class="badge" id="plCat"></span>
+        <span class="muted small" id="plIndex"></span>
+      </div>
+      <div class="pl-term" id="plTerm">준비됨</div>
+      <div class="pl-text" id="plText"></div>
+      <div class="progress-line"><div id="plBar"></div></div>
+      <div class="pl-time muted small"><span id="plElapsed">0:00</span><span id="plTotal">0:00</span></div>
+      <div class="controls">
+        <button class="btn round" id="plPrev" title="이전 용어">⏮</button>
+        <button class="btn round big primary" id="plPlay" title="재생">▶</button>
+        <button class="btn round" id="plNext" title="다음 용어">⏭</button>
+      </div>
+      <div class="field inline">
+        <label for="plRate">속도 <b id="plRateVal">1.0</b>x</label>
+        <input type="range" id="plRate" min="0.6" max="1.8" step="0.05" value="1">
+      </div>
+      <p class="muted small" id="plNote"></p>
+      <details>
+        <summary>이번 강의 목록</summary>
+        <ol id="plList" class="pl-list"></ol>
+      </details>
+    </div>
+
+    <div class="card center" id="lecDone" hidden>
+      <h2>강의 끝</h2>
+      <p class="muted">방금 들은 용어를 다시 판정해 보세요. 이제 아는 용어는 다음 강의에서 빠집니다.</p>
+      <button class="btn primary wide" id="lecRediag">들은 용어 다시 진단</button>
+    </div>
+  </section>
+
+  <!-- ===================== 용어집 ===================== -->
+  <section id="view-glossary" class="view">
+    <div class="card">
+      <div class="search">
+        <input type="search" id="gSearch" placeholder="용어 검색 (예: 캐비테이션, 림풀)">
+      </div>
+      <div class="filters">
+        <select id="gCat"></select>
+        <select id="gStatus">
+          <option value="">전체 상태</option>
+          <option value="unknown">몰라요</option>
+          <option value="vague">애매해요</option>
+          <option value="know">알아요</option>
+          <option value="none">미진단</option>
+        </select>
+      </div>
+      <button class="btn wide" id="gAddToggle">+ 내 용어 추가</button>
+      <form id="gAddForm" hidden>
+        <input id="fTerm" placeholder="용어 (필수)" required>
+        <input id="fAlias" placeholder="다른 이름 (쉼표로 구분)">
+        <input id="fCat" placeholder="분야 (예: 유압)" list="catList">
+        <datalist id="catList"></datalist>
+        <textarea id="fDef" rows="2" placeholder="정의 한두 문장 (필수)" required></textarea>
+        <textarea id="fBody" rows="5" placeholder="자세한 설명 (읽어줄 내용)"></textarea>
+        <textarea id="fPoints" rows="3" placeholder="핵심 포인트 (한 줄에 하나씩)"></textarea>
+        <input type="hidden" id="fId">
+        <div class="row">
+          <button type="submit" class="btn primary">저장</button>
+          <button type="button" class="btn" id="gAddCancel">취소</button>
+        </div>
+      </form>
+    </div>
+    <p class="muted small" id="gCount"></p>
+    <div id="gList"></div>
+  </section>
+
+  <!-- ===================== 설정 ===================== -->
+  <section id="view-settings" class="view">
+    <div class="card">
+      <h2>기본 음성 (무료, 기기 내장)</h2>
+      <div class="field">
+        <label for="sVoice">목소리</label>
+        <select id="sVoice"></select>
+      </div>
+      <div class="field inline">
+        <label for="sRate">기본 속도 <b id="sRateVal">1.0</b>x</label>
+        <input type="range" id="sRate" min="0.6" max="1.8" step="0.05" value="1">
+      </div>
+      <button class="btn wide" id="sTest">목소리 들어보기</button>
+      <p class="muted small" id="sVoiceNote"></p>
+    </div>
+    <div class="card">
+      <h2>고품질 음성 (ElevenLabs)</h2>
+      <p class="muted small">ElevenLabs AI 목소리로 읽어줍니다. 본인 API 키가 필요하며 글자 수만큼 크레딧이 차감됩니다(15분 강의 약 7천 자). 한 번 만든 음성은 이 기기에 저장되어 같은 문장은 다시 차감되지 않습니다. 키는 이 기기 브라우저에만 저장되고 깃허브에는 올라가지 않습니다.</p>
+      <div class="field checks"><label><input type="checkbox" id="elOn"> ElevenLabs 음성 사용</label></div>
+      <div class="field">
+        <label for="elKey">API 키 (elevenlabs.io → Developers → API Keys)</label>
+        <input type="password" id="elKey" placeholder="sk_..." autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="elModel">모델</label>
+        <select id="elModel">
+          <option value="eleven_multilingual_v2">Multilingual v2 — 가장 자연스러움 (1자=1크레딧)</option>
+          <option value="eleven_flash_v2_5">Flash v2.5 — 절반 비용, 빠름 (1자=0.5크레딧)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="elVoiceSel">목소리</label>
+        <div class="row" style="margin:0">
+          <select id="elVoiceSel"><option value="">— 목소리 불러오기를 누르세요 —</option></select>
+          <button class="btn" id="elLoad" style="flex:0 0 auto">불러오기</button>
+        </div>
+        <input id="elVoice" placeholder="또는 Voice ID 직접 입력 (보이스 라이브러리의 한국어 목소리)" spellcheck="false" style="margin-top:8px">
+      </div>
+      <button class="btn wide" id="elTest">ElevenLabs 목소리 들어보기</button>
+      <p class="muted small" id="elInfo"></p>
+      <button class="btn wide" id="elClear">저장된 음성 캐시 지우기</button>
+    </div>
+    <div class="card">
+      <h2>학습 기록</h2>
+      <p class="muted small">진단 결과와 내 용어는 이 기기의 브라우저에만 저장됩니다. 폰과 PC를 같이 쓰면 내보내기/가져오기로 옮기세요.</p>
+      <button class="btn wide" id="sExport">기록 내보내기 (파일 저장)</button>
+      <label class="btn wide filebtn">기록 가져오기 (파일 선택)<input type="file" id="sImport" accept="application/json,.json" hidden></label>
+      <button class="btn wide danger" id="sReset">진단 결과 초기화</button>
+    </div>
+    <div class="card">
+      <h2>사용법</h2>
+      <ol class="howto">
+        <li><b>진단</b>에서 용어 카드를 보고 몰라요·애매해요·알아요를 누릅니다.</li>
+        <li><b>듣기</b>에서 10·15·20분을 골라 강의를 만들고 재생합니다.</li>
+        <li>강의가 끝나면 들은 용어를 다시 진단합니다. 아는 용어는 다음 강의에서 빠집니다.</li>
+        <li>교재에 있는데 앱에 없는 용어는 <b>용어집 → 내 용어 추가</b>로 넣으면 똑같이 강의에 들어갑니다.</li>
+        <li>휴대폰 브라우저 메뉴의 <b>홈 화면에 추가</b>를 하면 앱처럼 쓸 수 있고 오프라인에서도 열립니다.</li>
+      </ol>
+      <p class="muted small">기본 수록 해설은 학습 보조용입니다. 법규 수치 등은 최신 법령과 교재로 꼭 확인하세요.</p>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="data/terms-a.js"></script>
+<script src="data/terms-b.js"></script>
+<script src="data/terms-c.js"></script>
+<script src="data/terms-d.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
