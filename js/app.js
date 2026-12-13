@@ -114,6 +114,7 @@
     $("#fcTerm").textContent = t.term;
     $("#fcAlias").textContent = (t.aliases && t.aliases.length) ? t.aliases.join(" · ") : "";
     $("#fcDef").hidden = true;
+    document.querySelector(".flash").scrollTop = 0;
     $("#fcDef").textContent = t.def || "";
     $("#fcReveal").hidden = false;
     $("#diagCount").textContent = `${di + 1} / ${dq.length}`;
