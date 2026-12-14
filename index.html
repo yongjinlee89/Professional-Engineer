@@ -103,6 +103,10 @@
 
   <!-- ===================== 듣기 ===================== -->
   <section id="view-listen" class="view">
+    <div class="card resume" id="resumeCard" hidden>
+      <div><b>이어 듣기</b><div class="muted" id="resumeInfo"></div></div>
+      <button class="btn primary" id="resumeBtn">▶ 이어 듣기</button>
+    </div>
     <div class="card" id="lecSetup">
       <h2>모르는 용어 음성 강의</h2>
       <p class="muted">몰라요·애매해요 용어 중에서 무작위로, 아직 안 들은 용어를 먼저 골라 정해진 시간만큼 읽어줍니다.</p>
@@ -112,6 +116,7 @@
           <button data-m="10">10분</button>
           <button data-m="15" class="active">15분</button>
           <button data-m="20">20분</button>
+          <button data-m="60">1시간</button>
         </div>
       </div>
       <div class="field">

@@ -404,6 +404,7 @@
       });
   }
   function startTrack(tr, my) {
+    if (P.resumePos != null) { if (P.resumePos >= (tr.starts[P.idx] || 0) && P.resumePos < tr.duration) P.pos = P.resumePos; P.resumePos = null; }
     const at = P.pos != null ? P.pos : tr.starts[P.idx] || 0;
     const go = () => {
       if (my !== P.token) return;
@@ -419,6 +420,7 @@
     else { audio.addEventListener("loadedmetadata", go, { once: true }); audio.src = tr.url; audio.load(); }
   }
   function onTrackTime(tr) {
+    if (Date.now() - (P.savedAt || 0) > 5000) saveResume();
     const t = audio.currentTime + 0.05;
     let lo = 0, hi = tr.starts.length - 1;
     while (lo < hi) { const m = (lo + hi + 1) >> 1; if (tr.starts[m] <= t) lo = m; else hi = m - 1; }
@@ -433,10 +435,52 @@
     }
   }
 
+  // ---------- 이어 듣기: 듣던 강의와 위치를 기기에 저장 ----------
+  const RESUME = "cet.resume";
+  function curPos() {
+    const tr = trackOf();
+    if (!tr) return null;
+    if (P.playing && audio.src === tr.url) return Math.max(tr.starts[P.idx] || 0, audio.currentTime - 1);
+    return P.pos != null ? P.pos : tr.starts[P.idx] || 0;
+  }
+  function saveResume() {
+    P.savedAt = Date.now();
+    if (!P.segs.length || !P.lec || P.idx >= P.segs.length) return;
+    try { localStorage.setItem(RESUME, JSON.stringify({ ...P.lec, idx: P.idx, pos: curPos(), at: Date.now() })); } catch (e) { }
+  }
+  function clearResume() { localStorage.removeItem(RESUME); $("#resumeCard").hidden = true; }
+  function segsFor(lec) {
+    const terms = lec.ids.map(id => TERMS.find(t => t.id === id)).filter(Boolean);
+    let segs = [];
+    terms.forEach((t, i) => { segs = segs.concat(termSegments(t, lec.single ? null : i, lec.opt || {})); });
+    return { terms, segs };
+  }
+  function restoreResume() {
+    let r; try { r = JSON.parse(localStorage.getItem(RESUME) || "null"); } catch (e) { }
+    if (!r || !r.ids || !r.ids.length) return;
+    const { terms, segs } = segsFor(r);
+    if (!segs.length || terms.length !== r.ids.length) return clearResume();
+    P.segs = segs; P.used = terms; P.lec = { ids: r.ids, opt: r.opt, single: r.single };
+    P.idx = Math.min(r.idx || 0, segs.length - 1); P.pos = null; P.resumePos = r.pos; P.marked = new Set(segs.slice(0, P.idx + 1).filter(x => x.kind === "head").map(x => x.term));
+    $("#player").hidden = false; $("#lecDone").hidden = true;
+    renderPlNote(); renderPlaylist(); updatePlayerUI();
+    const s = segs[P.idx], no = terms.findIndex(t => t.id === s.term) + 1;
+    $("#resumeInfo").textContent = `${terms.length}개 용어 중 ${no}번째 '${s.title}'부터 · ${new Date(r.at).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" })}`;
+    $("#resumeCard").hidden = false;
+  }
+  $("#resumeBtn").addEventListener("click", () => {
+    $("#resumeCard").hidden = true;
+    $("#player").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!P.playing) play();
+  });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") saveResume(); });
+  window.addEventListener("pagehide", saveResume);
+
   function speakCurrent() {
     clearTimeout(P.timer);
     if (!P.playing) return;
     if (P.idx >= P.segs.length) return lectureEnded();
+    if (Date.now() - (P.savedAt || 0) > 5000) saveResume();
     const s = P.segs[P.idx];
     updatePlayerUI();
     const my = ++P.token;
@@ -516,6 +560,7 @@
 
   function play() {
     if (!P.segs.length) return;
+    $("#resumeCard").hidden = true;
     if (P.idx >= P.segs.length) { P.idx = 0; P.pos = null; }
     P.playing = true;
     if (allClips()) return playTrack();
@@ -532,6 +577,7 @@
     if (tr && P.playing && audio.src === tr.url) P.pos = Math.max(tr.starts[P.idx] || 0, audio.currentTime - 0.4);
     audio.ontimeupdate = null;
     P.playing = false; P.token++; clearTimeout(P.timer);
+    saveResume();
     if (synth) synth.cancel();
     audio.onended = null; audio.onerror = null; audio.pause();
     wakeOff(); updatePlayerUI();
@@ -544,6 +590,7 @@
   }
   function jumpTo(i) {
     i = Math.max(0, Math.min(i, P.segs.length - 1));
+    P.resumePos = null;
     const tr = trackOf();
     if (tr) {
       P.idx = i; P.pos = tr.starts[i];
@@ -564,6 +611,7 @@
   function lectureEnded() {
     P.playing = false; wakeOff();
     P.idx = P.segs.length; P.pos = null; audio.ontimeupdate = null;
+    clearResume();
     $("#plPlay").textContent = "▶";
     $("#plBar").style.width = "100%";
     $("#lecDone").hidden = false;
@@ -620,7 +668,8 @@
     pause();
     const L = buildLecture(settings.minutes, lecOpt());
     if (!L) { toast("강의에 넣을 용어가 없습니다."); return; }
-    P.segs = L.segs; P.used = L.used; P.idx = 0; P.pos = null; P.marked = new Set();
+    P.segs = L.segs; P.used = L.used; P.idx = 0; P.pos = null; P.resumePos = null; P.marked = new Set();
+    P.lec = { ids: L.used.map(t => t.id), opt: lecOpt() };
     $("#player").hidden = false; $("#lecDone").hidden = true;
     renderPlNote();
     renderPlaylist(); updatePlayerUI();
@@ -683,7 +732,8 @@
     if (a === "listen") {
       pause();
       P.segs = termSegments(t, null, { exam: true });
-      P.used = [t]; P.idx = 0; P.pos = null; P.marked = new Set();
+      P.used = [t]; P.idx = 0; P.pos = null; P.resumePos = null; P.marked = new Set();
+      P.lec = { ids: [t.id], opt: { exam: true }, single: true };
       renderPlNote();
       showView("listen");
       $("#player").hidden = false; $("#lecDone").hidden = true;
@@ -774,6 +824,7 @@
   // ---------- 시작 ----------
   renderDiagSetup();
   renderLecInfo();
+  restoreResume();
   if (!BUILTIN.length) toast("용어 데이터를 불러오지 못했습니다.");
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     // 새 버전이 배포되면 바로 받아서 한 번 새로고침

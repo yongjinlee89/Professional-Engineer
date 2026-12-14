@@ -185,6 +185,8 @@ textarea { resize: vertical; }
 /* 플레이어 */
 .seg { display: flex; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 .seg button { flex: 1; min-height: 44px; border: 0; background: var(--card); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+.resume { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.resume .btn { flex-shrink: 0; }
 .seg button + button { border-left: 1px solid var(--line); }
 .seg button.active { background: var(--primary); color: #fff; }
 .player-head { display: flex; justify-content: space-between; align-items: center; }
