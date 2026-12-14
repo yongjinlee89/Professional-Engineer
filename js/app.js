@@ -10,9 +10,10 @@
   let status = load(KEY.status, {});      // id -> { s: unknown|vague|know, t: ms, n: 들은 횟수 }
   let custom = load(KEY.custom, []);      // 내 용어
   let settings = Object.assign({
-    voiceURI: "", rate: 1.15, minutes: 15, cps: 7.0, cpsClip: 7.5
+    voiceURI: "", rate: 1.15, minutes: 15, cps: 7.0, cpsClip: 5.25
   }, load(KEY.settings, {}));
   if (!settings.v2) { if (settings.rate === 1) settings.rate = 1.15; settings.v2 = true; } // 기본 속도 조금 빠르게
+  if (!settings.v3) { settings.cpsClip = 5.25; settings.v3 = true; } // 녹음 음성의 실제 말 빠르기(글자/초)
   ["el", "elModel", "elVoice", "cpsEL"].forEach(k => delete settings[k]);
   localStorage.removeItem("cet.elkey");
   const saveSettings = () => save(KEY.settings, settings);
@@ -239,6 +240,77 @@
   }
   const currentRate = () => parseFloat($("#plRate").value) || settings.rate || 1;
 
+  // ---------- 이어 붙인 강의 음성 ----------
+  // 문장마다 파일을 바꿔 틀면 화면이 꺼졌을 때 다음 파일 재생이 막히고,
+  // 블루투스·차량 오디오는 파일이 바뀔 때마다 소리가 끊겼다가 페이드인된다.
+  // 그래서 강의 전체(문장 + 쉬는 시간 무음)를 MP3 프레임 단위로 이어 붙여 파일 하나로 재생한다.
+  const clipCache = new Map();
+  const BR = { 1: [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320], 2: [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160] };
+  const SR = { 3: [44100, 48000, 32000], 2: [22050, 24000, 16000], 0: [11025, 12000, 8000] };
+  function frameInfo(b, i) {
+    if (b[i] !== 0xff || (b[i + 1] & 0xe0) !== 0xe0) return null;
+    const ver = (b[i + 1] >> 3) & 3, layer = (b[i + 1] >> 1) & 3;
+    if (ver === 1 || layer !== 1) return null; // Layer III 만
+    const br = BR[ver === 3 ? 1 : 2][b[i + 2] >> 4], sr = (SR[ver] || [])[(b[i + 2] >> 2) & 3];
+    if (!br || !sr) return null;
+    const samples = ver === 3 ? 1152 : 576, pad = (b[i + 2] >> 1) & 1;
+    return { size: Math.floor(samples / 8 * br * 1000 / sr) + pad, dur: samples / sr };
+  }
+  // 앞쪽 ID3 태그를 건너뛰고, 오디오 프레임만 잘라서 길이(초)를 셈
+  function mp3Frames(b) {
+    let i = 0;
+    if (b[0] === 0x49 && b[1] === 0x44 && b[2] === 0x33) i = 10 + ((b[6] << 21) | (b[7] << 14) | (b[8] << 7) | b[9]);
+    const start = i; let dur = 0, f, hdr = null;
+    while (i + 4 <= b.length && (f = frameInfo(b, i))) { if (!hdr) hdr = b.slice(i, i + 4); dur += f.dur; i += f.size; }
+    return { bytes: b.subarray(start, Math.min(i, b.length)), dur, hdr };
+  }
+  const silenceMp3 = {};
+  function silenceFrames(hdr, sec) {
+    const h = new Uint8Array(hdr); h[2] &= ~2; // 패딩 없음
+    const f = frameInfo(h, 0), n = Math.max(0, Math.round(sec / f.dur));
+    const key = Array.from(h).join(",") + ":" + n;
+    if (!silenceMp3[key]) {
+      const one = new Uint8Array(f.size); one.set(h); // 헤더 + 0 → 무음 프레임
+      const all = new Uint8Array(f.size * n);
+      for (let k = 0; k < n; k++) all.set(one, k * f.size);
+      silenceMp3[key] = { bytes: all, dur: n * f.dur };
+    }
+    return silenceMp3[key];
+  }
+  async function buildTrack(segs, onProg) {
+    const urls = [...new Set(segs.map(s => clipFor(s.text)))];
+    let next = 0, done = 0;
+    const worker = async () => {
+      while (next < urls.length) {
+        const u = urls[next++];
+        if (!clipCache.has(u)) {
+          const r = await fetch(u);
+          if (!r.ok) throw new Error("음성 파일을 못 받았습니다");
+          clipCache.set(u, mp3Frames(new Uint8Array(await r.arrayBuffer())));
+        }
+        onProg(++done, urls.length);
+      }
+    };
+    await Promise.all(Array.from({ length: 6 }, worker));
+    if (clipCache.size > 1500) [...clipCache.keys()].slice(0, clipCache.size - 1500).forEach(k => { if (!urls.includes(k)) clipCache.delete(k); });
+    const hdr = clipCache.get(urls[0]).hdr;
+    const parts = [], starts = [];
+    let t = 0;
+    const add = x => { parts.push(x.bytes); t += x.dur; };
+    add(silenceFrames(hdr, 1.0)); // 차량·블루투스가 켜지며 페이드인되는 구간은 무음으로
+    for (const s of segs) {
+      starts.push(t);
+      add(clipCache.get(clipFor(s.text)));
+      if (s.pause > 0) add(silenceFrames(hdr, s.pause / 1000));
+    }
+    add(silenceFrames(hdr, 1.5));
+    // 실제 녹음 길이로 말 빠르기 보정 → 다음 강의 길이 예상이 정확해짐
+    let ch = 0, sec = 0;
+    urls.forEach(u => { const c = clipCache.get(u); const seg = segs.find(s => clipFor(s.text) === u); ch += seg.text.replace(/\s/g, "").length; sec += c.dur; });
+    if (sec > 30) { const cps = ch / sec; if (cps > 2 && cps < 12) { settings.cpsClip = settings.cpsClip * 0.5 + cps * 0.5; saveSettings(); } }
+    return { segs, starts, duration: t, url: URL.createObjectURL(new Blob(parts, { type: "audio/mpeg" })) };
+  }
+
   function buildLecture(minutes, opt) {
     const target = minutes * 60;
     const wanted = [];
@@ -263,7 +335,8 @@
   }
 
   // ---------- 플레이어 ----------
-  const P = { segs: [], used: [], idx: 0, playing: false, token: 0, timer: null, wake: null, startedAt: 0, marked: new Set() };
+  const P = { segs: [], used: [], idx: 0, playing: false, token: 0, timer: null, wake: null, startedAt: 0, marked: new Set(), track: null, pos: null };
+  const trackOf = () => (P.track && P.track.segs === P.segs ? P.track : null);
 
   function renderPlaylist() {
     const list = $("#plList");
@@ -280,10 +353,7 @@
     $("#plTerm").textContent = s.title || "";
     $("#plCat").textContent = s.cat || "강의";
     $("#plText").textContent = s.text;
-    const done = estSec(P.segs.slice(0, P.idx)), total = estSec(P.segs);
-    $("#plElapsed").textContent = fmt(done);
-    $("#plTotal").textContent = fmt(total);
-    $("#plBar").style.width = (total ? done / total * 100 : 0) + "%";
+    updateProgress();
     const termNo = P.used.findIndex(t => t.id === s.term);
     $("#plIndex").textContent = termNo >= 0 ? `용어 ${termNo + 1} / ${P.used.length}` : "";
     $("#plPlay").textContent = P.playing ? "⏸" : "▶";
@@ -294,6 +364,72 @@
     if (curLi) curLi.classList.add("cur");
     if ("mediaSession" in navigator) {
       try { navigator.mediaSession.metadata = new MediaMetadata({ title: s.title || "건설기계기술사", artist: "기술사 귀공부", album: s.cat || "" }); } catch (e) { }
+    }
+  }
+
+  function updateProgress() {
+    const tr = trackOf(), r = currentRate();
+    let done, total;
+    if (tr) {
+      const cur = P.playing && audio.src === tr.url ? audio.currentTime : (P.pos != null ? P.pos : tr.starts[P.idx] || 0);
+      done = cur / r; total = tr.duration / r;
+    } else { done = estSec(P.segs.slice(0, P.idx)); total = estSec(P.segs); }
+    $("#plElapsed").textContent = fmt(Math.min(done, total));
+    $("#plTotal").textContent = fmt(total);
+    $("#plBar").style.width = (total ? Math.min(100, done / total * 100) : 0) + "%";
+  }
+  const allClips = () => P.segs.length && P.segs.every(s => segEngine(s) === "clip");
+
+  // 이어 붙인 파일로 재생
+  function playTrack() {
+    const my = ++P.token;
+    const tr = trackOf();
+    updatePlayerUI();
+    if (tr) return startTrack(tr, my);
+    // iOS: 터치한 순간 같은 오디오 요소로 한 번 재생해 둬야 준비가 끝난 뒤 재생이 허용됨
+    audio.onended = null; audio.onerror = null; audio.ontimeupdate = null;
+    audio.src = silenceURL(60); audio.play().catch(() => { });
+    updatePlayerUI();
+    $("#plNote").textContent = "음성 준비 중…";
+    buildTrack(P.segs, (d, n) => { if (my === P.token) $("#plNote").textContent = `음성 준비 중… ${Math.round(d / n * 100)}%`; })
+      .then(t => {
+        if (P.track) URL.revokeObjectURL(P.track.url);
+        P.track = t; renderPlNote();
+        if (my === P.token && P.playing) startTrack(t, my);
+      })
+      .catch(() => {
+        if (my !== P.token) return;
+        renderPlNote(); toast("음성을 받지 못했습니다. 인터넷 연결을 확인하세요.");
+        pause();
+      });
+  }
+  function startTrack(tr, my) {
+    const at = P.pos != null ? P.pos : tr.starts[P.idx] || 0;
+    const go = () => {
+      if (my !== P.token) return;
+      try { audio.currentTime = at; } catch (e) { }
+      audio.defaultPlaybackRate = audio.playbackRate = currentRate();
+      audio.preservesPitch = true;
+      audio.play().catch(() => { if (my === P.token) { pause(); toast("재생 버튼을 한 번 더 눌러 주세요."); } });
+    };
+    audio.onerror = null;
+    audio.onended = () => { if (my === P.token) lectureEnded(); };
+    audio.ontimeupdate = () => { if (my === P.token) onTrackTime(tr); };
+    if (audio.src === tr.url && audio.readyState >= 1) go();
+    else { audio.addEventListener("loadedmetadata", go, { once: true }); audio.src = tr.url; audio.load(); }
+  }
+  function onTrackTime(tr) {
+    const t = audio.currentTime + 0.05;
+    let lo = 0, hi = tr.starts.length - 1;
+    while (lo < hi) { const m = (lo + hi + 1) >> 1; if (tr.starts[m] <= t) lo = m; else hi = m - 1; }
+    if (lo !== P.idx) {
+      P.idx = lo;
+      const s = P.segs[lo];
+      if (s && s.kind === "head" && s.term && !P.marked.has(s.term)) { P.marked.add(s.term); markHeard(s.term); }
+      updatePlayerUI();
+    } else updateProgress();
+    if ("mediaSession" in navigator && navigator.mediaSession.setPositionState && isFinite(tr.duration)) {
+      try { navigator.mediaSession.setPositionState({ duration: tr.duration, playbackRate: audio.playbackRate || 1, position: Math.min(audio.currentTime, tr.duration) }); } catch (e) { }
     }
   }
 
@@ -380,8 +516,9 @@
 
   function play() {
     if (!P.segs.length) return;
-    if (P.idx >= P.segs.length) P.idx = 0;
+    if (P.idx >= P.segs.length) { P.idx = 0; P.pos = null; }
     P.playing = true;
+    if (allClips()) return playTrack();
     // iOS: 사용자 터치 순간에 오디오를 한 번 재생해 둬야 이후 자동 재생이 허용됨
     audio.onended = null; audio.onerror = null;
     audio.src = silenceURL(60); audio.play().catch(() => { });
@@ -390,6 +527,10 @@
     speakCurrent();
   }
   function pause() {
+    const tr = trackOf();
+    // 다시 재생할 때 0.4초 앞에서 이어 들음 (차량 오디오 페이드인으로 말이 잘리지 않게)
+    if (tr && P.playing && audio.src === tr.url) P.pos = Math.max(tr.starts[P.idx] || 0, audio.currentTime - 0.4);
+    audio.ontimeupdate = null;
     P.playing = false; P.token++; clearTimeout(P.timer);
     if (synth) synth.cancel();
     audio.onended = null; audio.onerror = null; audio.pause();
@@ -397,11 +538,18 @@
   }
   function renderPlNote() {
     const tts = P.segs.filter(s => segEngine(s) === "tts").length;
-    $("#plNote").textContent = !tts ? "고품질 녹음 음성으로 재생합니다. 대부분의 휴대폰에서 화면을 꺼도 계속 재생됩니다."
+    $("#plNote").textContent = !tts ? "강의 전체를 끊김 없는 녹음 음성 하나로 재생합니다. 화면을 꺼도 계속 재생되고, 블루투스·차량에서도 문장마다 끊기지 않습니다."
         : CLIPS.size ? "녹음이 없는 문장(내 용어 등)은 기기 내장 음성으로 읽습니다. 이때는 화면 꺼짐을 막습니다."
           : "기기 내장 음성으로 읽습니다. 화면이 꺼지면 멈출 수 있어 화면 꺼짐을 막습니다.";
   }
   function jumpTo(i) {
+    i = Math.max(0, Math.min(i, P.segs.length - 1));
+    const tr = trackOf();
+    if (tr) {
+      P.idx = i; P.pos = tr.starts[i];
+      if (P.playing && audio.src === tr.url) { audio.currentTime = P.pos; P.pos = null; }
+      updatePlayerUI(); return;
+    }
     const was = P.playing;
     pause(); P.idx = Math.max(0, Math.min(i, P.segs.length - 1)); updatePlayerUI();
     if (was) play();
@@ -415,7 +563,7 @@
   }
   function lectureEnded() {
     P.playing = false; wakeOff();
-    P.idx = P.segs.length;
+    P.idx = P.segs.length; P.pos = null; audio.ontimeupdate = null;
     $("#plPlay").textContent = "▶";
     $("#plBar").style.width = "100%";
     $("#lecDone").hidden = false;
@@ -427,7 +575,7 @@
   $("#plPrev").addEventListener("click", prevTerm);
   $("#plRate").addEventListener("input", e => {
     $("#plRateVal").textContent = (+e.target.value).toFixed(2);
-    $("#plTotal").textContent = fmt(estSec(P.segs));
+    updateProgress();
     if (P.playing && audio.src && !Object.values(silenceMem).includes(audio.src)) audio.playbackRate = +e.target.value;
   });
   $("#plRate").addEventListener("change", e => {
@@ -440,6 +588,10 @@
       navigator.mediaSession.setActionHandler("pause", pause);
       navigator.mediaSession.setActionHandler("nexttrack", nextTerm);
       navigator.mediaSession.setActionHandler("previoustrack", prevTerm);
+      const seekBy = d => { const tr = trackOf(); if (tr && audio.src === tr.url) audio.currentTime = Math.max(0, Math.min(tr.duration, audio.currentTime + d)); };
+      navigator.mediaSession.setActionHandler("seekbackward", e => seekBy(-((e && e.seekOffset) || 10)));
+      navigator.mediaSession.setActionHandler("seekforward", e => seekBy((e && e.seekOffset) || 10));
+      navigator.mediaSession.setActionHandler("seekto", e => { const tr = trackOf(); if (tr && audio.src === tr.url && e && isFinite(e.seekTime)) audio.currentTime = e.seekTime; });
     } catch (e) { }
   }
 
@@ -468,7 +620,7 @@
     pause();
     const L = buildLecture(settings.minutes, lecOpt());
     if (!L) { toast("강의에 넣을 용어가 없습니다."); return; }
-    P.segs = L.segs; P.used = L.used; P.idx = 0; P.marked = new Set();
+    P.segs = L.segs; P.used = L.used; P.idx = 0; P.pos = null; P.marked = new Set();
     $("#player").hidden = false; $("#lecDone").hidden = true;
     renderPlNote();
     renderPlaylist(); updatePlayerUI();
@@ -531,7 +683,7 @@
     if (a === "listen") {
       pause();
       P.segs = termSegments(t, null, { exam: true });
-      P.used = [t]; P.idx = 0; P.marked = new Set();
+      P.used = [t]; P.idx = 0; P.pos = null; P.marked = new Set();
       renderPlNote();
       showView("listen");
       $("#player").hidden = false; $("#lecDone").hidden = true;
