@@ -10,7 +10,7 @@
   let status = load(KEY.status, {});      // id -> { s: unknown|vague|know, t: ms, n: 들은 횟수 }
   let custom = load(KEY.custom, []);      // 내 용어
   let settings = Object.assign({
-    voiceURI: "", rate: 1.15, minutes: 15, cps: 7.0, cpsClip: 5.25
+    voiceURI: "", rate: 1.15, minutes: 15, cps: 7.0, cpsClip: 5.25, hum: "mid"
   }, load(KEY.settings, {}));
   if (!settings.v2) { if (settings.rate === 1) settings.rate = 1.15; settings.v2 = true; } // 기본 속도 조금 빠르게
   if (!settings.v3) { settings.cpsClip = 5.25; settings.v3 = true; } // 녹음 음성의 실제 말 빠르기(글자/초)
@@ -245,37 +245,19 @@
   // 블루투스·차량 오디오는 파일이 바뀔 때마다 소리가 끊겼다가 페이드인된다.
   // 그래서 강의 전체(문장 + 쉬는 시간 무음)를 MP3 프레임 단위로 이어 붙여 파일 하나로 재생한다.
   const clipCache = new Map();
-  const BR = { 1: [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320], 2: [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160] };
-  const SR = { 3: [44100, 48000, 32000], 2: [22050, 24000, 16000], 0: [11025, 12000, 8000] };
-  function frameInfo(b, i) {
-    if (b[i] !== 0xff || (b[i + 1] & 0xe0) !== 0xe0) return null;
-    const ver = (b[i + 1] >> 3) & 3, layer = (b[i + 1] >> 1) & 3;
-    if (ver === 1 || layer !== 1) return null; // Layer III 만
-    const br = BR[ver === 3 ? 1 : 2][b[i + 2] >> 4], sr = (SR[ver] || [])[(b[i + 2] >> 2) & 3];
-    if (!br || !sr) return null;
-    const samples = ver === 3 ? 1152 : 576, pad = (b[i + 2] >> 1) & 1;
-    return { size: Math.floor(samples / 8 * br * 1000 / sr) + pad, dur: samples / sr };
-  }
-  // 앞쪽 ID3 태그를 건너뛰고, 오디오 프레임만 잘라서 길이(초)를 셈
-  function mp3Frames(b) {
-    let i = 0;
-    if (b[0] === 0x49 && b[1] === 0x44 && b[2] === 0x33) i = 10 + ((b[6] << 21) | (b[7] << 14) | (b[8] << 7) | b[9]);
-    const start = i; let dur = 0, f, hdr = null;
-    while (i + 4 <= b.length && (f = frameInfo(b, i))) { if (!hdr) hdr = b.slice(i, i + 4); dur += f.dur; i += f.size; }
-    return { bytes: b.subarray(start, Math.min(i, b.length)), dur, hdr };
-  }
-  const silenceMp3 = {};
-  function silenceFrames(hdr, sec) {
-    const h = new Uint8Array(hdr); h[2] &= ~2; // 패딩 없음
-    const f = frameInfo(h, 0), n = Math.max(0, Math.round(sec / f.dur));
-    const key = Array.from(h).join(",") + ":" + n;
-    if (!silenceMp3[key]) {
-      const one = new Uint8Array(f.size); one.set(h); // 헤더 + 0 → 무음 프레임
-      const all = new Uint8Array(f.size * n);
-      for (let k = 0; k < n; k++) all.set(one, k * f.size);
-      silenceMp3[key] = { bytes: all, dur: n * f.dur };
-    }
-    return silenceMp3[key];
+  // 쉬는 구간에 까는 배경음 크기 (프레임 gain). 완전한 무음이면 차량 오디오가 출력을 껐다 켜며 첫 음절이 잘림
+  const HUM = { off: 0, low: 163, mid: 168, high: 173 }; // 약 -56 / -48 / -40 dB
+  async function loadClip(u) {
+    const r = await fetch(u);
+    if (!r.ok) throw new Error("음성 파일을 못 받았습니다");
+    const bytes = new Uint8Array(await r.arrayBuffer()), n = Math.floor(bytes.length / 144);
+    let quiet = null; // 녹음 안의 조용한 프레임. 분석을 못 하는 기기에서는 완전 무음 프레임만 채움
+    try {
+      const AC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      const d = await new AC(1, 1, 24000).decodeAudioData(bytes.slice().buffer);
+      quiet = window.Mp3Join.quietMask(n, d.getChannelData(0));
+    } catch (e) { }
+    return { bytes, quiet, dur: n * window.Mp3Join.FDUR };
   }
   async function buildTrack(segs, onProg) {
     const urls = [...new Set(segs.map(s => clipFor(s.text)))];
@@ -283,32 +265,22 @@
     const worker = async () => {
       while (next < urls.length) {
         const u = urls[next++];
-        if (!clipCache.has(u)) {
-          const r = await fetch(u);
-          if (!r.ok) throw new Error("음성 파일을 못 받았습니다");
-          clipCache.set(u, mp3Frames(new Uint8Array(await r.arrayBuffer())));
-        }
+        if (!clipCache.has(u)) clipCache.set(u, await loadClip(u));
         onProg(++done, urls.length);
       }
     };
     await Promise.all(Array.from({ length: 6 }, worker));
     if (clipCache.size > 1500) [...clipCache.keys()].slice(0, clipCache.size - 1500).forEach(k => { if (!urls.includes(k)) clipCache.delete(k); });
-    const hdr = clipCache.get(urls[0]).hdr;
-    const parts = [], starts = [];
-    let t = 0;
-    const add = x => { parts.push(x.bytes); t += x.dur; };
-    add(silenceFrames(hdr, 1.0)); // 차량·블루투스가 켜지며 페이드인되는 구간은 무음으로
-    for (const s of segs) {
-      starts.push(t);
-      add(clipCache.get(clipFor(s.text)));
-      if (s.pause > 0) add(silenceFrames(hdr, s.pause / 1000));
-    }
-    add(silenceFrames(hdr, 1.5));
+    const items = [{ gap: 1.5 }]; // 차량·블루투스가 켜지며 페이드인되는 시간
+    const at = segs.map(s => { const k = items.push(clipCache.get(clipFor(s.text))) - 1; if (s.pause > 0) items.push({ gap: s.pause / 1000 }); return k; });
+    items.push({ gap: 1.5 });
+    const hum = HUM[settings.hum] == null ? HUM.mid : HUM[settings.hum];
+    const J = window.Mp3Join.join(items, hum), starts = at.map(k => J.starts[k]);
     // 실제 녹음 길이로 말 빠르기 보정 → 다음 강의 길이 예상이 정확해짐
     let ch = 0, sec = 0;
     urls.forEach(u => { const c = clipCache.get(u); const seg = segs.find(s => clipFor(s.text) === u); ch += seg.text.replace(/\s/g, "").length; sec += c.dur; });
     if (sec > 30) { const cps = ch / sec; if (cps > 2 && cps < 12) { settings.cpsClip = settings.cpsClip * 0.5 + cps * 0.5; saveSettings(); } }
-    return { segs, starts, duration: t, url: URL.createObjectURL(new Blob(parts, { type: "audio/mpeg" })) };
+    return { segs, starts, duration: J.duration, url: URL.createObjectURL(new Blob([J.bytes], { type: "audio/mpeg" })) };
   }
 
   function buildLecture(minutes, opt) {
@@ -403,12 +375,14 @@
         pause();
       });
   }
+  // 자리를 옮기거나 다시 틀면 차량 오디오가 새로 켜지므로, 0.9초 앞에서 시작해 첫 음절이 잘리지 않게 함
+  function seekTrack(pos) { P.lead = P.idx; audio.currentTime = Math.max(0, pos - 0.9); }
   function startTrack(tr, my) {
     if (P.resumePos != null) { if (P.resumePos >= (tr.starts[P.idx] || 0) && P.resumePos < tr.duration) P.pos = P.resumePos; P.resumePos = null; }
     const at = P.pos != null ? P.pos : tr.starts[P.idx] || 0;
     const go = () => {
       if (my !== P.token) return;
-      try { audio.currentTime = at; } catch (e) { }
+      try { seekTrack(at); P.pos = null; } catch (e) { }
       audio.defaultPlaybackRate = audio.playbackRate = currentRate();
       audio.preservesPitch = true;
       audio.play().catch(() => { if (my === P.token) { pause(); toast("재생 버튼을 한 번 더 눌러 주세요."); } });
@@ -424,12 +398,15 @@
     const t = audio.currentTime + 0.05;
     let lo = 0, hi = tr.starts.length - 1;
     while (lo < hi) { const m = (lo + hi + 1) >> 1; if (tr.starts[m] <= t) lo = m; else hi = m - 1; }
+    if (P.lead != null) { // 앞당겨 시작한 동안에는 옮겨 간 문장을 현재 위치로 표시
+      if (lo < P.lead && tr.starts[P.lead] - t < 1) lo = P.lead; else P.lead = null;
+    }
     if (lo !== P.idx) {
       P.idx = lo;
-      const s = P.segs[lo];
-      if (s && s.kind === "head" && s.term && !P.marked.has(s.term)) { P.marked.add(s.term); markHeard(s.term); }
       updatePlayerUI();
     } else updateProgress();
+    const s = P.segs[P.idx];
+    if (s && s.kind === "head" && s.term && !P.marked.has(s.term)) { P.marked.add(s.term); markHeard(s.term); }
     if ("mediaSession" in navigator && navigator.mediaSession.setPositionState && isFinite(tr.duration)) {
       try { navigator.mediaSession.setPositionState({ duration: tr.duration, playbackRate: audio.playbackRate || 1, position: Math.min(audio.currentTime, tr.duration) }); } catch (e) { }
     }
@@ -573,8 +550,7 @@
   }
   function pause() {
     const tr = trackOf();
-    // 다시 재생할 때 0.4초 앞에서 이어 들음 (차량 오디오 페이드인으로 말이 잘리지 않게)
-    if (tr && P.playing && audio.src === tr.url) P.pos = Math.max(tr.starts[P.idx] || 0, audio.currentTime - 0.4);
+    if (tr && P.playing && audio.src === tr.url) P.pos = Math.max(tr.starts[P.idx] || 0, audio.currentTime);
     audio.ontimeupdate = null;
     P.playing = false; P.token++; clearTimeout(P.timer);
     saveResume();
@@ -594,7 +570,7 @@
     const tr = trackOf();
     if (tr) {
       P.idx = i; P.pos = tr.starts[i];
-      if (P.playing && audio.src === tr.url) { audio.currentTime = P.pos; P.pos = null; }
+      if (P.playing && audio.src === tr.url) { seekTrack(P.pos); P.pos = null; }
       updatePlayerUI(); return;
     }
     const was = P.playing;
@@ -787,6 +763,14 @@
     $("#plRate").value = r; $("#plRateVal").textContent = (+r).toFixed(2);
   }
   setRateUI(settings.rate);
+  $("#sHum").value = HUM[settings.hum] == null ? "mid" : settings.hum;
+  $("#sHum").addEventListener("change", e => {
+    settings.hum = e.target.value; saveSettings();
+    const was = P.playing, tr = trackOf();
+    if (was) pause();
+    if (tr) { const pos = P.pos; URL.revokeObjectURL(tr.url); P.track = null; P.pos = pos; } // 같은 위치에서 새 배경음으로 다시 만듦
+    if (was) play();
+  });
   $("#sRate").addEventListener("input", e => { settings.rate = +e.target.value; saveSettings(); setRateUI(settings.rate); });
   $("#sTest").addEventListener("click", () => {
     if (!synth) return toast("이 브라우저는 음성 읽기를 지원하지 않습니다.");
