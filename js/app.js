@@ -698,13 +698,25 @@
     }).join("") || `<p class="muted center">조건에 맞는 용어가 없습니다.</p>`;
     refreshHeader();
   }
+  // 목록을 다시 그려도 누른 용어가 화면의 같은 자리에 있게 함 (위쪽 용어가 접혀서 밀려 올라가지 않도록)
+  function keepInPlace(id, render) {
+    const sel = `.gitem[data-id="${CSS.escape(id)}"]`;
+    const before = document.querySelector(sel);
+    const top = before ? before.getBoundingClientRect().top : null;
+    render();
+    const after = document.querySelector(sel);
+    if (!after || top == null) return;
+    window.scrollBy(0, after.getBoundingClientRect().top - top);
+    const r = after.getBoundingClientRect(), head = document.querySelector("header"), hh = head ? head.getBoundingClientRect().bottom : 0;
+    if (r.top < hh) window.scrollBy(0, r.top - hh - 8); // 머리글에 가려지면 살짝 내림
+  }
   $("#gList").addEventListener("click", e => {
     const item = e.target.closest(".gitem"); if (!item) return;
     const id = item.dataset.id, t = byId[id];
-    if (e.target.closest(".ghead")) { openId = openId === id ? null : id; renderGlossary(); return; }
+    if (e.target.closest(".ghead")) { openId = openId === id ? null : id; keepInPlace(id, renderGlossary); return; }
     const act = e.target.closest("[data-act]"); if (!act) return;
     const a = act.dataset.act;
-    if (["unknown", "vague", "know"].includes(a)) { setStatus(id, a); renderGlossary(); toast(`${t.term}: ${LABEL[a]}`); }
+    if (["unknown", "vague", "know"].includes(a)) { setStatus(id, a); keepInPlace(id, renderGlossary); toast(`${t.term}: ${LABEL[a]}`); }
     if (a === "listen") {
       pause();
       P.segs = termSegments(t, null, { exam: true });
